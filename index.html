@@ -15,6 +15,10 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
   :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
     --ink: #FFFFFF;
     --ink-soft: rgba(255,255,255,.72);
     --ink-faint: rgba(255,255,255,.5);
@@ -41,6 +45,8 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
   body {
+    min-height: 100vh;
+    min-height: 100dvh;
     font-family: var(--sans);
     color: var(--ink);
     line-height: 1.55;
@@ -51,6 +57,7 @@
     background-attachment: fixed;
   }
   body.onboarding { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  body.onboarding:has(#settingsScreen.active) { padding-bottom: calc(88px + var(--safe-bottom)); }
   .bg-layer {
     position: fixed; inset: 0; z-index: -2;
     background-size: cover; background-position: center;
@@ -62,16 +69,16 @@
   }
   header {
     max-width: 640px; min-height: env(safe-area-inset-top, 0px);
-    margin: 0 auto; padding: env(safe-area-inset-top, 0px) 12px 0;
+    margin: 0 auto; padding: var(--safe-top) max(12px, var(--safe-right)) 0 max(12px, var(--safe-left));
     display: flex; align-items: center; justify-content: center; gap: 8px;
   }
 
-  main { max-width: 640px; margin: 0 auto; padding: 14px 12px 0; }
+  main { max-width: 640px; margin: 0 auto; padding: 14px max(12px, var(--safe-right)) 0 max(12px, var(--safe-left)); }
   .app-nav {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
     width: 100%; max-width: 640px; margin: 0 auto;
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    padding: 8px max(12px, var(--safe-right)) calc(8px + var(--safe-bottom)) max(12px, var(--safe-left));
     border-top: 1px solid rgba(255,255,255,.2);
     background: rgba(28,43,53,.82);
     backdrop-filter: blur(20px) saturate(1.4);
@@ -92,10 +99,14 @@
   .update-banner .btn { margin-left: 10px; }
   .screen { display: none; }
   .screen.active { display: block; }
-  .settings-screen { max-width: 640px; margin: 0 auto; padding: 14px 12px 0; }
+  .settings-screen { max-width: 640px; margin: 0 auto; padding: 14px max(12px, var(--safe-right)) 0 max(12px, var(--safe-left)); }
   .settings-page-card { padding: 18px; }
-  .settings-page-card > .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
-  .settings-page-card > .actions:not(:has(button)) { display: none; }
+  #settingsActions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  .backup-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .backup-actions .btn { min-width: 0; min-height: 44px; padding-inline: 8px; }
+  #shareBackupBtn, #enablePersistentStorage { grid-column: 1 / -1; }
+  .backup-summary { display: grid; gap: 4px; margin-top: 12px; overflow-wrap: anywhere; }
+  .backup-summary > :empty { display: none; }
   .settings-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .screen-heading { margin: 0 2px 16px; }
   .screen-kicker { margin-bottom: 4px; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -133,7 +144,16 @@
   body.onboarding #setTabs, body.onboarding .set-panel:not([data-panel="routine"]) { display: none !important; }
   body.onboarding .settings-screen > .screen-heading h2 { font-size: 24px; }
   body.onboarding .settings-screen > .screen-heading p { margin-top: 5px; color: var(--ink-soft); font-size: 13px; }
-  body.onboarding #settingsSave { width: 48px; min-height: 48px; flex-shrink: 0; }
+  .onboarding-routine-summary { min-height: 44px; padding: 10px 0; cursor: pointer; font-size: 14px; font-weight: 650; }
+  body.onboarding #settingsActions {
+    position: fixed; z-index: 90; inset: auto 0 0; max-width: 640px; margin: 0 auto;
+    padding: 10px max(12px, var(--safe-right)) calc(10px + var(--safe-bottom)) max(12px, var(--safe-left));
+    background: rgba(28,43,53,.94); border-top: 1px solid var(--glass-line-soft);
+  }
+  body.onboarding #settingsSave { width: 100%; min-height: 48px; }
+  #onboardingRoutineContinue { display: none; }
+  body.onboarding #onboardingRoutineContinue { display: inline; }
+  body.onboarding #settingsSave svg { display: none; }
   @media (max-width: 380px) {
     .onboarding-mascot { width: 64px; height: 64px; flex-basis: 64px; border-radius: 18px; }
     .onboarding-welcome-copy h2 { font-size: 20px; }
@@ -1257,7 +1277,7 @@
   .month-overview-dialog { color:var(--ink); }
   .month-overview-dialog .week-nav { margin:0; }
   .overview-day { display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:0;height:88px;border-top:1px solid var(--glass-line-soft);padding:3px 1px;text-align:left; }
-  .month-overview-dialog .overview-date { align-self:center;width:44px;height:44px;min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;padding:0; }
+  .month-overview-dialog .overview-date { align-self:center;width:min(44px, 100%);height:44px;min-width:0;min-height:44px;border:0;border-radius:50%;background:transparent;padding:0; }
   .overview-number { align-self:center;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:13px;font-weight:650; }
   .month-overview-dialog .overview-date[aria-pressed="true"] .overview-number { background:var(--accent-soft);color:#fff;box-shadow:inset 0 0 0 1px var(--accent); }
   .month-overview-dialog .overview-date[aria-current="date"] .overview-number { color:#fff; }
@@ -1709,11 +1729,19 @@
   .modal h3 { position: relative; font-family: var(--serif); font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 16px; letter-spacing: 1px; }
   .modal-wide { max-width: 520px; }
   .modal.todo-dialog {
-    margin: auto; width: calc(100% - 24px); max-height: calc(100% - 32px);
+    margin: auto; width: calc(100% - var(--safe-left) - var(--safe-right) - 24px); max-height: calc(100% - 32px);
     max-height: calc(100dvh - 32px);
     color: var(--ink); background: rgba(38,55,66,.94); overscroll-behavior: contain;
   }
-  dialog.modal.todo-dialog:modal { position: fixed; inset: 0; margin: auto; }
+  dialog.modal.todo-dialog:modal {
+    position: fixed;
+    inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    margin: auto;
+    max-height: calc(100% - var(--safe-top) - var(--safe-bottom) - 32px);
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 32px);
+  }
+  dialog.modal.task-schedule:modal,
+  dialog.modal.schedule-options:modal { margin-block-end: 12px; }
   .todo-dialog::backdrop { background: rgba(10,20,28,.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
   body:has(.todo-dialog[open]) { overscroll-behavior: none; }
   .task-calendar-trigger { justify-self: start; display: inline-flex; align-items: center; gap: 8px; }
@@ -1860,16 +1888,11 @@
   .routine-lock:has(input:checked) label { color: #fff; }
   .routine-lock label { display: inline-flex; align-items: center; gap: 4px; }
   .routine-lock label::before { content: ''; display: inline-block; flex-shrink: 0; width: 13px; height: 13px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm6 5v3'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M7 10V7a5 5 0 0 1 10 0v3M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm6 5v3'/%3E%3C/svg%3E") center / contain no-repeat; }
-  .routine-range-inputs input { padding: 10px 8px; border: 1px solid var(--glass-line); border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; color-scheme: dark; font: inherit; }
-  .routine-range-inputs input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .routine-values { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .routine-values .field { min-width: 0; margin: 0; }
   .routine-values .field label, .routine-range-label { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); margin: 0 0 5px; }
-  .routine-values input { min-width: 0; }
+  .routine-values input { min-width: 0; max-width: 100%; }
   .routine-range { margin-top: 10px; }
-  .routine-range-inputs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
-  .routine-range-inputs input { min-width: 0; width: 100%; }
-  .routine-range-inputs .sep { color: var(--ink-soft); }
   .work-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .routine-work-slot + .routine-work-slot { position: relative; }
   .routine-work-slot + .routine-work-slot::before { content: ''; position: absolute; top: 0; bottom: 0; left: -10px; width: 1px; background: var(--glass-line-soft); }
@@ -1894,8 +1917,7 @@
     .modal { padding: 18px 14px; max-height: 90vh; }
     .routine-item { padding: 10px; }
     .routine-values { gap: 8px; }
-    .routine-range-inputs { gap: 6px; }
-    .routine-values input, .routine-range-inputs input, .work-times input { padding: 9px 7px; font-size: 13px; }
+    .routine-values input, .work-times input { padding: 9px 7px; font-size: 13px; }
     .routine-item-head { gap: 8px; flex-wrap: wrap; }
     .work-times { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .routine-work-slot + .routine-work-slot::before { display: none; }
@@ -2572,6 +2594,8 @@
         </div>
       </div>
 
+      <details id="routineExtras" open>
+      <summary class="onboarding-routine-summary" id="routineExtrasSummary" hidden>更多作息设置</summary>
       <div class="routine-section">
         <div class="set-group">工作</div>
         <div class="routine-item">
@@ -2603,18 +2627,22 @@
       </div>
 
       <div class="note">以上为全局默认作息；当天可单独调整。锁定项按设定时间安排，未锁定三餐可在允许开始范围内移动。</div>
+      </details>
     </div>
 
     <div class="set-panel" data-panel="backup" style="display:none;">
       <div class="set-group">本地数据备份</div>
-      <div class="note">仅导出排程、设置与打卡数据。导入会覆盖当前数据，并先自动保存原数据备份。</div>
-      <div class="actions" style="justify-content:flex-start;flex-wrap:wrap;">
-        <button class="btn ghost" id="exportDataBtn">导出 JSON</button>
-        <button class="btn ghost" id="enablePersistentStorage">保持本机数据</button>
-        <button class="btn ghost" id="importDataBtn">导入 JSON</button>
+      <div class="backup-actions">
+        <button class="btn primary" id="shareBackupBtn" type="button">备份到 iCloud Drive</button>
+        <button class="btn ghost" id="exportDataBtn" type="button">导出 JSON</button>
+        <button class="btn ghost" id="importDataBtn" type="button">导入 JSON</button>
+        <button class="btn ghost" id="enablePersistentStorage" type="button" hidden>保持本机数据</button>
         <input type="file" id="importDataFile" accept="application/json,.json" style="display:none;">
       </div>
-      <div class="note" id="backupStatus" aria-live="polite"></div>
+      <div class="note backup-summary">
+        <div id="persistentStorageStatus" aria-live="polite"></div>
+        <div id="backupStatus" aria-live="polite"></div>
+      </div>
     </div>
 
     <!-- 背景 -->
@@ -2627,7 +2655,7 @@
     </div>
 
     <div class="actions" id="settingsActions">
-      <button class="btn primary icon-action" id="settingsSave" aria-label="完成设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+      <button class="btn primary icon-action" id="settingsSave" type="button" aria-label="完成设置"><span id="onboardingRoutineContinue">继续</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
     </div>
   </div>
 </section>
@@ -2640,6 +2668,7 @@
   var BACKUP_KEY = 'wfh-scheduler-v2-pre-import-backup';
   var AUTO_BACKUP_KEY = 'wfh-scheduler-v2-auto-backups';
   var LAST_EXPORT_KEY = 'wfh-scheduler-v2-last-export';
+  var LAST_BACKUP_SHARE_KEY = 'wfh-scheduler-v2-last-backup-share';
   var GESTURE_HINT_KEY = 'wfh-scheduler-gesture-hint-v1';
   var AUTO_DAILY_PLAN_VERSION = 1;
   var MAX_IMPORT_BYTES = 2 * 1024 * 1024;
@@ -6009,13 +6038,24 @@
   }
 
   var backupDownloadUrl = '';
+  function createBackupFile() {
+    var exportedAt = new Date().toISOString();
+    var payload = { app: 'wfh-scheduler', schemaVersion: 1, exportedAt: exportedAt, data: data };
+    return {
+      exportedAt: exportedAt,
+      filename: 'wfh-scheduler-backup-' + exportedAt.replace(/[:.]/g, '-') + '.json',
+      blob: new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+    };
+  }
+
   function backupExportData() {
-    var payload = { app: 'wfh-scheduler', schemaVersion: 1, exportedAt: new Date().toISOString(), data: JSON.parse(JSON.stringify(data)) };
-    var json = JSON.stringify(payload, null, 2);
+    downloadBackupFile(createBackupFile());
+  }
+
+  function downloadBackupFile(backup, message) {
     var status = document.getElementById('backupStatus');
-    var filename = 'wfh-scheduler-backup-' + payload.exportedAt.replace(/[:.]/g, '-') + '.json';
-    var blob = new Blob([json], { type: 'application/json' });
-    var url = URL.createObjectURL(blob);
+    var filename = backup.filename;
+    var url = URL.createObjectURL(backup.blob);
     if (backupDownloadUrl) URL.revokeObjectURL(backupDownloadUrl);
     backupDownloadUrl = url;
     var link = document.createElement('a');
@@ -6024,14 +6064,14 @@
     link.style.display = 'none';
     document.body.appendChild(link);
     try { link.click(); } catch (e) {}
-    try { localStorage.setItem(LAST_EXPORT_KEY, new Date().toISOString()); } catch (e) {}
+    try { localStorage.setItem(LAST_EXPORT_KEY, backup.exportedAt); } catch (e) {}
     // 延迟释放，避免部分浏览器（Safari / 内嵌预览）在下载开始前被取消
     setTimeout(function () {
       if (link.parentNode) link.parentNode.removeChild(link);
     }, 3000);
     // 兜底：若自动下载被拦截，提供一个手动下载链接
     if (status) {
-      status.textContent = '已生成备份文件。若未自动下载，请点击：';
+      status.textContent = (message || '已生成备份文件。') + '若未自动下载，请点击：';
       var manual = document.createElement('a');
       manual.href = url;
       manual.download = filename;
@@ -6042,6 +6082,31 @@
     }
   }
 
+  async function shareBackupToICloud(e) {
+    var button = e.currentTarget;
+    var status = document.getElementById('backupStatus');
+    var backup = createBackupFile();
+    button.disabled = true;
+    try {
+      var shareData = typeof File === 'function' ? {
+        files: [new File([backup.blob], backup.filename, { type: backup.blob.type })]
+      } : null;
+      if (!shareData || typeof navigator.share !== 'function' ||
+          typeof navigator.canShare !== 'function' || !navigator.canShare(shareData)) {
+        downloadBackupFile(backup, '此浏览器不支持分享备份文件，请将下载的 JSON 存到 iCloud Drive。');
+        return;
+      }
+      status.textContent = '正在打开系统分享菜单…';
+      await navigator.share(shareData);
+      try { localStorage.setItem(LAST_BACKUP_SHARE_KEY, new Date().toISOString()); } catch (err) {}
+      renderBackupStatus('已交给系统分享，保存位置请在「文件」中确认。');
+    } catch (err) {
+      status.textContent = err.name === 'AbortError' ? '已取消分享。' : '未能打开文件分享，请使用「导出 JSON」。';
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   function formatBackupTime(value) {
     if (!value) return '';
     var date = new Date(value);
@@ -6049,20 +6114,21 @@
     return shortDate(date) + ' ' + String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
   }
 
-  function renderBackupStatus(persistent) {
+  function renderBackupStatus(message) {
     var status = document.getElementById('backupStatus');
     if (!status) return;
-    var lines = [];
+    var lines = message ? [message] : [];
     try {
       var meta = JSON.parse(localStorage.getItem(AUTO_BACKUP_KEY)) || { items: [] };
       var latest = meta.items && meta.items[0];
-      lines.push(latest ? '自动备份：保留最近 ' + meta.items.length + ' 份，最近 ' + formatBackupTime(latest.savedAt) : '自动备份：尚无');
+      lines.push(latest ? '本机自动备份：保留最近 ' + meta.items.length + ' 份，最近 ' + formatBackupTime(latest.savedAt) : '本机自动备份：尚无');
     } catch (e) {
-      lines.push('自动备份：读取失败');
+      lines.push('本机自动备份：读取失败');
     }
     var exportedAt = localStorage.getItem(LAST_EXPORT_KEY);
     if (exportedAt) lines.push('上次导出：' + formatBackupTime(exportedAt));
-    if (persistent !== undefined) lines.push('本机持久存储：' + (persistent ? '已启用' : '未启用'));
+    var sharedAt = formatBackupTime(localStorage.getItem(LAST_BACKUP_SHARE_KEY));
+    if (sharedAt) lines.push('上次分享：' + sharedAt);
     status.textContent = lines.join(' · ');
   }
 
@@ -11291,9 +11357,13 @@
           '<input type="number" id="set' + (key === 'breakfast' ? 'BreakfastDur' : key === 'lunch' ? 'LunchDur' : 'DinnerDur') + '" min="5" max="' + (key === 'dinner' ? '240' : '180') + '"></div>' +
         '</div>' +
         '<div class="routine-range" id="range-' + key + '"' + (s[key + 'Locked'] ? ' style="display:none"' : '') + '>' +
-          '<span class="routine-range-label">允许开始范围（最早 / 最晚）</span>' +
-          '<div class="routine-range-inputs"><input type="time" id="earliest-' + key + '" value="' + s[key + 'Earliest'] + '" aria-label="' + names[i] + '最早开始">' +
-          '<span class="sep">至</span><input type="time" id="latest-' + key + '" value="' + s[key + 'Latest'] + '" aria-label="' + names[i] + '最晚开始"></div>' +
+          '<span class="routine-range-label" id="range-label-' + key + '">允许开始范围</span>' +
+          '<div class="routine-values" role="group" aria-labelledby="range-label-' + key + '">' +
+            '<div class="field"><label for="earliest-' + key + '">最早开始</label>' +
+            '<input type="time" id="earliest-' + key + '" value="' + s[key + 'Earliest'] + '" aria-label="' + names[i] + '最早开始"></div>' +
+            '<div class="field"><label for="latest-' + key + '">最晚开始</label>' +
+            '<input type="time" id="latest-' + key + '" value="' + s[key + 'Latest'] + '" aria-label="' + names[i] + '最晚开始"></div>' +
+          '</div>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -11314,16 +11384,23 @@
   });
 
   document.getElementById('exportDataBtn').addEventListener('click', backupExportData);
-  document.getElementById('enablePersistentStorage').addEventListener('click', function () {
-    if (!navigator.storage || typeof navigator.storage.persist !== 'function') {
-      document.getElementById('backupStatus').textContent = '当前浏览器不支持申请本机持久存储。';
-      return;
+  document.getElementById('shareBackupBtn').addEventListener('click', shareBackupToICloud);
+  var storageProtectionBtn = document.getElementById('enablePersistentStorage');
+  function renderStorageProtection(enabled) {
+    var supported = !!navigator.storage && typeof navigator.storage.persist === 'function';
+    storageProtectionBtn.hidden = enabled || !supported;
+    document.getElementById('persistentStorageStatus').textContent = '本机持久存储：' +
+      (enabled ? '已启用' : !supported ? '当前浏览器不支持' : enabled === false ? '未启用' : '状态未知');
+  }
+  storageProtectionBtn.addEventListener('click', async function () {
+    storageProtectionBtn.disabled = true;
+    try {
+      renderStorageProtection(await navigator.storage.persist());
+    } catch (err) {
+      renderStorageProtection(null);
+    } finally {
+      storageProtectionBtn.disabled = false;
     }
-    navigator.storage.persist().then(function (granted) {
-      renderBackupStatus(!!granted);
-    }).catch(function () {
-      renderBackupStatus(false);
-    });
   });
   document.getElementById('importDataBtn').addEventListener('click', function () { document.getElementById('importDataFile').click(); });
   document.getElementById('importDataFile').addEventListener('change', function (e) {
@@ -11382,25 +11459,31 @@
     renderBgGrid();
     switchTab('routine');
     var onboarding = !data.onboardingComplete;
+    var settingsActions = document.getElementById('settingsActions');
+    var actionParent = document.querySelector(onboarding ? '#settingsScreen' : '#settingsScreen .settings-page-card');
+    if (settingsActions.parentElement !== actionParent) actionParent.appendChild(settingsActions);
+    document.getElementById('routineExtras').open = !onboarding;
+    document.getElementById('routineExtrasSummary').hidden = !onboarding;
     document.getElementById('settingsHeading').textContent = onboarding ? '先设置你的作息' : '设置';
     var saveButton = document.getElementById('settingsSave');
-    var savePosition = document.getElementById(onboarding ? 'settingsHeadingRow' : 'settingsActions');
-    if (saveButton.parentElement !== savePosition) savePosition.appendChild(saveButton);
+    saveButton.classList.toggle('icon-action', !onboarding);
     saveButton.setAttribute('aria-label', onboarding ? '继续到创建事项' : '完成设置');
     var intro = document.getElementById('settingsIntro');
     intro.hidden = !onboarding;
     intro.textContent = onboarding ? '确认或调整起床、睡觉和日常时间，之后可以随时修改。' : '';
   }
   function switchTab(name) {
+    document.getElementById('settingsActions').hidden = name === 'backup';
     var tabs = document.querySelectorAll('#setTabs .set-tab');
     tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.tab === name); });
     var panels = document.querySelectorAll('#settingsScreen .set-panel');
     panels.forEach(function (p) { p.style.display = (p.dataset.panel === name) ? '' : 'none'; });
     if (name === 'backup') {
+      renderBackupStatus();
       if (navigator.storage && typeof navigator.storage.persisted === 'function') {
-        navigator.storage.persisted().then(renderBackupStatus).catch(function () { renderBackupStatus(false); });
+        navigator.storage.persisted().then(renderStorageProtection).catch(function () { renderStorageProtection(null); });
       } else {
-        renderBackupStatus(false);
+        renderStorageProtection(null);
       }
     }
   }
