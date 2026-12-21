@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'jintian-zuo-shenme:' + self.registration.scope + ':';
-const CACHE = CACHE_PREFIX + '264';
+const CACHE = CACHE_PREFIX + '271';
 const ASSETS = [
   './',
   './index.html',
