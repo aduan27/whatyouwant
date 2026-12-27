@@ -448,59 +448,113 @@
   .habit-week-item.is-done .habit-week-dot { border-color: rgba(145,226,182,.52); background: rgba(79,165,121,.32); color: #ddffed; }
   .habit-week-item.is-today { color: #fff; }
   .habit-week-item.is-today .habit-week-dot { box-shadow: 0 0 0 2px rgba(121,205,255,.3); }
-  .habit-resources-section { display: grid; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--glass-line-soft); }
-  .habit-resources-section .habit-detail-section-title { min-height: 36px; }
-  .habit-resources-section .habit-detail-section-title > span { margin-left: auto; }
-  .habit-resources-section .icon-action { width: 36px; min-width: 36px; min-height: 36px; margin-right: -6px; }
+  .habit-resources-section { display: grid; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--glass-line-soft); }
+  .habit-resource-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+  .habit-resource-section-copy { display: grid; gap: 3px; min-width: 0; }
+  .habit-resource-section-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+  .habit-resource-section-title strong { color: var(--ink); font-size: 14px; font-weight: 700; }
+  .habit-resource-section-title span { color: var(--ink-soft); font-size: 11px; font-weight: 500; }
+  .habit-resource-section-note { color: var(--ink-soft); font-size: 11px; line-height: 1.35; }
+  .habit-resources-section .icon-action { width: 44px; min-width: 44px; min-height: 44px; margin-right: -4px; }
   .habit-resources-section .icon-action svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
   .habit-daily-resources-section { margin-top: 16px; }
-  .habit-daily-resources-section .habit-detail-section-title { flex-wrap: wrap; }
-  .habit-daily-resources-section .habit-detail-section-title > span:first-of-type { margin-left: auto; }
-  .habit-daily-resource-date { color: var(--ink-soft); font-size: 11px; }
-  .habit-daily-resource-row { display: flex; align-items: flex-start; gap: 8px; min-width: 0; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.075); }
+  .habit-daily-resource-row { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 58px; padding: 7px 0; border-top: 1px solid rgba(255,255,255,.075); }
+  .habit-daily-resource-main { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; min-height: 44px; padding: 3px 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+  .habit-daily-resource-main:active { opacity: .76; }
+  .habit-daily-resource-main:focus-visible { outline: 2px solid white; outline-offset: 3px; border-radius: 8px; }
   .habit-daily-resource-copy { display: grid; gap: 3px; flex: 1; min-width: 0; }
   .habit-daily-resource-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
-  .habit-daily-resource-copy small { color: var(--ink-soft); font-size: 11px; line-height: 1.4; }
-  .habit-daily-resource-copy p { margin: 0; color: rgba(255,255,255,.72); font-size: 12px; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-line; }
-  .habit-daily-resource-remove { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px; margin-top: -2px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+  .habit-daily-resource-copy small { color: var(--ink-soft); font-size: 12px; line-height: 1.4; }
+  .habit-daily-resource-copy p { margin: 0; color: rgba(255,255,255,.78); font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-line; }
+  .habit-daily-resource-remove { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-soft); cursor: pointer; }
   .habit-daily-resource-remove:active { background: rgba(255,255,255,.08); color: #fff; }
   .habit-daily-resource-remove svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .habit-resources-list { display: grid; gap: 6px; }
-  .habit-resources-empty { padding: 8px 0 2px; color: var(--ink-soft); font-size: 13px; }
+  .habit-resources-list { display: grid; }
+  .habit-resources-empty { padding: 12px 0 4px; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
   .habit-resource-row {
-    display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 52px;
+    display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 58px;
     border-top: 1px solid rgba(255,255,255,.075);
   }
   .habit-resource-main {
-    display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; padding: 6px 0;
+    display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; min-height: 44px; padding: 6px 0;
     border: 0; background: transparent; color: #fff; text-align: left; font: inherit; cursor: pointer;
   }
   .habit-resource-main:active { opacity: .76; }
   .habit-resource-main:focus-visible, .habit-resource-action:focus-visible { outline: 2px solid white; outline-offset: 2px; border-radius: 8px; }
   .habit-resource-icon {
-    display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 32px;
+    display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px;
     border-radius: 9px; background: rgba(121,205,255,.12); color: #bdeaff;
   }
   .habit-resource-icon.link { background: rgba(213,180,255,.13); color: #e4caff; }
   .habit-resource-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .habit-material-mark {
+    display: grid; place-items: center; width: 15px; height: 16px; flex: 0 0 15px;
+  }
+  .habit-material-mark svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .habit-material-mark.has-library { color: rgba(207,229,239,.82); }
+  .habit-material-mark.has-today { color: #a9e5ff; }
+  .habit-material-mark.has-today svg { fill: currentColor; }
+  .habit-material-mark.has-today .habit-material-spine { stroke: #294656; }
+  .habit-material-name {
+    display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; min-width: 0; vertical-align: middle;
+  }
+  .habit-material-name .habit-material-mark { align-self: start; margin-top: .16em; }
+  .habit-material-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  [data-habit-materials]:is(:focus-visible, :active) .habit-material-mark { color: #e5f5ff; }
+  #habitMaterialsDialog:modal {
+    inset: auto var(--safe-right) 0 var(--safe-left); width: calc(100% - var(--safe-left) - var(--safe-right));
+    max-width: 560px; max-height: min(74dvh, 680px, calc(100dvh - var(--safe-top) - 8px));
+    margin: 0 auto; padding: 10px 18px calc(10px + var(--safe-bottom));
+    overflow: hidden; border-radius: 21px 21px 0 0; background: rgba(38,55,66,.98);
+  }
+  .habit-materials-dialog[open] { display: flex; flex-direction: column; }
+  .habit-materials-dialog::backdrop { background: rgba(10,20,28,.52); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .habit-materials-head { display: flex; align-items: center; gap: 8px; min-height: 48px; flex: 0 0 auto; border-bottom: 1px solid rgba(255,255,255,.09); }
+  .habit-materials-head .habit-symbol { width: 32px; height: 32px; flex: 0 0 32px; }
+  .habit-materials-head .habit-symbol svg { width: 16px; height: 16px; }
+  .habit-materials-head h2 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: 16px; font-weight: 650; }
+  .habit-materials-close { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; margin-right: -8px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+  .habit-materials-close svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .habit-materials-body { display: grid; align-content: start; gap: 14px; min-height: 0; flex: 0 1 auto; padding: 14px 1px 12px; overflow: auto; overscroll-behavior: contain; }
+  .habit-materials-section { display: grid; gap: 7px; min-width: 0; }
+  .habit-materials-section + .habit-materials-section { padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); }
+  .modal .habit-materials-section h3 { margin: 0; color: #cde6f2; font: 650 14px var(--sans); letter-spacing: 0; }
+  .habit-materials-date { margin-left: 6px; color: var(--ink-soft); font-size: 12px; font-weight: 500; }
+  .habit-materials-row {
+    display: grid; grid-template-columns: 34px minmax(0,1fr) 20px; align-items: start; gap: 9px;
+    width: 100%; min-height: 54px; padding: 9px 1px; border: 0; border-top: 1px solid rgba(255,255,255,.07);
+    background: transparent; color: #fff; text-align: left; font: inherit; cursor: pointer;
+  }
+  .habit-materials-row:focus-visible { outline: 2px solid #d9f2ff; outline-offset: 1px; border-radius: 7px; }
+  .habit-materials-row:active { opacity: .75; }
+  .habit-materials-row .habit-resource-icon { width: 32px; height: 32px; }
+  .habit-materials-copy { display: grid; gap: 3px; min-width: 0; }
+  .habit-materials-copy strong { overflow-wrap: anywhere; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .habit-materials-copy small { overflow-wrap: anywhere; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
+  .habit-materials-preview { display: -webkit-box; overflow: hidden; overflow-wrap: anywhere; color: rgba(255,255,255,.8); font-size: 13px; line-height: 1.55; white-space: pre-line; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .habit-materials-arrow { align-self: center; width: 17px; height: 17px; fill: none; stroke: var(--ink-soft); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .habit-materials-empty { padding: 11px 0 4px; color: var(--ink-soft); font-size: 13px; }
+  .habit-materials-manage { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; flex: 0 0 auto; padding: 0 10px; border: 0; border-top: 1px solid rgba(255,255,255,.1); background: transparent; color: #c8eaff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .habit-materials-manage svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .habit-resource-copy { display: grid; gap: 2px; min-width: 0; }
   .habit-resource-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
   .habit-resource-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-soft); font-size: 11px; }
   .habit-resource-action {
-    display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px;
+    display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px;
     border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); cursor: pointer;
   }
   .habit-resource-action:active { background: rgba(255,255,255,.08); color: #fff; }
   .habit-resource-action svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .habit-resource-dialog {
-    width: calc(100% - 28px); max-width: 430px; padding: 18px 16px 16px; border-radius: 22px;
+    width: calc(100% - 28px); max-width: 430px; max-height: min(88dvh, 720px); padding: 18px 16px 16px; border-radius: 20px;
     background: rgba(38,55,66,.98);
   }
-  .habit-resource-dialog[open] { display: block; }
+  .habit-resource-dialog[open] { display: flex; flex-direction: column; }
+  .habit-resource-dialog form { display: flex; flex: 1; flex-direction: column; min-height: 0; }
   .habit-resource-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; }
   .habit-resource-head h2 { margin: 0; color: #fff; font-size: 18px; letter-spacing: 0; }
   .habit-resource-head .icon-action { width: 44px; min-width: 44px; margin-right: -8px; }
-  .habit-resource-body { display: grid; gap: 4px; margin-top: 12px; }
+  .habit-resource-body { display: grid; gap: 4px; min-height: 0; margin-top: 12px; }
   .habit-resource-dialog .field { margin-bottom: 10px; }
   .habit-resource-dialog .field span { display: block; margin-bottom: 6px; color: #fff; font-size: 13px; font-weight: 600; }
   .habit-resource-dialog .field input, .habit-resource-dialog .field textarea {
@@ -508,47 +562,70 @@
     border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; font: inherit; font-size: 15px; line-height: 1.45;
   }
   .habit-resource-dialog .field input { min-height: 44px; }
-  .habit-resource-dialog .field textarea { min-height: 130px; resize: vertical; }
-  .habit-resource-dialog .field :is(input, textarea):focus { outline: none; border-color: var(--accent); }
+  .habit-resource-dialog .field textarea { min-height: 150px; resize: vertical; }
+  .habit-resource-dialog .field :is(input, textarea):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(79,179,232,.18); }
+  .habit-resource-hint { margin: -2px 0 10px; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
   .habit-resource-error { margin: 2px 0 0; color: #ffccc2; font-size: 13px; line-height: 1.45; }
-  .habit-resource-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .habit-resource-actions { display: flex; align-items: center; gap: 8px; padding-top: 8px; margin-top: auto; }
   .habit-resource-actions .danger-action { margin-right: auto; color: #ffc1bb; }
-  .habit-daily-picker { width: calc(100% - 28px); max-width: 430px; padding: 18px 16px 16px; border-radius: 22px; background: rgba(38,55,66,.98); }
-  .habit-daily-picker[open] { display: block; }
+  .habit-daily-picker { width: calc(100% - 28px); max-width: 430px; max-height: min(86dvh, 720px); padding: 18px 16px 16px; border-radius: 20px; background: rgba(38,55,66,.98); }
+  .habit-daily-picker[open] { display: flex; flex-direction: column; }
   .habit-daily-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; }
   .habit-daily-picker-head h2 { margin: 0; color: #fff; font-size: 18px; letter-spacing: 0; }
   .habit-daily-picker-head .icon-action { width: 44px; min-width: 44px; margin-right: -8px; }
-  .habit-daily-picker-note { margin: 8px 0 12px; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
-  .habit-daily-picker-list { display: grid; gap: 6px; max-height: min(52vh, 420px); overflow: auto; overscroll-behavior: contain; }
-  .habit-daily-picker-row { display: flex; align-items: center; gap: 9px; min-width: 0; width: 100%; padding: 10px 0; border: 0; border-top: 1px solid rgba(255,255,255,.075); background: transparent; color: #fff; text-align: left; font: inherit; cursor: pointer; }
+  .habit-daily-picker-note { margin: 8px 0 12px; color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+  .habit-daily-picker-list { display: grid; min-height: 0; max-height: min(52dvh, 420px); overflow: auto; overscroll-behavior: contain; }
+  .habit-daily-picker-row { display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; min-height: 56px; padding: 8px 0; border: 0; border-top: 1px solid rgba(255,255,255,.075); background: transparent; color: #fff; text-align: left; font: inherit; cursor: pointer; }
   .habit-daily-picker-row[aria-pressed="true"] { color: #eafff1; }
   .habit-daily-picker-row .habit-resource-copy { flex: 1; }
   .habit-daily-picker-row .habit-resource-copy small { color: var(--ink-soft); }
-  .habit-daily-picker-check { display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 24px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; color: transparent; }
+  .habit-daily-picker-check { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; color: transparent; }
   .habit-daily-picker-row[aria-pressed="true"] .habit-daily-picker-check { border-color: rgba(145,226,182,.72); background: rgba(79,165,121,.38); color: #eaffed; }
   .habit-daily-picker-check svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .habit-daily-picker-create { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 42px; margin-top: 12px; border: 1px dashed rgba(145,226,182,.48); border-radius: 10px; background: rgba(79,165,121,.08); color: #ddffed; font: inherit; cursor: pointer; }
+  .habit-daily-picker-create { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 48px; flex: 0 0 auto; margin-top: 12px; border: 1px solid rgba(145,226,182,.35); border-radius: 10px; background: rgba(79,165,121,.12); color: #ddffed; font: inherit; cursor: pointer; }
   .habit-daily-picker-create svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-  .resource-library-dialog { width: calc(100% - 28px); max-width: 520px; max-height: min(86vh, 720px); padding: 18px 16px 16px; border-radius: 22px; background: rgba(38,55,66,.98); }
-  .resource-library-dialog[open] { display: block; }
+  .resource-library-dialog { width: calc(100% - 28px); max-width: 520px; max-height: min(86dvh, 720px); padding: 18px 16px 16px; border-radius: 20px; background: rgba(38,55,66,.98); }
+  .resource-library-dialog[open] { display: flex; flex-direction: column; min-width: 0; box-sizing: border-box; }
   .resource-library-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px; }
   .resource-library-head h2 { margin: 0; color: #fff; font-size: 18px; letter-spacing: 0; }
   .resource-library-head .icon-action { width: 44px; min-width: 44px; margin-right: -8px; }
-  .resource-library-search { width: 100%; min-height: 42px; margin: 12px 0 10px; padding: 0 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; background: rgba(255,255,255,.06); color: #fff; font: inherit; }
-  .resource-library-search:focus { outline: none; border-color: var(--accent); }
-  .resource-library-count { margin: 0 0 8px; color: var(--ink-soft); font-size: 12px; }
-  .resource-library-list { display: grid; gap: 6px; max-height: min(64vh, 540px); overflow: auto; overscroll-behavior: contain; }
-  .resource-library-row { display: flex; align-items: flex-start; gap: 9px; min-width: 0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.075); }
-  .resource-library-main { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 9px; flex: 1; min-width: 0; padding: 0; border: 0; background: transparent; color: #fff; text-align: left; font: inherit; cursor: pointer; }
+  .resource-library-search { display: block; width: 100%; min-width: 0; min-height: 46px; box-sizing: border-box; flex: 0 0 auto; margin: 12px 0 10px; padding: 0 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 11px; background: rgba(255,255,255,.08); color: #fff; font: inherit; }
+  .resource-library-search:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(79,179,232,.18); }
+  .resource-library-count { flex: 0 0 auto; margin: 0 0 4px; color: var(--ink-soft); font-size: 12px; }
+  .resource-library-list { display: grid; min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain; }
+  .resource-library-row { display: flex; align-items: flex-start; gap: 9px; min-width: 0; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.075); }
+  .resource-library-main { display: grid; grid-template-columns: 34px minmax(0, 1fr) 24px; gap: 10px; flex: 1; min-width: 0; min-height: 44px; padding: 0; border: 0; background: transparent; color: #fff; text-align: left; font: inherit; cursor: pointer; }
   .resource-library-main:active { opacity: .76; }
   .resource-library-copy { display: grid; gap: 3px; min-width: 0; }
-  .resource-library-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
-  .resource-library-copy small { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--ink-soft); font-size: 11px; }
-  .resource-library-source { flex: 0 0 auto; padding: 2px 6px; border-radius: 5px; background: rgba(121,205,255,.12); color: #bdeaff; font-style: normal; line-height: 1.35; }
-  .resource-library-source.daily { background: rgba(145,226,182,.12); color: #c5f3d7; }
+  .resource-library-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; }
+  .resource-library-copy small { display: flex; align-items: center; gap: 7px; min-width: 0; color: var(--ink-soft); font-size: 12px; }
+  .resource-library-source { flex: 0 0 auto; padding: 3px 7px; border-radius: 6px; background: rgba(121,205,255,.14); color: #c7edff; font-style: normal; line-height: 1.35; }
+  .resource-library-source.daily { background: rgba(145,226,182,.14); color: #d4f8e1; }
   .resource-library-context { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .resource-library-copy p { margin: 0; color: rgba(255,255,255,.72); font-size: 12px; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-line; }
+  .resource-library-copy p { margin: 2px 0 0; color: rgba(255,255,255,.78); font-size: 13px; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: pre-line; }
   .resource-library-empty { padding: 24px 0; color: var(--ink-soft); text-align: center; font-size: 13px; }
+  .resource-reader-dialog { width: calc(100% - 24px); max-width: 560px; min-height: min(64dvh, 560px); max-height: min(88dvh, 760px); padding: 18px 18px 16px; border-radius: 20px; background: rgba(38,55,66,.99); }
+  .resource-reader-dialog[open] { display: flex; flex-direction: column; }
+  .resource-reader-head { display: flex; align-items: center; gap: 8px; min-height: 42px; }
+  .resource-reader-head h2 { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; color: #fff; font-size: 18px; line-height: 1.35; }
+  .resource-reader-head .icon-action { width: 40px; min-width: 40px; min-height: 40px; }
+  .resource-reader-back { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; margin-left: -8px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+  .resource-reader-back:active { background: rgba(255,255,255,.08); color: #fff; }
+  .resource-reader-back svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .resource-reader-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 0; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
+  .resource-reader-content { flex: 1; min-height: 40px; margin: 18px 0 0; overflow: auto; overscroll-behavior: contain; color: rgba(255,255,255,.94); font-size: 16px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .resource-reader-url { margin-top: 16px; padding: 11px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; color: #d9c9ff; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+  .resource-reader-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 0 max(2px, env(safe-area-inset-bottom, 0px)); margin-top: auto; }
+  .resource-reader-actions[hidden] { display: none !important; }
+  @media (max-width: 520px) {
+    .habit-daily-picker { max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+    .habit-daily-picker-list { max-height: none; flex: 1; }
+    .resource-library-dialog { max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+    .resource-reader-dialog { min-height: min(80dvh, 700px); max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px); padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+    .habit-resource-dialog { max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+  }
+  .resource-open-indicator { display: grid; place-items: center; width: 24px; height: 32px; flex: 0 0 24px; margin-left: auto; color: var(--ink-soft); }
+  .resource-open-indicator svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .habit-edit-resources {
     display: flex; align-items: center; gap: 12px; min-height: 52px; margin-top: 12px; padding: 8px 0;
     border-top: 1px solid var(--glass-line-soft);
@@ -908,6 +985,17 @@
   #todoList .anniversary-card-main { gap: 10px; }
   .list-detail { padding: 0; border: 0; text-align: left; background: none; color: inherit; font: inherit; cursor: pointer; }
   .list-detail .habit-card-title { display: block; }
+  #todoList .habit-card-title-row { display: flex; min-width: 0; align-items: center; gap: 4px; }
+  #todoList .habit-card-title-row .list-detail { position: relative; min-width: 0; flex: 1; }
+  #todoList .habit-material-entry {
+    position: relative; z-index: 1; width: 32px; height: 32px; flex: 0 0 32px;
+    display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px;
+    background: transparent; color: inherit; cursor: pointer; touch-action: manipulation;
+  }
+  #todoList .habit-material-entry .habit-material-mark { width: 17px; height: 18px; }
+  #todoList .habit-material-entry .habit-material-mark svg { width: 16px; height: 16px; }
+  #todoList .habit-material-entry:active { background: rgba(121,205,255,.12); }
+  #todoList .habit-material-entry:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .list-detail::after { content: ''; position: absolute; inset: 0; }
   .list-detail:focus-visible, .record-progress:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   button.record-progress {
@@ -962,6 +1050,19 @@
   .task-pool-progress svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
   .task-pool-progress:active { background: rgba(79,179,232,.16); transform: scale(.94); }
   .task-pool-check:focus-visible, .task-pool-title:focus-visible, .task-pool-progress:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+  .quick-order-grip {
+    width: 32px; height: 44px; flex: 0 1 32px; display: grid; place-items: center;
+    padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--ink-soft);
+    cursor: grab; touch-action: none; user-select: none; -webkit-touch-callout: none;
+  }
+  .quick-order-grip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .quick-order-grip:active, .quick-order-grip:focus-visible { color: #fff; }
+  .quick-order-grip:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+  .task-pool-swipe.quick-order-dragging { opacity: .5; }
+  .task-pools.quick-order-dragging { cursor: grabbing; }
+  .task-pool-swipe.quick-order-before { box-shadow: inset 2px 0 0 var(--accent); }
+  .task-pool-swipe.quick-order-after { box-shadow: inset -2px 0 0 var(--accent); }
+  .task-pool-swipe.quick-order-dragging .quick-order-grip { color: #fff; cursor: grabbing; }
   .item-more-btn {
     width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center;
     padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); cursor: pointer;
@@ -1906,6 +2007,8 @@
   .timeline .task-pool h3 { grid-column: 1 / -1; margin: 0 0 -10px -26px; }
   .timeline .task-pool-row { flex-direction: column; gap: 5px; padding: 2px 0 4px; }
   .timeline .task-pool-leading { width: 48px; flex-basis: 48px; }
+  .timeline .task-pool-leading:has(.quick-order-grip) { width: 100%; display: flex; justify-content: center; align-items: center; }
+  .timeline .task-pool-leading > .pending-grip { width: 28px; flex: 0 1 28px; }
   #planCard .timeline .task-pool-check:has(.habit-symbol) {
     display: grid; place-items: center; width: 48px; height: 48px; background: transparent;
   }
@@ -1932,6 +2035,11 @@
   .timeline .task-pool-title {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere;
     white-space: normal; text-align: center; max-width: 100%; min-height: 25px; font-size: 15px; line-height: 1.4;
+  }
+  .task-pool-title[data-habit-materials] { min-height: 44px; }
+  .timeline .task-pool-title[data-habit-materials] { display: block; min-height: 32px; }
+  .timeline .task-pool-title .habit-material-label {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
   }
   .timeline .task-pool-meta { margin: 0; max-width: 100%; justify-content: center; }
   #planCard .timeline .task-pool-row:has(.task-pool-check) .task-pool-meta > :is(.habit-meta-tag.progress, .task-info-tag--progress) { display: none; }
@@ -2975,10 +3083,15 @@
           <div class="habit-week-strip" id="habitDetailWeek"></div>
         </section>
       <section class="habit-resources-section habit-daily-resources-section" aria-labelledby="habitDailyResourcesTitle">
-        <div class="habit-detail-section-title">
-          <strong id="habitDailyResourcesTitle">今日使用</strong>
-          <span class="habit-daily-resource-date" id="habitDailyResourcesDate"></span>
-          <span id="habitDailyResourcesCount"></span>
+        <div class="habit-resource-section-head">
+          <div class="habit-resource-section-copy">
+            <div class="habit-resource-section-title">
+              <strong id="habitDailyResourcesTitle">今日使用</strong>
+              <span id="habitDailyResourcesDate"></span>
+              <span id="habitDailyResourcesCount"></span>
+            </div>
+            <span class="habit-resource-section-note">只关联到这一天，不会修改习惯资料</span>
+          </div>
           <button class="btn ghost icon-action bare-action accent-action" id="habitDailyResourceAdd" type="button" aria-label="添加今日资料" title="添加今日资料">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           </button>
@@ -2986,9 +3099,14 @@
         <div class="habit-resources-list" id="habitDailyResourcesList"></div>
       </section>
       <section class="habit-resources-section" aria-labelledby="habitResourcesTitle">
-        <div class="habit-detail-section-title">
-          <strong id="habitResourcesTitle">习惯资料</strong>
-          <span id="habitResourcesCount"></span>
+        <div class="habit-resource-section-head">
+          <div class="habit-resource-section-copy">
+            <div class="habit-resource-section-title">
+              <strong id="habitResourcesTitle">习惯资料</strong>
+              <span id="habitResourcesCount"></span>
+            </div>
+            <span class="habit-resource-section-note">长期保存，可添加到之后的任意一天</span>
+          </div>
           <button class="btn ghost icon-action bare-action accent-action" id="habitResourceAdd" type="button" aria-label="添加资料" title="添加资料">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           </button>
@@ -3025,6 +3143,40 @@
       <div class="resource-library-list" id="resourceLibraryList"></div>
     </dialog>
 
+    <dialog class="modal todo-dialog habit-materials-dialog" id="habitMaterialsDialog" aria-labelledby="habitMaterialsTitle" tabindex="-1">
+      <div class="habit-materials-head">
+        <span id="habitMaterialsSymbol"></span>
+        <h2 id="habitMaterialsTitle"></h2>
+        <button class="habit-materials-close" id="habitMaterialsClose" type="button" aria-label="关闭资料" title="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="habit-materials-body" id="habitMaterialsBody"></div>
+      <button class="habit-materials-manage" id="habitMaterialsManage" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+        <span>习惯详情与资料管理</span>
+      </button>
+    </dialog>
+
+    <dialog class="modal todo-dialog resource-reader-dialog" id="resourceReaderDialog" aria-labelledby="resourceReaderTitle" tabindex="-1">
+      <div class="resource-reader-head">
+        <button class="resource-reader-back" id="resourceReaderBack" type="button" aria-label="返回" title="返回">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11"/></svg>
+        </button>
+        <h2 id="resourceReaderTitle"></h2>
+        <button class="btn ghost icon-action bare-action" id="resourceReaderClose" type="button" aria-label="关闭" title="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="resource-reader-meta" id="resourceReaderMeta"></p>
+      <div class="resource-reader-content" id="resourceReaderContent"></div>
+      <div class="resource-reader-url" id="resourceReaderUrl" hidden></div>
+      <div class="resource-reader-actions" id="resourceReaderActions">
+        <button class="btn ghost" id="resourceReaderEdit" type="button">编辑</button>
+        <button class="btn primary" id="resourceReaderOpenLink" type="button" hidden>打开链接</button>
+      </div>
+    </dialog>
+
     <dialog class="modal todo-dialog habit-resource-dialog" id="habitResourceDialog" aria-labelledby="habitResourceTitle" tabindex="-1">
       <form id="habitResourceForm" novalidate>
         <div class="habit-resource-head">
@@ -3042,6 +3194,7 @@
             <span>内容</span>
             <textarea id="habitResourceBody" rows="7" maxlength="5000" placeholder="记录动作、步骤、配方或粘贴 https:// 链接"></textarea>
           </label>
+          <p class="habit-resource-hint">粘贴 http:// 或 https:// 链接会自动识别；其他内容会作为文字资料保存。</p>
           <p class="habit-resource-error" id="habitResourceError" role="alert" hidden></p>
         </div>
         <div class="habit-resource-actions">
@@ -3379,7 +3532,7 @@
       <button class="btn primary" id="settingsSave" type="button">保存</button>
     </div>
     <div id="routineFeedback" role="status"></div>
-        <div class="settings-version"><span id="appVersion">v279</span><button type="button" id="checkUpdate">检查更新</button></div>
+        <div class="settings-version"><span id="appVersion">v285</span><button type="button" id="checkUpdate">检查更新</button></div>
     <div id="updateResult" role="status"></div>
   </div>
 </section>
@@ -3837,6 +3990,14 @@
   }
   if (!data.todos || typeof data.todos !== 'object' || Array.isArray(data.todos)) data.todos = {};
   if (!Array.isArray(data.taskInbox)) data.taskInbox = [];
+  var quickOrderMigrated = false;
+  if (data.quickOrder !== undefined) {
+    var normalizedQuickOrder = Array.isArray(data.quickOrder) ? Array.from(new Set(data.quickOrder.filter(validQuickOrderKey))) : [];
+    if (JSON.stringify(normalizedQuickOrder) !== JSON.stringify(data.quickOrder)) {
+      data.quickOrder = normalizedQuickOrder;
+      quickOrderMigrated = true;
+    }
+  }
   if (!data.completionMeta || typeof data.completionMeta !== 'object' || Array.isArray(data.completionMeta)) {
     data.completionMeta = {};
   }
@@ -3900,7 +4061,7 @@
       planMigrated = true;
     }
   });
-  if (workTaskMigrated || planMigrated || dailyResourcesMigrated) save();
+  if (workTaskMigrated || planMigrated || dailyResourcesMigrated || quickOrderMigrated) save();
   var durationMigrated = false;
   var legacyElasticMoved = [];
   Object.keys(data.todos).forEach(function (dateKey) {
@@ -6305,6 +6466,7 @@
       var bucket = { group: available ? (done ? 'checked' : 'today') : 'planned', date: ended ? a.endDate : nextDate || key };
       var id = escapeText(a.id);
       var name = escapeText(a.name);
+      var materials = habitMaterialEntry(a, key);
       var meta = available ? habitMetaTags(a, date, { todo: true, separateProgress: true }) :
         '<span class="habit-meta-tag">' + escapeText(habitFrequencyLabel(a)) + '</span>' +
         '<span class="habit-meta-tag">' + (ended ? shortDate(parseDay(a.endDate)) + '结束' : nextDate ? '下次 ' + shortDate(parseDay(nextDate)) : '暂无安排') + '</span>';
@@ -6326,7 +6488,10 @@
         '<div class="todo-row habit habit-card' + (done ? ' done' : '') + '" style="--activity-color:' + getColor(a) + '">' +
         '<span class="task-leading-slot">' + leading + '</span>' +
         '<div class="habit-card-main list-copy">' +
-          '<button class="list-detail" type="button" data-habit-action="detail" data-habit-id="' + id + '" aria-label="查看习惯：' + name + '"><span class="habit-card-title">' + name + '</span></button>' +
+          '<div class="habit-card-title-row">' +
+            '<button class="list-detail" type="button" data-habit-action="detail" data-habit-id="' + id + '" aria-label="查看习惯：' + name + '"><span class="habit-card-title">' + name + '</span></button>' +
+            (materials.status.style ? '<button class="habit-material-entry" type="button" data-habit-material-entry="' + id + '" data-habit-material-date="' + escapeText(key) + '"' + materials.entryAttrs + ' title="查看资料">' + materials.mark + '</button>' : '') +
+          '</div>' +
           '<span class="habit-card-meta"><span class="habit-card-meta-tags">' + meta + '</span></span>' +
         '</div>' +
         summary +
@@ -6534,7 +6699,8 @@
       if (Number.isFinite(meta?.scheduledStart)) scheduledStarts.push(meta.scheduledStart);
       var occurrence = getDayPlan(date).activityTimes?.[habit.id] || habit;
       var context = scheduleViewMode === 'list' ? '' : key === todayStr(new Date()) && !todayView.planning ? occurrence.time : completionContext(meta);
-      rows.push('<div class="completed-task-row"><button type="button" class="completed-task completed-habit" data-timeline-detail-kind="habit" data-timeline-detail-id="' + escapeText(habit.id) + '" aria-haspopup="dialog">' + check + '<span class="completed-task-title">' + escapeText(habit.name) +
+      var materials = habitMaterialEntry(habit, key);
+      rows.push('<div class="completed-task-row"><button type="button" class="completed-task completed-habit" data-timeline-detail-kind="habit" data-timeline-detail-id="' + escapeText(habit.id) + '" aria-haspopup="dialog"' + materials.attrs + '>' + check + '<span class="completed-task-title">' + materials.name +
         '</span>' + (context ? '<span class="completed-context">' + escapeText(context) + '</span>' : '') +
         '</button><span class="completed-kind-icon" data-kind="habit" role="img" aria-label="习惯" title="习惯">' + completedKindIcon('habit') + '</span>' +
         taskActionButton('undo-habit', escapeText(habit.id), '撤销打卡：' + escapeText(habit.name)) + '</div>');
@@ -6845,42 +7011,53 @@
         '" aria-label="更多操作：' + escapeText(name) + '" title="更多操作">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>';
     }
+    var canReorderQuick = !list && !todayView.planning && selectedKey === today;
+    function quickOrderGrip(key, name) {
+      if (!key) return '';
+      return '<button class="quick-order-grip" type="button" data-quick-order-grip="1" aria-label="拖动调整优先级：' +
+        escapeText(name) + '，可用方向键" title="拖动调整优先级"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path d="m3 16 4 4 4-4M7 20V4m14 4-4-4-4 4m4-4v16"/></svg></button>';
+    }
 
     function listTime(item) {
       if (!list || !item.time || item.schedulePending) return '';
       return appointmentTime(toMin(item.time), selectedKey === today ? now.getHours() * 60 + now.getMinutes() : -60);
     }
-    function taskRow(task, overdue, dated) {
+    function taskRow(task, overdue, dated, orderKey) {
       var id = escapeText(task.id);
+      var scheduleGrip = !list && dated && !isPast(state.selected) ? pendingGrip(id, escapeText(task.title), 0, 1439, 0) : '';
       return '<div class="task-swipe task-pool-swipe" data-card-kind="task" data-todo-id="' + id +
+        (orderKey ? '" data-quick-order-key="' + escapeText(orderKey) : '') +
         '" data-task-date="' + selectedKey + '">' +
         '<div class="task-swipe-actions" hidden">' + taskActionButton('delete', id, '删除') + '</div>' +
         '<span class="task-swipe-feedback" aria-hidden="true" hidden>✓</span>' +
         '<div class="task-pool-row' + (overdue ? ' is-overdue' : '') + '">' +
-        '<span class="task-pool-leading">' + (todayView.planning ? editMarker(task) :
+        '<span class="task-pool-leading">' + (orderKey ? scheduleGrip : '') + (todayView.planning ? editMarker(task) :
           '<button class="task-pool-check" type="button" data-task-action="complete" data-task-id="' + id +
           '" data-task-date="' + selectedKey + '" aria-label="' + escapeText(taskCheckLabel(task)) + '"' +
           (isFuture(state.selected) ? ' disabled' : '') + '>' + (list ? progressRing(task.progress, task.targetValue) :
-            habitSymbol(task, task.progress, task.targetValue)) + '</button>') + '</span>' +
+            habitSymbol(task, task.progress, task.targetValue)) + '</button>') + quickOrderGrip(orderKey, task.title) + '</span>' +
         '<div class="task-pool-main">' +
           '<button class="task-pool-title" type="button" data-task-action="detail" data-task-id="' + id + '" aria-haspopup="dialog">' + escapeText(task.title) + '</button>' +
         '<div class="task-pool-meta">' + (dated ? listTime(task) : '') + taskInfoTags(task, dated ? selectedKey : '', { hideFlexibleTag: true, progressDate: todayView.planning ? '' : selectedKey, dayList: true }) + '</div>' +
         '</div>' +
         '<span class="task-pool-actions">' + itemMoreButton('task', task.id, selectedKey, task.title) +
-        (!list && dated && !isPast(state.selected) ? pendingGrip(id, escapeText(task.title), 0, 1439, 0) : '') +
+        (orderKey ? '' : scheduleGrip) +
         '</span>' +
         '</div></div>';
     }
 
-    function habitRow(activity) {
+    function habitRow(activity, orderKey) {
       var id = escapeText(activity.id);
+      var materials = habitMaterialEntry(activity, selectedKey);
       var goal = habitGoalInfo(activity);
       var todayProgress = Math.min(goal.value, habitProgressValue(activity, selectedKey));
       var unit = goal.quantity ? goal.unit : '次';
       var checkDisabled = isFuture(state.selected);
       var checkClass = 'task-pool-check' + (checkDisabled ? ' is-disabled' : '');
       var time = listTime(Object.assign({}, activity, plan.activityTimes?.[activity.id]));
-      return '<div class="task-swipe task-pool-swipe" data-card-kind="habit" data-habit-id="' + id + '" data-pool-date="' + selectedKey + '">' +
+      return '<div class="task-swipe task-pool-swipe" data-card-kind="habit" data-habit-id="' + id +
+        (orderKey ? '" data-quick-order-key="' + escapeText(orderKey) : '') + '" data-pool-date="' + selectedKey + '">' +
         '<div class="task-swipe-actions" hidden">' +
           '<button class="btn ghost icon-action bare-action danger-action" type="button" data-habit-action="delete" data-habit-id="' + id +
             '" aria-label="删除习惯：' + escapeText(activity.name) + '" title="删除习惯">' +
@@ -6891,9 +7068,10 @@
           '<span class="task-pool-leading">' + (todayView.planning ? editMarker(activity) :
           '<button class="' + checkClass + '" type="button" data-habit-complete-date="' + selectedKey +
           '" data-habit-id="' + id + '"' + (checkDisabled ? ' disabled aria-label="未来事项不能提前完成：' + escapeText(activity.name) + '"' :
-            habitCheckAttrs(activity, '完成今日习惯：' + activity.name)) + '>' + habitSymbol(activity, todayProgress, goal.value) + '</button>') + '</span>' +
+            habitCheckAttrs(activity, '完成今日习惯：' + activity.name)) + '>' + habitSymbol(activity, todayProgress, goal.value) + '</button>') +
+          quickOrderGrip(orderKey, activity.name) + '</span>' +
           '<div class="task-pool-main">' +
-            '<button class="task-pool-title" type="button" data-habit-action="detail" data-habit-id="' + id + '" aria-haspopup="dialog">' + escapeText(activity.name) + '</button>' +
+            '<button class="task-pool-title" type="button" data-habit-action="detail" data-habit-id="' + id + '" aria-haspopup="dialog"' + materials.attrs + '>' + materials.name + '</button>' +
             (time || goal.quantity ? '<div class="task-pool-meta">' + time + (goal.quantity ? progressLabel('habit-meta-tag progress', todayProgress + '/' + goal.value + ' ' + unit) : '') + '</div>' : '') +
           '</div>' +
           '<span class="task-pool-actions">' + itemMoreButton('habit', activity.id, selectedKey, activity.name) + '</span>' +
@@ -6922,7 +7100,20 @@
     datedTasks = list ? dayTasks : dayTasks.filter(isDateOnlyTask);
     quick = dayQuick;
     checkinHabits = list ? dayHabits : dayHabits.filter(function (activity) { return !habitIsTimeType(activity); });
-    var count = quick.length + checkinHabits.length + datedTasks.length;
+    var poolEntries = datedTasks.map(function (task) {
+      return { kind: 'task', item: task, key: 'task:' + task.id, overdue: false, dated: true };
+    }).concat(quick.map(function (item) {
+      return { kind: 'task', item: item.task, key: 'task:' + item.task.id, overdue: item.info.rank === 0, dated: false };
+    })).concat(checkinHabits.map(function (activity) {
+      return { kind: 'habit', item: activity, key: 'habit:' + activity.id };
+    }));
+    if (canReorderQuick && Array.isArray(data.quickOrder)) {
+      var quickOrderRank = new Map(data.quickOrder.map(function (key, index) { return [key, index]; }));
+      poolEntries.sort(function (a, b) {
+        return (quickOrderRank.get(a.key) ?? quickOrderRank.size) - (quickOrderRank.get(b.key) ?? quickOrderRank.size);
+      });
+    }
+    var count = poolEntries.length;
     var previewLimit = 3;
     var limited = !list && !todayView.planning && selectedKey === today && count > previewLimit;
     if (!list && count <= previewLimit) todayView.more = false;
@@ -6932,15 +7123,156 @@
     pool.hidden = !list && count === 0;
     pool.innerHTML = count ?
       '<section class="task-pool">' + heading +
-        datedTasks.map(function (task) { return taskRow(task, false, true); }).join('') +
-        quick.map(function (item) { return taskRow(item.task, item.info.rank === 0); }).join('') +
-        checkinHabits.map(habitRow).join('') +
+        poolEntries.map(function (entry) {
+          var orderKey = canReorderQuick && validQuickOrderKey(entry.key) ? entry.key : '';
+          return entry.kind === 'habit' ? habitRow(entry.item, orderKey) :
+            taskRow(entry.item, entry.overdue, entry.dated, orderKey);
+        }).join('') +
       '</section>' : list ? '<div class="empty">没有待完成的任务</div>' : '';
     // Keep every pending grip available to the gap picker, even when the list is folded.
     if (limited && !todayView.more) {
       pool.querySelectorAll('.task-pool-swipe').forEach(function (row, index) { row.hidden = index >= previewLimit; });
     }
   }
+
+  function validQuickOrderKey(key) {
+    return typeof key === 'string' && /^(task|habit):[a-zA-Z0-9_-]{1,64}$/.test(key);
+  }
+
+  function saveQuickOrder(desired) {
+    var desiredSet = new Set(desired);
+    var cursor = 0;
+    // Refill the visible slots while retaining priorities for items not available today.
+    var next = (data.quickOrder || []).filter(function (key) {
+      return key.startsWith('task:') ? !!getTask(key.slice(5)) : !!getAct(key.slice(6));
+    }).map(function (key) {
+      return desiredSet.has(key) ? desired[cursor++] : key;
+    });
+    while (cursor < desired.length) next.push(desired[cursor++]);
+    data.quickOrder = next;
+    save();
+  }
+
+  // 「随时可做」只在今天页时间线视图排序，手柄与左右滑动、打卡按钮相互独立。
+  (function initQuickOrderDrag() {
+    var pool = document.getElementById('taskPools');
+    var nav = document.getElementById('appNav');
+    var rowSelector = '.task-pool-swipe[data-quick-order-key]';
+    var session = null;
+    var raf = 0;
+
+    function canReorder() {
+      return state.screen === 'calendarScreen' && scheduleViewMode === 'timeline' &&
+        !todayView.planning && todayStr(state.selected) === todayStr(new Date());
+    }
+    function rows() {
+      return Array.from(pool.querySelectorAll(rowSelector));
+    }
+    function reorder(row, target, focusGrip) {
+      var list = rows();
+      var from = list.indexOf(row);
+      var to = list.indexOf(target);
+      if (from < 0 || to < 0 || to === from || target.hidden) return;
+      var keys = list.map(function (item) { return item.dataset.quickOrderKey; });
+      var key = keys.splice(from, 1)[0];
+      keys.splice(to, 0, key);
+      saveQuickOrder(keys);
+      renderTaskPools();
+      if (focusGrip) {
+        var grip = pool.querySelector('[data-quick-order-key="' + CSS.escape(key) + '"] .quick-order-grip');
+        grip?.focus({ preventScroll: true });
+        grip?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+    }
+    function rowAt(x, y) {
+      var row = document.elementFromPoint(x, y)?.closest(rowSelector);
+      return row && pool.contains(row) && !row.hidden ? row : null;
+    }
+    function markTarget(target) {
+      session.target?.classList.remove('quick-order-before', 'quick-order-after');
+      session.target = target && target !== session.row ? target : null;
+      if (session.target) {
+        var after = session.row.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING;
+        target.classList.add(after ? 'quick-order-after' : 'quick-order-before');
+      }
+    }
+    function finish(target) {
+      cancelAnimationFrame(raf);
+      if (!session) return;
+      var current = session;
+      markTarget(null);
+      session = null;
+      pool.classList.remove('quick-order-dragging');
+      current.row.classList.remove('quick-order-dragging');
+      if (pool.hasPointerCapture(current.pointerId)) pool.releasePointerCapture(current.pointerId);
+      if (target && current.active && canReorder()) reorder(current.row, target, false);
+    }
+    function updateTarget() {
+      if (!session || !session.row.isConnected || !canReorder()) return finish(null);
+      var x = session.pointerX, y = session.pointerY;
+      var bounds = pool.getBoundingClientRect();
+      var bottom = Math.min(window.innerHeight, nav.getBoundingClientRect().top);
+      if (x >= bounds.left && x <= bounds.right && y >= 0 && y < bottom) {
+        var delta = y < 72 ? -7 : y > bottom - 40 ? 7 : 0;
+        if (delta) {
+          var previous = window.scrollY;
+          window.scrollBy(0, delta);
+          if (window.scrollY !== previous) raf = requestAnimationFrame(updateTarget);
+        }
+      }
+      markTarget(rowAt(x, y));
+    }
+    function movePointer(e) {
+      if (!session || session.pointerId !== e.pointerId) return;
+      if (!session.active) {
+        if (Math.hypot(e.clientX - session.x, e.clientY - session.y) < 8) return;
+        session.active = true;
+        session.row.classList.add('quick-order-dragging');
+        pool.classList.add('quick-order-dragging');
+      }
+      e.preventDefault();
+      session.pointerX = e.clientX;
+      session.pointerY = e.clientY;
+      cancelAnimationFrame(raf);
+      updateTarget();
+    }
+    pool.addEventListener('pointerdown', function (e) {
+      var grip = e.target.closest('[data-quick-order-grip]');
+      if (!grip || !canReorder() || !e.isPrimary || e.button !== 0) return;
+      var row = grip.closest(rowSelector);
+      if (!row || session) return;
+      e.preventDefault();
+      closeTaskSwipe();
+      session = {
+        row: row,
+        pointerId: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        active: false
+      };
+      pool.setPointerCapture(e.pointerId);
+    });
+    pool.addEventListener('pointermove', movePointer, { passive: false });
+    pool.addEventListener('pointerup', function (e) {
+      if (session && session.pointerId === e.pointerId) finish(rowAt(e.clientX, e.clientY));
+    });
+    ['pointercancel', 'lostpointercapture'].forEach(function (event) {
+      pool.addEventListener(event, function (e) {
+        if (session && session.pointerId === e.pointerId) finish(null);
+      });
+    });
+    pool.addEventListener('keydown', function (e) {
+      var grip = e.target.closest('[data-quick-order-grip]');
+      var step = ['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : ['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : 0;
+      if (!grip || !canReorder() || session || !step) return;
+      e.preventDefault();
+      var row = grip.closest(rowSelector);
+      var list = rows().filter(function (item) { return !item.hidden; });
+      var target = list[list.indexOf(row) + step];
+      if (target) reorder(row, target, true);
+    });
+    window.addEventListener('blur', function () { if (session) finish(null); });
+  })();
 
   var openWorkGroups = new Set();
   var todayView = { date: '', more: false, zones: new Map(), planning: false, planZones: new Map() };
@@ -7433,8 +7765,9 @@
         '<svg class="tl-work-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' :
         draggable ? '<button class="tl-grip" type="button" aria-label="拖动调整时间" title="拖动调整时间">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="6" r="1.5"/><circle cx="16" cy="6" r="1.5"/><circle cx="8" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg></button>' : '';
+      var materials = activity && habitMaterialEntry(activity, dayKey);
       var nameControl = !item.work && detailKind ?
-        '<button type="button" class="tl-name detail-link" data-timeline-detail-kind="' + detailKind + '" data-timeline-detail-id="' + escapeText(item.id) + '" aria-haspopup="dialog"><span class="tl-title">' + escapeText(item.name) + '</span></button>' :
+        '<button type="button" class="tl-name detail-link" data-timeline-detail-kind="' + detailKind + '" data-timeline-detail-id="' + escapeText(item.id) + '" aria-haspopup="dialog"' + (materials ? materials.attrs : '') + '><span class="tl-title">' + (materials ? materials.name : escapeText(item.name)) + '</span></button>' :
         '<div class="tl-name"><span class="tl-title">' + escapeText(item.name) + '</span></div>';
       return '<' + tag + (hidden ? ' hidden' : '') + ' class="tl-item' + (item.work ? ' work' : '') + (draggable ? ' drag' : '') + (groupHeading ? ' tl-work-summary' : '') + (item.anchorOnly ? ' tl-anchor' : '') + (item.pointOnly ? ' tl-point' : '') +
         (compact ? ' day-row' : '') + '" data-order-id="' + escapeText(item.sortId) + '"' + timing + anchorAttr + dragAttrs + '>' +
@@ -7590,10 +7923,11 @@
           '<button class="btn ghost icon-action bare-action danger-action" type="button" data-habit-action="delete" data-habit-id="' + escapeText(activity.id) +
             '" aria-label="删除习惯：' + name + '" title="删除习惯"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg></button>' :
           task ? taskActionButton('delete', escapeText(task.id), '删除') : '';
-        var titleContent = '<span class="pending-name">' + name + '</span>' +
+        var materials = activity && habitMaterialEntry(activity, dayKey);
+        var titleContent = '<span class="pending-name">' + (materials ? materials.name : name) + '</span>' +
           (compact && it.exact ? appointmentTime(it.prefLo) : it.dur > 0 ? '<span class="pending-duration">' + fmtDur(it.dur) + '</span>' : '');
         var title = it.work || !cardKind ? '<div class="pending-info">' + titleContent + '</div>' :
-          '<button type="button" class="pending-info detail-link" data-timeline-detail-kind="' + cardKind + '" data-timeline-detail-id="' + escapeText(cardKind === 'habit' ? activity.id : task.id) + '" aria-haspopup="dialog">' + titleContent + '</button>';
+          '<button type="button" class="pending-info detail-link" data-timeline-detail-kind="' + cardKind + '" data-timeline-detail-id="' + escapeText(cardKind === 'habit' ? activity.id : task.id) + '" aria-haspopup="dialog"' + (materials ? materials.attrs : '') + '>' + titleContent + '</button>';
         var grip = pendingDraggable ? pendingGrip(escapeText(it.id), name, moveFixedTask ? 0 : it.lo, moveFixedTask ? 1440 - it.dur : it.hi, it.dur) : '';
         var moreButton = cardKind ?
           '<button class="item-more-btn" type="button" data-item-more-kind="' + cardKind +
@@ -7671,10 +8005,11 @@
         if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Array.isArray(entries) || entries.length > 200) throw new Error('今日资料日期或数量无效。');
         var dailyIds = Object.create(null);
         entries.forEach(function (entry) {
+          // Daily snapshots remain readable in the library after their habit is deleted.
           if (!entry || typeof entry !== 'object' || Array.isArray(entry) ||
               typeof entry.id !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(entry.id) || dailyIds[entry.id] ||
               typeof entry.habitId !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(entry.habitId) ||
-              !ids[entry.habitId] || (entry.resourceId !== undefined && entry.resourceId !== '' &&
+              (entry.resourceId !== undefined && entry.resourceId !== '' &&
               (typeof entry.resourceId !== 'string' || !/^[a-zA-Z0-9_-]{1,64}$/.test(entry.resourceId))) ||
               (entry.type !== 'text' && entry.type !== 'link') || typeof entry.title !== 'string' ||
               !entry.title.trim() || entry.title.length > 120 || (entry.createdAt !== undefined && typeof entry.createdAt !== 'string')) {
@@ -7688,6 +8023,16 @@
           }
           dailyIds[entry.id] = true;
         });
+      });
+    }
+    if (d.quickOrder !== undefined) {
+      if (!Array.isArray(d.quickOrder)) throw new Error('随时可做排序必须是有效数组。');
+      var quickOrderIds = Object.create(null);
+      d.quickOrder.forEach(function (key) {
+        if (!validQuickOrderKey(key) || quickOrderIds[key]) {
+          throw new Error('随时可做排序包含无效项目。');
+        }
+        quickOrderIds[key] = true;
       });
     }
     if (!d.settings || typeof d.settings !== 'object' || Array.isArray(d.settings)) throw new Error('作息设置必须是对象。');
@@ -8613,10 +8958,17 @@
   var habitDailyResourcePickerNote = document.getElementById('habitDailyResourcePickerNote');
   var habitDailyResourceCreate = document.getElementById('habitDailyResourceCreate');
   var habitDailyResourceContext = null;
+  var habitMaterialsDialog = document.getElementById('habitMaterialsDialog');
+  var habitMaterialsContext = null;
   var resourceLibraryDialog = document.getElementById('resourceLibraryDialog');
   var resourceLibrarySearch = document.getElementById('resourceLibrarySearch');
   var resourceLibraryList = document.getElementById('resourceLibraryList');
   var resourceLibraryCount = document.getElementById('resourceLibraryCount');
+  var resourceReaderDialog = document.getElementById('resourceReaderDialog');
+  var resourceReaderReturn = null;
+  var resourceReaderItem = null;
+  var resourceReaderEditing = false;
+  var resourceEditorReturn = null;
   var habitProgressDialog = document.getElementById('habitProgressDialog');
   var habitProgressForm = document.getElementById('habitProgressForm');
   var habitProgressAmount = document.getElementById('habitProgressAmount');
@@ -9549,6 +9901,8 @@
   dismissOnBackdrop(habitResourceDialog);
   dismissOnBackdrop(habitDailyResourcePicker, closeHabitDailyResourcePicker);
   dismissOnBackdrop(resourceLibraryDialog);
+  dismissOnBackdrop(habitMaterialsDialog);
+  dismissOnBackdrop(resourceReaderDialog);
   dismissOnBackdrop(quickDeadlineDialog, function () { closeQuickDeadlineEditor(false); });
   dismissOnBackdrop(todoDialog, function () {
     if (todoFormSubmit.disabled || window.confirm('放弃未保存的修改？')) closeTodoForm();
@@ -9582,15 +9936,28 @@
     var dailyRemove = e.target.closest('[data-daily-resource-remove]');
     if (dailyRemove) {
       removeDailyResource(habitDetailDialog.dataset.poolDate || todayStr(new Date()), dailyRemove.dataset.dailyResourceRemove);
-      save();
-      renderHabitDetail(getAct(habitDetailDialog.dataset.habitId));
+      if (!save()) return;
+      var activity = getAct(habitDetailDialog.dataset.habitId);
+      renderHabitDetail(activity);
+      refreshHabitMaterialMarks(activity);
       return;
     }
     var dailyOpen = e.target.closest('[data-daily-resource-open]');
     if (dailyOpen) {
       var dailyEntry = dailyResourcesFor(habitDetailDialog.dataset.poolDate || todayStr(new Date()), habitDetailDialog.dataset.habitId)
         .find(function (entry) { return entry.id === dailyOpen.dataset.dailyResourceOpen; });
-      if (dailyEntry && dailyEntry.url) window.open(dailyEntry.url, '_blank', 'noopener,noreferrer');
+      if (dailyEntry) openResourceReader({
+        source: 'daily',
+        habitId: habitDetailDialog.dataset.habitId,
+        dateKey: habitDetailDialog.dataset.poolDate || todayStr(new Date()),
+        resourceId: dailyEntry.id,
+        title: dailyEntry.title,
+        type: dailyEntry.type,
+        body: dailyEntry.body,
+        url: dailyEntry.url,
+        sourceLabel: '当天资料',
+        contextMeta: (getAct(habitDetailDialog.dataset.habitId) || {}).name || '习惯'
+      }, { kind: 'habit', habitId: habitDetailDialog.dataset.habitId, dateKey: habitDetailDialog.dataset.poolDate || '' });
       return;
     }
     var add = e.target.closest('#habitResourceAdd');
@@ -9605,11 +9972,21 @@
     var activity = getAct(habitDetailDialog.dataset.habitId);
     var resource = activity && (activity.resources || []).find(function (entry) { return entry.id === resourceId; });
     if (!resource) return;
-    if (edit || resource.type === 'text') {
+    if (edit) {
       openHabitResourceDialog(activity.id, resource.id);
       return;
     }
-    window.open(resource.url, '_blank', 'noopener,noreferrer');
+    openResourceReader({
+      source: 'long',
+      habitId: activity.id,
+      resourceId: resource.id,
+      title: resource.title,
+      type: resource.type,
+      body: resource.body,
+      url: resource.url,
+      sourceLabel: '习惯资料',
+      contextMeta: activity.name
+    }, { kind: 'habit', habitId: activity.id, dateKey: habitDetailDialog.dataset.poolDate || '' });
   });
   habitEditResourcesButton.addEventListener('click', function () {
     if (!state.editingTodoId || state.todoFormType !== 'habit') return;
@@ -9657,6 +10034,7 @@
     closeHabitResourceDialog();
     syncHabitEditResources();
     renderHabitDetail(activity);
+    refreshHabitMaterialMarks(activity);
   });
   document.getElementById('habitResourceCancel').addEventListener('click', closeHabitResourceDialog);
   document.getElementById('habitResourceClose').addEventListener('click', closeHabitResourceDialog);
@@ -9682,19 +10060,93 @@
     var activity = getAct(row.dataset.libraryHabit);
     if (row.dataset.librarySource === 'daily') {
       var dailyEntry = data.dailyResources[row.dataset.libraryDate]?.find(function (entry) { return entry.id === row.dataset.libraryResource; });
-      resourceLibraryDialog.close();
-      if (dailyEntry && dailyEntry.url) {
-        window.open(dailyEntry.url, '_blank', 'noopener,noreferrer');
-      } else if (activity) {
-        showHabitDetail(activity.id, row.dataset.libraryDate);
-      }
+      if (!dailyEntry) return;
+      openResourceReader({
+        source: 'daily',
+        habitId: row.dataset.libraryHabit,
+        dateKey: row.dataset.libraryDate,
+        resourceId: dailyEntry.id,
+        title: dailyEntry.title,
+        type: dailyEntry.type,
+        body: dailyEntry.body,
+        url: dailyEntry.url,
+        sourceLabel: '当天资料',
+        contextMeta: (activity ? activity.name : '已删除习惯') + ' · ' + shortDate(parseDay(row.dataset.libraryDate))
+      }, { kind: 'library' });
       return;
     }
     var resource = activity && normalizeHabitResources(activity.resources).find(function (entry) { return entry.id === row.dataset.libraryResource; });
     if (!resource) return;
-    resourceLibraryDialog.close();
-    if (resource.type === 'link') window.open(resource.url, '_blank', 'noopener,noreferrer');
-    else openHabitResourceDialog(activity.id, resource.id);
+    openResourceReader({
+      source: 'long',
+      habitId: activity.id,
+      resourceId: resource.id,
+      title: resource.title,
+      type: resource.type,
+      body: resource.body,
+      url: resource.url,
+      sourceLabel: '习惯资料',
+      contextMeta: activity.name
+    }, { kind: 'library' });
+  });
+  document.getElementById('habitMaterialsClose').addEventListener('click', function () { habitMaterialsDialog.close(); });
+  document.getElementById('habitMaterialsManage').addEventListener('click', function () {
+    if (!habitMaterialsContext) return;
+    var context = habitMaterialsContext;
+    habitMaterialsDialog.close();
+    showHabitDetail(context.habitId, context.dateKey);
+  });
+  document.getElementById('habitMaterialsBody').addEventListener('click', function (e) {
+    var row = e.target.closest('[data-material-source]');
+    if (!row || !habitMaterialsContext) return;
+    var context = habitMaterialsContext;
+    var activity = getAct(context.habitId);
+    if (!activity) return;
+    var source = row.dataset.materialSource;
+    var choices = source === 'daily' ? dailyResourcesFor(context.dateKey, activity.id) : activity.resources || [];
+    var resource = choices.find(function (item) { return item.id === row.dataset.materialId; });
+    if (!resource) return;
+    var scrollTop = e.currentTarget.scrollTop;
+    habitMaterialsDialog.close();
+    openResourceReader(Object.assign({}, resource, {
+      source: source,
+      habitId: activity.id,
+      dateKey: context.dateKey,
+      resourceId: resource.id,
+      contextMeta: activity.name + (source === 'daily' ? ' · ' + shortDate(parseDay(context.dateKey)) : '')
+    }), { kind: 'materials', habitId: activity.id, dateKey: context.dateKey, source: source, resourceId: resource.id, scrollTop: scrollTop });
+  });
+  document.getElementById('resourceReaderBack').addEventListener('click', closeResourceReader);
+  document.getElementById('resourceReaderClose').addEventListener('click', closeResourceReader);
+  document.getElementById('resourceReaderOpenLink').addEventListener('click', function () {
+    if (resourceReaderItem && resourceReaderItem.url) {
+      var opened = window.open(resourceReaderItem.url, '_blank', 'noopener,noreferrer');
+      if (opened) opened.opener = null;
+    }
+  });
+  document.getElementById('resourceReaderEdit').addEventListener('click', function () {
+    if (!resourceReaderItem || resourceReaderItem.source !== 'long') return;
+    var item = resourceReaderItem;
+    var returnTo = resourceReaderReturn;
+    resourceReaderEditing = true;
+    resourceReaderReturn = null;
+    resourceReaderItem = null;
+    if (resourceReaderDialog.open) resourceReaderDialog.close();
+    resourceEditorReturn = returnTo?.kind === 'materials' ? returnTo : { kind: 'habit', habitId: item.habitId, dateKey: item.dateKey || '' };
+    openHabitResourceDialog(item.habitId, item.resourceId);
+  });
+  resourceReaderDialog.addEventListener('close', function () {
+    if (resourceReaderEditing) {
+      resourceReaderEditing = false;
+      return;
+    }
+    restoreResourceReaderReturn();
+  });
+  habitResourceDialog.addEventListener('close', function () {
+    if (!resourceEditorReturn) return;
+    var context = resourceEditorReturn;
+    resourceEditorReturn = null;
+    restoreResourceContext(context);
   });
   habitProgressForm.addEventListener('input', syncHabitProgressSubmit);
   habitProgressForm.addEventListener('click', function (e) {
@@ -10082,7 +10534,12 @@
       var entry = findTaskEntry(detail.dataset.timelineDetailId);
       if (entry) showTaskDetail(entry, detailDate);
     } else if (detail && detail.dataset.timelineDetailKind === 'habit') {
-      showHabitDetail(detail.dataset.timelineDetailId, detailDate);
+      if (suppressTaskClick && detail.closest('.task-swipe') === suppressTaskClick && e.detail) {
+        suppressTaskClick = null;
+        return;
+      }
+      closeTaskSwipe();
+      openHabitMaterials(detail.dataset.timelineDetailId, detailDate);
     }
   });
   function openManualSchedule(subject) {
@@ -12075,9 +12532,136 @@
     catch (error) { return '链接'; }
   }
 
+  function openResourceReader(item, returnTo) {
+    if (!item) return;
+    resourceReaderItem = item;
+    resourceReaderReturn = returnTo || null;
+    document.getElementById('resourceReaderTitle').textContent = item.title || '未命名资料';
+    document.getElementById('resourceReaderMeta').textContent =
+      (item.sourceLabel || (item.source === 'daily' ? '当天资料' : '习惯资料')) +
+      (item.contextMeta ? ' · ' + item.contextMeta : '');
+    document.getElementById('resourceReaderContent').textContent = item.type === 'text' ? (item.body || '') : '';
+    var url = document.getElementById('resourceReaderUrl');
+    url.hidden = item.type !== 'link';
+    url.textContent = item.type === 'link' ? item.url || '' : '';
+    document.getElementById('resourceReaderOpenLink').hidden = item.type !== 'link';
+    document.getElementById('resourceReaderEdit').hidden = item.source !== 'long';
+    document.getElementById('resourceReaderActions').hidden = item.type !== 'link' && item.source !== 'long';
+    if (habitDetailDialog.open) habitDetailDialog.close();
+    if (resourceLibraryDialog.open) resourceLibraryDialog.close();
+    resourceReaderDialog.showModal();
+    resourceReaderDialog.focus({ preventScroll: true });
+  }
+
+  function restoreResourceReaderReturn() {
+    var context = resourceReaderReturn;
+    resourceReaderReturn = null;
+    resourceReaderItem = null;
+    restoreResourceContext(context);
+  }
+
+  function restoreResourceContext(context) {
+    if (!context) return;
+    if (context.kind === 'library') {
+      renderResourceLibrary();
+      resourceLibraryDialog.showModal();
+      return;
+    }
+    if (context.kind === 'materials' && (state.screen === 'calendarScreen' || state.screen === 'todoScreen')) {
+      openHabitMaterials(context.habitId, context.dateKey, context);
+      return;
+    }
+    if (context.kind === 'habit' && getAct(context.habitId)) {
+      showHabitDetail(context.habitId, context.dateKey);
+    }
+  }
+
+  function closeResourceReader() {
+    if (resourceReaderDialog.open) resourceReaderDialog.close();
+  }
+
   function dailyResourcesFor(dateKey, habitId) {
     var entries = data.dailyResources && Array.isArray(data.dailyResources[dateKey]) ? data.dailyResources[dateKey] : [];
     return entries.filter(function (entry) { return entry && entry.habitId === habitId; });
+  }
+
+  function habitMaterialStatus(activity, dateKey) {
+    if (dailyResourcesFor(dateKey, activity.id).length) return { style: 'has-today', label: '当天有资料' };
+    if (normalizeHabitResources(activity.resources).length) return { style: 'has-library', label: '仅有长期资料' };
+    return { style: '', label: '暂无资料' };
+  }
+
+  function habitMaterialMark(status) {
+    if (!status.style) return '';
+    return '<span class="habit-material-mark ' + status.style + '" aria-hidden="true" title="' + status.label + '">' +
+      '<svg viewBox="0 0 24 24"><path d="M12 7Q8 3.8 2 5v14q6-1.2 10 2 4-3.2 10-2V5Q16 3.8 12 7Z"/>' +
+      '<path class="habit-material-spine" d="M12 7v14"/></svg></span>';
+  }
+
+  function habitMaterialEntry(activity, dateKey) {
+    var status = habitMaterialStatus(activity, dateKey);
+    return {
+      attrs: ' data-habit-materials="' + escapeText(activity.id) + '" aria-label="' + escapeText(activity.name) + '，查看资料，' + status.label + '"',
+      entryAttrs: ' aria-label="' + escapeText(activity.name) + '，查看资料，' + status.label + '"',
+      status: status,
+      mark: habitMaterialMark(status),
+      name: '<span class="habit-material-name"><span class="habit-material-label">' + escapeText(activity.name) + '</span>' +
+        habitMaterialMark(status) + '</span>'
+    };
+  }
+
+  function refreshHabitMaterialMarks(activity) {
+    if (!activity) return;
+    var status = habitMaterialStatus(activity, todayStr(state.selected));
+    document.querySelectorAll('#calendarScreen [data-habit-materials="' + CSS.escape(activity.id) + '"]').forEach(function (button) {
+      var name = button.querySelector('.habit-material-name');
+      name.querySelector('.habit-material-mark')?.remove();
+      if (status.style) name.insertAdjacentHTML('beforeend', habitMaterialMark(status));
+      button.setAttribute('aria-label', activity.name + '，查看资料，' + status.label);
+    });
+  }
+
+  function openHabitMaterials(habitId, dateKey, restore) {
+    var activity = getAct(habitId);
+    if (!activity) return;
+    habitMaterialsContext = { habitId: habitId, dateKey: dateKey || todayStr(new Date()) };
+    renderHabitMaterials(activity, habitMaterialsContext.dateKey);
+    habitMaterialsDialog.showModal();
+    var body = document.getElementById('habitMaterialsBody');
+    var row = restore && body.querySelector('[data-material-source="' + restore.source + '"][data-material-id="' + CSS.escape(restore.resourceId) + '"]');
+    (row || habitMaterialsDialog).focus({ preventScroll: true });
+    body.scrollTop = restore ? restore.scrollTop : 0;
+  }
+
+  function renderHabitMaterials(activity, dateKey) {
+    var daily = dailyResourcesFor(dateKey, activity.id);
+    var library = normalizeHabitResources(activity.resources);
+    var isToday = dateKey === todayStr(new Date());
+    var dateLabel = shortDate(parseDay(dateKey));
+    document.getElementById('habitMaterialsTitle').textContent = activity.name + '的资料';
+    document.getElementById('habitMaterialsSymbol').innerHTML = habitSymbol(activity, habitProgressValue(activity, dateKey), habitGoalInfo(activity).value);
+    var dailySection = daily.length ? '<section class="habit-materials-section">' +
+      '<h3>' + (isToday ? '今日使用' : '当天资料<span class="habit-materials-date">' + escapeText(dateLabel) + '</span>') + '</h3>' +
+      daily.map(function (resource) {
+        var meta = resource.type === 'link' ? habitResourceDomain(resource.url) : '当天资料';
+        return '<button class="habit-materials-row" type="button" data-material-source="daily" data-material-id="' + escapeText(resource.id) +
+          '" aria-label="阅读当天资料：' + escapeText(resource.title) + '">' +
+          '<span class="habit-resource-icon ' + escapeText(resource.type) + '">' + habitResourceIcon(resource.type) + '</span>' +
+          '<span class="habit-materials-copy"><strong>' + escapeText(resource.title) + '</strong><small>' + escapeText(meta) + '</small>' +
+          (resource.type === 'text' && resource.body ? '<span class="habit-materials-preview">' + escapeText(resource.body) + '</span>' : '') +
+          '</span><svg class="habit-materials-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>';
+      }).join('') + '</section>' : '';
+    var librarySection = '<section class="habit-materials-section">' +
+      '<h3>习惯资料<span class="habit-materials-date">' + (library.length ? library.length + ' 条' : '') + '</span></h3>' +
+      (library.length ? library.map(function (resource) {
+        var meta = resource.type === 'link' ? habitResourceDomain(resource.url) : '长期保存';
+        return '<button class="habit-materials-row" type="button" data-material-source="long" data-material-id="' + escapeText(resource.id) +
+          '" aria-label="阅读习惯资料：' + escapeText(resource.title) + '">' +
+          '<span class="habit-resource-icon ' + escapeText(resource.type) + '">' + habitResourceIcon(resource.type) + '</span>' +
+          '<span class="habit-materials-copy"><strong>' + escapeText(resource.title) + '</strong><small>' + escapeText(meta) + '</small></span>' +
+          '<svg class="habit-materials-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>';
+      }).join('') : '<p class="habit-materials-empty">还没有保存习惯资料</p>') + '</section>';
+    document.getElementById('habitMaterialsBody').innerHTML = dailySection + librarySection;
   }
 
   function dailyResourceSnapshot(resource, habitId) {
@@ -12121,16 +12705,17 @@
     dateLabel.textContent = dateKey === todayStr(new Date()) ? '今天' : shortDate(parseDay(dateKey));
     count.textContent = resources.length ? resources.length + ' 条' : '';
     if (!resources.length) {
-      list.innerHTML = '<div class="habit-resources-empty">今天还没有专属资料</div>';
+      list.innerHTML = '<div class="habit-resources-empty">还没有关联到这一天的资料</div>';
       return;
     }
     list.innerHTML = resources.map(function (resource) {
       var meta = resource.type === 'link' ? habitResourceDomain(resource.url) : '文字资料';
       return '<div class="habit-daily-resource-row">' +
+        '<button class="habit-daily-resource-main" type="button" data-daily-resource-open="' + escapeText(resource.id) + '" aria-label="阅读资料：' + escapeText(resource.title) + '">' +
         '<span class="habit-resource-icon ' + resource.type + '">' + habitResourceIcon(resource.type) + '</span>' +
-        '<div class="habit-daily-resource-copy"><strong>' + escapeText(resource.title) + '</strong><small>' + escapeText(meta) + '</small>' +
-        (resource.type === 'text' ? '<p>' + escapeText(resource.body) + '</p>' : '') + '</div>' +
-        (resource.type === 'link' ? '<button class="habit-resource-action" type="button" data-daily-resource-open="' + escapeText(resource.id) + '" aria-label="打开链接：' + escapeText(resource.title) + '" title="打开链接">' + dayIcon('M10 13a5 5 0 0 0 7.07.07l2-2a5 5 0 0 0-7.07-7.07l-1.14 1.14M14 11a5 5 0 0 0-7.07-.07l-2 2A5 5 0 0 0 12 20l1.14-1.14') + '</button>' : '') +
+        '<span class="habit-daily-resource-copy"><strong>' + escapeText(resource.title) + '</strong><small>' + escapeText(meta) + '</small>' +
+        (resource.type === 'text' && resource.body ? '<p>' + escapeText(resource.body) + '</p>' : '') + '</span>' +
+        '<span class="resource-open-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>' +
         '<button class="habit-daily-resource-remove" type="button" data-daily-resource-remove="' + escapeText(resource.id) + '" aria-label="移除今日资料：' + escapeText(resource.title) + '" title="移除">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>' +
         '</div>';
@@ -12203,6 +12788,7 @@
     }
     if (!save()) return;
     renderHabitDetail(activity);
+    refreshHabitMaterialMarks(activity);
     renderHabitDailyResourcePicker();
   }
 
@@ -12264,7 +12850,8 @@
         '" data-library-date="' + escapeText(item.dateKey || '') + '" data-library-resource="' + escapeText(item.resourceId) + '">' +
         '<span class="habit-resource-icon ' + item.type + '">' + habitResourceIcon(item.type) + '</span>' +
         '<span class="resource-library-copy"><strong>' + escapeText(item.title) + '</strong><small><em class="resource-library-source ' + (item.source === 'daily' ? 'daily' : '') + '">' + escapeText(item.sourceLabel) + '</em><span class="resource-library-context">' + escapeText(contextMeta) + '</span></small>' +
-        (item.type === 'text' && item.body ? '<p>' + escapeText(item.body) + '</p>' : '') + '</span></button></div>';
+        (item.type === 'text' && item.body ? '<p>' + escapeText(item.body) + '</p>' : '') + '</span>' +
+        '<span class="resource-open-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button></div>';
     }).join('');
   }
 
@@ -12287,7 +12874,7 @@
     }
     list.innerHTML = resources.map(function (resource) {
       var meta = resource.type === 'link' ? habitResourceDomain(resource.url) : '文字资料';
-      var label = resource.type === 'link' ? '打开链接：' + resource.title : '编辑资料：' + resource.title;
+      var label = '阅读资料：' + resource.title;
       return '<div class="habit-resource-row" data-resource-id="' + escapeText(resource.id) + '">' +
         '<button class="habit-resource-main" type="button" data-resource-open="' + escapeText(resource.id) +
         '" aria-label="' + escapeText(label) + '">' +
@@ -12345,6 +12932,7 @@
     closeHabitResourceDialog();
     syncHabitEditResources();
     renderHabitDetail(activity);
+    refreshHabitMaterialMarks(activity);
   }
 
   function openQuickDeadlineEditor(id) {
@@ -12594,7 +13182,7 @@
   var suppressTaskClick = null;
   function beginTaskSwipe(e) {
     if (todayView.planning && e.target.closest('#planCard')) return;
-    if (e.target.closest('.task-pool-check, .task-card-check, .todo-toggle, .record-progress, .pending-grip, .pending-remove, .item-more-btn')) return;
+    if (e.target.closest('.task-pool-check, .task-card-check, .todo-toggle, .record-progress, .pending-grip, .pending-remove, .item-more-btn, .quick-order-grip')) return;
     var button = e.target.closest('.task-swipe > .todo-row, .task-swipe > .task-pool-row, .task-swipe > .pending-item');
     if (!button || !e.isPrimary || e.button !== 0) return;
     suppressTaskClick = null;
@@ -12869,7 +13457,7 @@
       closeTaskSwipe();
       if (habitAction.dataset.habitAction === 'detail') {
         var row = habitAction.closest('.task-pool-swipe');
-        showHabitDetail(habitAction.dataset.habitId, row && row.dataset.poolDate);
+        openHabitMaterials(habitAction.dataset.habitId, row && row.dataset.poolDate);
       }
       else if (habitAction.dataset.habitAction === 'delete') deleteHabitById(habitAction.dataset.habitId);
       return;
@@ -12919,6 +13507,14 @@
 
   todoList.addEventListener('click', function (e) {
     if (handleProgressClick(e)) return;
+    var materialEntry = e.target.closest('[data-habit-material-entry]');
+    if (materialEntry) {
+      e.preventDefault();
+      e.stopPropagation();
+      closeTaskSwipe();
+      openHabitMaterials(materialEntry.dataset.habitMaterialEntry, materialEntry.dataset.habitMaterialDate);
+      return;
+    }
     var taskButton = e.target.closest('[data-task-action]');
     if (taskButton) {
       var swipedCard = suppressTaskClick && taskButton.closest('.task-swipe');
@@ -13007,6 +13603,7 @@
       closeTodoForm();
     }
     if (screenId !== 'calendarScreen') {
+      if (habitMaterialsDialog.open) habitMaterialsDialog.close();
       if (todayView.planning) setPlanning(false);
     }
     if (pushHistory && window.history && window.history.pushState) {
