@@ -320,7 +320,7 @@
     transform: translateY(-1px) rotate(45deg);
   }
   #todoScreen .todo-status-wrap button:focus-visible { outline: 1px solid #bdeaff; outline-offset: -2px; }
-  #todoFilters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 5px; }
+  #todoFilters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 5px; }
   #todoFilters button { min-height: 38px; padding: 0; }
   .todo-list-status {
     margin: -2px 2px 10px; padding: 8px 10px;
@@ -2622,8 +2622,8 @@
     --undo-bg: #FFFFFF;
     --dock-bg: rgba(255, 255, 255, 0.86);
     --sheet-bg: #FAFBF8;
-    --etch-color: #2D8A61;
-    --etch-opacity: 0.12;
+    --etch-color: #1E6B4A;
+    --etch-opacity: 0.32;
     --paw-off: rgba(45, 138, 97, 0.26);
     --paw-on: #2D8A61;
     --flag-on: #D9822B;
@@ -2673,7 +2673,7 @@
     --dock-bg: rgba(19, 35, 28, 0.88);
     --sheet-bg: #1A2F26;
     --etch-color: #9EE2BF;
-    --etch-opacity: 0.16;
+    --etch-opacity: 0.26;
     --paw-off: rgba(122, 216, 170, 0.28);
     --paw-on: #7AD8AA;
     --flag-on: #F6C36B;
@@ -2698,8 +2698,126 @@
   .bg-layer, .bg-shade { display: none !important; }
 
   .botanical-etching {
-    position: fixed; top: 0; right: 0; width: 170px; height: 170px;
-    pointer-events: none; z-index: 0; opacity: var(--etch-opacity);
+    position: fixed; top: calc(var(--safe-top) - 6px); right: -4px; width: 196px; height: 196px;
+    pointer-events: none; z-index: 3; opacity: var(--etch-opacity);
+    mix-blend-mode: multiply; overflow: visible;
+  }
+  html[data-theme="night"] .botanical-etching {
+    z-index: 1; mix-blend-mode: normal;
+  }
+  .etch-sway { transform-origin: 174px 8px; animation: etchBreeze 8.6s ease-in-out infinite; }
+  @keyframes etchBreeze {
+    0% { transform: rotate(0deg); }
+    22% { transform: rotate(1.85deg); }
+    46% { transform: rotate(-0.85deg); }
+    68% { transform: rotate(1.35deg); }
+    85% { transform: rotate(-0.45deg); }
+    100% { transform: rotate(0deg); }
+  }
+  .etch-leaf-1 { transform-origin: 144px 30px; animation: etchLeafA 5.8s ease-in-out infinite; }
+  .etch-leaf-2 { transform-origin: 156px 22px; animation: etchLeafB 6.4s ease-in-out -1.4s infinite; }
+  .etch-leaf-3 { transform-origin: 128px 54px; animation: etchLeafA 6.9s ease-in-out -2.6s infinite; }
+  .etch-leaf-4 { transform-origin: 114px 78px; animation: etchLeafB 5.5s ease-in-out -0.8s infinite; }
+  .etch-leaf-5 { transform-origin: 102px 100px; animation: etchLeafA 6.1s ease-in-out -3.1s infinite; }
+  @keyframes etchLeafA {
+    0%, 100% { transform: rotate(0deg); }
+    35% { transform: rotate(2.2deg); }
+    72% { transform: rotate(-1.4deg); }
+  }
+  @keyframes etchLeafB {
+    0%, 100% { transform: rotate(0deg); }
+    42% { transform: rotate(-2deg); }
+    78% { transform: rotate(1.7deg); }
+  }
+  .etch-fill { animation: etchDapple 7.6s ease-in-out infinite; }
+  .etch-fill.d2 { animation-delay: -2.5s; }
+  .etch-fill.d3 { animation-delay: -5.1s; }
+  @keyframes etchDapple {
+    0%, 100% { fill-opacity: 0.10; }
+    45% { fill-opacity: 0.25; }
+    75% { fill-opacity: 0.14; }
+  }
+  .etch-dew { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  html[data-theme="night"] .etch-dew { animation: etchDewTwinkle 6.4s ease-in-out infinite; }
+  html[data-theme="night"] .etch-dew.g2 { animation-delay: -3.2s; }
+  @keyframes etchDewTwinkle {
+    0%, 18%, 100% { opacity: 0; transform: scale(0.6); }
+    48% { opacity: 0.92; transform: scale(1.16); }
+    68% { opacity: 0.22; transform: scale(0.85); }
+  }
+  .botanical-etching.is-gusting .etch-gust {
+    transform-origin: 174px 8px;
+    animation: etchGust 1.15s cubic-bezier(.22, 1, .36, 1);
+  }
+  @keyframes etchGust {
+    0% { transform: rotate(0deg); }
+    18% { transform: rotate(4.1deg); }
+    42% { transform: rotate(-2.2deg); }
+    68% { transform: rotate(1.2deg); }
+    86% { transform: rotate(-0.4deg); }
+    100% { transform: rotate(0deg); }
+  }
+  .botanical-dew-mote {
+    position: fixed; border-radius: 50%; pointer-events: none; z-index: 4; opacity: 0;
+    background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.94) 0%, rgba(126, 206, 168, 0.56) 56%, rgba(45, 138, 97, 0.34) 100%);
+    border: 0.8px solid rgba(45, 138, 97, 0.34);
+    box-shadow: 0 0 7px rgba(96, 186, 144, 0.36);
+  }
+  html[data-theme="night"] .botanical-dew-mote {
+    background: radial-gradient(circle at 32% 30%, rgba(242, 255, 249, 0.96) 0%, rgba(158, 226, 191, 0.72) 60%, rgba(122, 216, 170, 0.34) 100%);
+    border-color: rgba(180, 240, 210, 0.45);
+    box-shadow: 0 0 8px rgba(158, 226, 191, 0.65);
+  }
+  .botanical-dew-mote.curve-a { animation: dewCurveA 1.75s ease-in-out forwards; }
+  .botanical-dew-mote.curve-b { animation: dewCurveB 1.95s ease-in-out forwards; }
+  .botanical-dew-mote.curve-c { animation: dewCurveC 1.6s ease-in-out forwards; }
+  @keyframes dewCurveA {
+    0%   { transform: translate(0, 0) scale(0.55); opacity: 0; }
+    18%  { transform: translate(-7px, 8px) scale(1); opacity: 0.9; }
+    52%  { transform: translate(4px, 27px) scale(0.96); opacity: 0.72; }
+    100% { transform: translate(-11px, 52px) scale(0.75); opacity: 0; }
+  }
+  @keyframes dewCurveB {
+    0%   { transform: translate(0, 0) scale(0.5); opacity: 0; }
+    20%  { transform: translate(-12px, -5px) scale(1.04); opacity: 0.88; }
+    58%  { transform: translate(-22px, 18px) scale(0.92); opacity: 0.62; }
+    100% { transform: translate(-14px, 44px) scale(0.7); opacity: 0; }
+  }
+  @keyframes dewCurveC {
+    0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
+    22%  { transform: translate(6px, 11px) scale(1); opacity: 0.86; }
+    62%  { transform: translate(-8px, 31px) scale(0.94); opacity: 0.58; }
+    100% { transform: translate(2px, 56px) scale(0.72); opacity: 0; }
+  }
+
+  /* Tactile Check-In Ripple for Schedule (Timeline/List) & Todo List */
+  .check-ripple-burst {
+    position: fixed; width: 0; height: 0; pointer-events: none; z-index: 9999;
+  }
+  .check-ripple-ring {
+    position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--sage); background: color-mix(in srgb, var(--sage) 16%, transparent);
+    animation: checkRingExpand 0.48s cubic-bezier(.16, .84, .34, 1) forwards;
+  }
+  @keyframes checkRingExpand {
+    0%   { transform: scale(0.65); opacity: 0.92; }
+    60%  { opacity: 0.52; }
+    100% { transform: scale(2.05); opacity: 0; }
+  }
+  .check-ripple-spark {
+    position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--sage); opacity: 0;
+    animation: checkSparkOut 0.48s cubic-bezier(.18, .82, .32, 1) forwards;
+  }
+  @keyframes checkSparkOut {
+    0%   { transform: translate(0, 0) scale(0.5); opacity: 0.95; }
+    70%  { opacity: 0.72; }
+    100% { transform: translate(var(--sx), var(--sy)) scale(0.2); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .etch-sway, .etch-leaf-1, .etch-leaf-2, .etch-leaf-3, .etch-leaf-4, .etch-leaf-5,
+    .etch-fill, .etch-dew, .botanical-etching.is-gusting .etch-gust,
+    .botanical-dew-mote, .check-ripple-ring, .check-ripple-spark { animation: none !important; }
   }
   main, header, .settings-screen { position: relative; z-index: 2; }
   main { max-width: 560px; padding-top: 8px; }
@@ -2796,11 +2914,19 @@
   .theme-mode-card.day.active { border-color: #2D8A61; box-shadow: 0 4px 12px rgba(45,138,97,.16); }
   .theme-mode-card.night { background: #182B23; color: #EEF5F0; border-color: rgba(208,236,220,.14); }
   .theme-mode-card.night.active { border-color: #7AD8AA; box-shadow: 0 4px 12px rgba(122,216,170,.16); }
-  .routine-item, .routine-values .field input, .backup-facts > div {
+  .routine-values .field input {
     background: var(--surface-2) !important;
     border-color: var(--border) !important;
     color: var(--ink) !important;
   }
+  .routine-item { background: transparent !important; border: 0 !important; }
+  .backup-facts > div {
+    background: transparent !important;
+    border-bottom: 1px solid var(--border) !important;
+    padding: 2px 4px !important;
+    color: var(--ink) !important;
+  }
+  .backup-facts > div:last-child { border-bottom-color: var(--border) !important; }
   .backup-facts dt { color: var(--ink-soft) !important; }
   .backup-facts dd { color: var(--ink) !important; }
   .settings-version { color: var(--ink-soft) !important; }
@@ -2824,8 +2950,13 @@
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--habit-ink, #7AD8AA) 34%, transparent) !important;
   }
   .habit-symbol svg { width: 15px !important; height: 15px !important; }
-  .q-tile .habit-symbol { width: 25px !important; height: 25px !important; }
-  .q-tile .habit-symbol svg { width: 13.5px !important; height: 13.5px !important; }
+  .q-tile .habit-symbol { width: 23px !important; height: 23px !important; }
+  .q-tile .habit-symbol svg { width: 13px !important; height: 13px !important; }
+  .settings-screen .routine-main .habit-symbol {
+    flex: 0 0 24px !important; width: 24px !important; height: 24px !important;
+    border-radius: 50% !important;
+  }
+  .settings-screen .routine-main .habit-symbol svg { width: 13px !important; height: 13px !important; }
 
   /* Icon Picker Dialog (#draftSymbolDialog) — Botanical Glasshouse */
   #draftSymbolDialog {
@@ -2966,14 +3097,6 @@
     box-shadow: 0 14px 30px rgba(21, 46, 35, 0.22);
     display: flex; flex-direction: column; gap: 10px;
   }
-  .hero-now-card.hero-finished { animation: heroPulse 1.2s ease-in-out 2; }
-  @keyframes heroPulse {
-    0%, 100% { box-shadow: 0 14px 30px rgba(21, 46, 35, 0.22); }
-    50% { box-shadow: 0 0 0 6px rgba(180, 235, 208, 0.34), 0 16px 34px rgba(21, 46, 35, 0.28); }
-  }
-  .hero-now-card .habit-material-mark.has-library { color: rgba(245, 250, 246, 0.78) !important; }
-  .hero-now-card .habit-material-mark.has-today { color: #B4EBD0 !important; }
-  .hero-now-card .habit-material-mark.has-today .habit-material-spine { stroke: #214233 !important; }
   .hero-title-btn {
     flex: 1; min-width: 0; border: 0; background: transparent; padding: 0;
     color: inherit; font: inherit; text-align: left; cursor: pointer;
@@ -2981,18 +3104,20 @@
   }
   .hero-title-btn:active { opacity: .78; }
   .hero-top {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     font-size: 12.5px; font-weight: 700; color: var(--hero-accent);
   }
-  #heroTimerClock { font-size: 14px; font-weight: 800; color: #F5FBF6; letter-spacing: 0.01em; }
+  #heroTimeBadge { font-size: 13px; font-weight: 700; color: #F5FBF6; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+  #heroTimeBadge.is-overdue { color: #F6CFA6; }
   .hero-title-row {
-    display: flex; align-items: center; gap: 7px;
+    display: flex; align-items: center; gap: 8px;
     font-size: 18px; font-weight: 800; line-height: 1.3;
     transition: opacity .25s ease;
   }
   .hero-title-row.done { text-decoration: line-through; opacity: .6; }
   .hero-bar { height: 4px; border-radius: 999px; background: rgba(255,255,255,.16); overflow: hidden; }
   .hero-bar-fill { height: 100%; border-radius: 999px; background: var(--hero-accent); transition: width .35s ease; }
+  .hero-bar-fill.is-overdue { background: #E5A978; }
   .hero-acc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .26s ease; }
   .hero-acc.open { grid-template-rows: 1fr; }
   .hero-acc > div { overflow: hidden; }
@@ -3008,9 +3133,114 @@
     background: linear-gradient(180deg, rgba(35,68,54,0), rgba(35,68,54,.95));
     pointer-events: none;
   }
-  .hero-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .hero-mat-link {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+    padding: 5px 10px; border: 1px solid rgba(180, 235, 208, 0.28); border-radius: 10px;
+    background: rgba(180, 235, 208, 0.14); color: #D4F7E2; font: inherit;
+    font-size: 12.5px; font-weight: 700; cursor: pointer; max-width: 100%;
+  }
+  .hero-mat-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero-mat-link:active { background: rgba(180, 235, 208, 0.26); }
+  .hero-time-trigger {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin: -4px -6px; padding: 4px 8px; border: 0; border-radius: 999px;
+    background: transparent; color: inherit; font: inherit; cursor: pointer;
+    transition: background .15s ease;
+  }
+  .hero-time-trigger:active { background: rgba(255, 255, 255, 0.14); }
+  .modal.todo-dialog.hero-reschedule-sheet {
+    position: fixed;
+    width: min(420px, calc(100vw - 20px));
+    padding: 12px 16px 18px !important;
+    border-radius: 26px !important;
+  }
+  dialog.modal.todo-dialog.hero-reschedule-sheet:modal {
+    margin-block: auto max(12px, var(--safe-bottom)) !important;
+  }
+  .hero-reschedule-sheet::before {
+    content: "" !important; position: static !important; inset: auto !important;
+    display: block; width: 36px; height: 4px; border-radius: 999px !important;
+    background: color-mix(in srgb, var(--ink-faint) 42%, transparent) !important;
+    margin: 0 auto 12px;
+  }
+  .hero-rs-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .hero-rs-meta { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .hero-rs-meta .habit-symbol { width: 34px; height: 34px; flex: 0 0 34px; }
+  .hero-rs-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .hero-rs-titles strong {
+    font-size: 16px; font-weight: 800; color: var(--ink);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .hero-rs-titles span {
+    font-size: 12.5px; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums;
+  }
+  .hero-rs-close {
+    width: 36px; height: 36px; flex: 0 0 36px; border: 0; border-radius: 50%;
+    background: var(--surface-2); color: var(--ink-soft);
+    display: grid; place-items: center; cursor: pointer; font-size: 20px; line-height: 1;
+  }
+  .hero-rs-label {
+    font-size: 12px; font-weight: 700; color: var(--ink-soft); margin: 0 2px 8px;
+  }
+  .hero-rs-chips {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hero-rs-chip {
+    min-height: 54px; padding: 8px 6px; border-radius: 16px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--ink); font: inherit; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    transition: transform .12s ease, background .15s ease, border-color .15s ease;
+  }
+  dialog.todo-dialog.hero-reschedule-sheet .hero-rs-chip strong { font-size: 14px; font-weight: 800; color: var(--sage) !important; }
+  .hero-rs-chip span { font-size: 12px; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .hero-rs-chip:active { transform: scale(0.96); background: var(--sage-soft); border-color: var(--sage); }
+  .hero-rs-secondary {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    margin-bottom: 14px;
+  }
+  .hero-rs-secondary.single { grid-template-columns: 1fr; }
+  .hero-rs-sec-btn {
+    min-height: 42px; padding: 0 12px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform .12s ease, background .15s ease;
+  }
+  .hero-rs-sec-btn:active { transform: scale(0.97); background: var(--sage-soft); }
+  .hero-rs-sec-btn.skip { color: var(--ink-soft); }
+  .hero-rs-exact {
+    padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .hero-rs-exact-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center;
+  }
+  .hero-rs-exact-row input[type="time"] {
+    width: 100%; min-width: 0; max-width: 100%; min-height: 46px; padding: 0 14px;
+    border-radius: 14px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--ink);
+    font: inherit; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums;
+    -webkit-appearance: none; appearance: none; color-scheme: light;
+  }
+  html[data-theme="night"] .hero-rs-exact-row input[type="time"] { color-scheme: dark; }
+  .hero-rs-apply {
+    min-height: 46px; padding: 0 18px; border: 0; border-radius: 14px;
+    background: var(--sage); color: #fff; font: inherit; font-size: 14.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap;
+    transition: transform .12s ease, opacity .15s ease;
+  }
+  html[data-theme="night"] .hero-rs-apply { color: #0F231A; }
+  .hero-rs-apply:active { transform: scale(0.96); }
+  .hero-rs-error {
+    margin: 8px 2px 0; font-size: 12.5px; font-weight: 600; color: var(--rose);
+  }
+  .hero-actions { display: flex; gap: 8px; }
   .h-icon-btn {
-    height: 36px; border: 0; border-radius: 14px;
+    flex: 1; height: 36px; border: 0; border-radius: 14px;
     background: rgba(255,255,255,.14); color: #fff;
     cursor: pointer; display: grid; place-items: center;
     transition: transform .12s ease, background .18s ease;
@@ -3031,7 +3261,64 @@
   .schedule-head { margin-bottom: 10px !important; }
   .schedule-heading { color: var(--ink-soft) !important; font-size: 13.5px !important; font-weight: 800 !important; gap: 6px; }
   #planCard.planning .schedule-heading { color: var(--sage) !important; }
-  #scheduleCount { color: var(--ink-soft) !important; font-size: 13px !important; }
+  #scheduleCount { color: var(--ink-soft) !important; font-size: 13px !important; font-weight: 700 !important; }
+  #scheduleCount:not(:empty)::before {
+    background: conic-gradient(var(--sage) var(--complete), color-mix(in srgb, var(--ink-faint) 24%, transparent) 0) !important;
+  }
+  .completed-tasks {
+    margin: 0 0 14px !important;
+    padding: 4px 14px !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--shadow) !important;
+  }
+  .completed-tasks[open] { padding-bottom: 10px !important; }
+  .completed-tasks-toggle {
+    min-height: 44px !important;
+    color: var(--ink) !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+  }
+  .completed-task-row { gap: 8px !important; padding: 2px 0; }
+  .completed-task-row + .completed-task-row { border-top: 1px solid var(--border) !important; }
+  .completed-task-row .completed-task { gap: 11px !important; padding: 7px 2px !important; }
+  .completed-task-row .completed-task-title { font-size: 14.5px !important; font-weight: 600 !important; color: var(--ink) !important; }
+  .completed-symbol-wrap {
+    position: relative; width: 32px; height: 32px; flex: 0 0 32px;
+    display: grid; place-items: center;
+  }
+  .completed-symbol-wrap .habit-symbol { width: 30px; height: 30px; }
+  .completed-symbol-check {
+    position: absolute; right: -2px; bottom: -2px;
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--sage); color: #fff;
+    border: 1.5px solid var(--surface);
+    display: grid; place-items: center;
+    font-size: 9px; font-weight: 900; line-height: 1;
+  }
+  html[data-theme="night"] .completed-symbol-check { color: #0F231A; }
+  .completed-check {
+    border-color: color-mix(in srgb, var(--sage) 34%, transparent) !important;
+    background: var(--sage-soft) !important;
+    color: var(--sage) !important;
+    font-weight: 800 !important;
+  }
+  .completed-task-row > .icon-action {
+    width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important;
+    border-radius: 12px !important;
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--ink-soft) !important;
+  }
+  .past-empty-note {
+    margin: 6px 2px 2px; padding: 14px 10px; text-align: center;
+    font-size: 13.5px; color: var(--ink-soft);
+    background: var(--surface-2); border-radius: 16px;
+  }
+  .plan-past .timeline::before { display: none !important; }
+  .plan-past .tl-zone-heading { padding-left: 0 !important; }
+  .plan-past .tl-zone-heading::after { display: none !important; }
   .schedule-view-tabs {
     display: inline-flex; padding: 3px; border-radius: 999px !important;
     background: var(--surface-2) !important; border: 0 !important; gap: 2px;
@@ -3078,8 +3365,8 @@
   .all-done-celebration strong { font-size: 15px; font-weight: 800; color: var(--ink); }
   .all-done-celebration span { font-size: 13px; color: var(--ink-soft); }
   .recap-inline-cal { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); }
-  .recap-inline-cal .recap-grid > * { min-height: 30px; font-size: 13px; border-radius: 8px; }
-  .recap-inline-cal .recap-grid > span:nth-child(-n+7) { min-height: 20px; font-size: 12px; }
+  .recap-inline-cal .recap-grid > * { width: 30px; height: 30px; min-height: 30px; font-size: 13px; border-radius: 50%; }
+  .recap-inline-cal .recap-grid > span:nth-child(-n+7) { width: auto; height: auto; min-height: 20px; font-size: 12px; border-radius: 0; }
   .habit-progress-preset.dec { background: var(--accent-soft) !important; color: var(--accent-ink) !important; border-color: color-mix(in srgb, var(--accent) 30%, transparent) !important; }
   .tl-zone-status { white-space: nowrap !important; flex-shrink: 0 !important; color: var(--ink-soft) !important; font-size: 12.5px !important; }
   .tl-zone-heading .plan-action { color: var(--sage) !important; }
@@ -3187,24 +3474,42 @@
 
   /* CRITICAL FIX: Override legacy 3-col `.timeline .task-pool` & `.task-pool-check`! */
   .timeline .task-pool, .task-pools:not(.day-list) .task-pool {
+    position: relative !important; z-index: 4 !important;
     display: flex !important; flex-direction: column !important; gap: 9px !important;
     grid-template-columns: none !important;
     border-radius: 22px !important; padding: 11px !important;
     background: var(--surface-2) !important; border: 0 !important;
     margin-top: 8px !important;
   }
+  html[data-theme="night"] .timeline .task-pool,
+  html[data-theme="night"] .task-pools:not(.day-list) .task-pool {
+    background: #22332B !important;
+  }
   .timeline .task-pool h3, .task-pools:not(.day-list) .task-pool h3 {
-    margin: 0 !important; font-size: 13.5px !important; font-weight: 800 !important; color: var(--ink) !important;
+    margin: 0 !important; padding-left: 2px !important; min-height: 28px !important;
+    font-size: 13.5px !important; font-weight: 800 !important; color: var(--ink) !important;
   }
   .timeline .task-pool h3 span, .task-pools:not(.day-list) .task-pool h3 span {
     font-size: 12.5px !important; font-weight: 700 !important;
   }
+  .pool-toggle {
+    color: var(--sage) !important; background: var(--sage-soft) !important;
+    border-radius: 999px !important; min-height: 28px !important; min-width: auto !important;
+    padding: 3px 10px !important; font-size: 12.5px !important; font-weight: 800 !important;
+    display: inline-flex !important; align-items: center !important; gap: 2px !important;
+  }
+  .pool-toggle:active { opacity: 0.8; transform: scale(0.96); }
+  .pool-detail-actions button { color: var(--sage) !important; font-weight: 700 !important; }
+  .habit-edit-resources-button {
+    background: var(--sage-soft) !important; color: var(--sage) !important;
+    border-color: color-mix(in srgb, var(--sage) 28%, transparent) !important; font-weight: 700 !important;
+  }
   .tile-grid-2 {
-    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important;
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important;
     width: 100% !important;
   }
   .tile-grid-2 .task-pool-swipe {
-    border: 0 !important; border-radius: 20px !important; overflow: visible !important;
+    border: 0 !important; border-radius: 18px !important; overflow: visible !important;
   }
   .tile-grid-2 .task-pool-swipe + .task-pool-swipe { border-top: 0 !important; }
   #planCard .tile-grid-2 .task-pool-check {
@@ -3212,45 +3517,39 @@
     border-radius: 0 !important; background: transparent !important; color: inherit !important;
   }
   #planCard .tile-grid-2 .task-pool-check::before { content: none !important; }
-  #planCard .tile-grid-2 .dog-ear {
-    position: absolute !important; right: 0 !important; bottom: 0 !important;
-    width: 24px !important; height: 24px !important; border-radius: 0 !important;
-    border-top-left-radius: 9px !important; background: var(--ear-bg) !important;
-    transform-origin: 100% 100% !important;
-    animation: dogEarBreeze 4.4s ease-in-out infinite;
+  #planCard .tile-grid-2 .wax-seal-btn {
+    position: absolute !important; right: 8px !important; bottom: 8px !important;
+    width: 28px !important; height: 28px !important; padding: 0 !important; border: 0 !important;
+    border-radius: 46% 54% 48% 52% / 52% 46% 54% 48% !important;
+    background: radial-gradient(circle at 32% 28%, #E69066 0%, #C6653D 65%, #9E4A28 100%) !important;
+    box-shadow: 0 2.5px 7px rgba(161, 76, 42, 0.34), inset 0 1.5px 2.5px rgba(255, 228, 210, 0.48), inset 0 -1.5px 3px rgba(90, 34, 14, 0.34) !important;
+    color: rgba(255, 248, 242, 0.96) !important;
+    display: grid !important; place-items: center !important; cursor: pointer !important;
+    animation: miniWaxGlow 3.6s ease-in-out infinite;
+    transition: transform .16s cubic-bezier(.34, 1.56, .64, 1), box-shadow .18s ease !important;
   }
-  #planCard .tile-grid-2 .dog-ear::before {
-    content: '' !important; position: absolute !important; right: 0 !important; bottom: 0 !important;
-    width: 44px !important; height: 44px !important; inset: auto 0 0 auto !important;
+  #planCard .tile-grid-2 .wax-seal-btn::before {
+    content: '' !important; position: absolute !important; right: -8px !important; bottom: -8px !important;
+    width: 44px !important; height: 44px !important; inset: auto -8px -8px auto !important;
   }
-  #planCard .tile-grid-2 .dog-ear::after {
-    content: '' !important; position: absolute !important; inset: 0 !important;
-    border-top-left-radius: 9px !important; pointer-events: none !important;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 58%) !important;
+  #planCard .tile-grid-2 .wax-seal-btn::after {
+    content: '' !important; position: absolute !important; inset: 3px !important; border-radius: 50% !important;
+    border: 1px solid rgba(255, 232, 216, 0.42) !important; pointer-events: none !important;
   }
-  html[data-theme="night"] #planCard .tile-grid-2 .dog-ear::after {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%) !important;
+  .peel-slot.is-peeled .wax-seal-btn,
+  #planCard .tile-grid-2 .wax-seal-btn:disabled { animation: none !important; opacity: .55; }
+  #planCard .tile-grid-2 .wax-seal-btn:active {
+    animation: none !important; transform: scale(0.88) !important;
   }
-  .peel-slot.is-peeled .dog-ear,
-  #planCard .tile-grid-2 .dog-ear:disabled { animation: none !important; }
-  .peel-cover:hover .dog-ear,
-  #planCard .tile-grid-2 .dog-ear:hover,
-  #planCard .tile-grid-2 .dog-ear:active {
-    animation: none !important;
-    transform: scale(1.28) !important;
-    box-shadow: -5px -5px 10px rgba(80, 60, 24, 0.22) !important;
-  }
-  @keyframes dogEarBreeze {
-    0%, 50%, 100% { transform: scale(1) skew(0deg, 0deg); box-shadow: -3px -3px 6px rgba(80, 60, 24, 0.14); }
-    66% { transform: scale(1.22) skew(-3deg, -2deg); box-shadow: -5px -5px 10px rgba(80, 60, 24, 0.22); }
-    78% { transform: scale(1.11) skew(-1.4deg, -1deg); box-shadow: -3.5px -3.5px 7px rgba(80, 60, 24, 0.16); }
-    89% { transform: scale(1.17) skew(-2deg, -1.5deg); box-shadow: -4.5px -4.5px 9px rgba(80, 60, 24, 0.19); }
+  @keyframes miniWaxGlow {
+    0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 2.5px 7px rgba(161, 76, 42, 0.32), inset 0 1.5px 2.5px rgba(255, 228, 210, 0.48); }
+    50% { transform: scale(1.07) rotate(-4deg); box-shadow: 0 4px 11px rgba(198, 101, 61, 0.46), inset 0 1.5px 3.5px rgba(255, 236, 222, 0.64); }
   }
   #planCard .tile-grid-2 .hold-trigger {
-    width: 50px !important; height: 50px !important; border-radius: 50% !important;
+    width: 44px !important; height: 44px !important; border-radius: 50% !important;
     touch-action: none !important; position: relative; z-index: 2;
-    background: rgba(255, 255, 255, 0.9) !important;
-    box-shadow: 0 3px 10px rgba(108, 88, 184, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 3px 9px rgba(108, 88, 184, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
     transition: transform .14s ease, box-shadow .14s ease !important;
     animation: holdBtnBreath 3.2s ease-in-out infinite;
   }
@@ -3266,67 +3565,90 @@
   #planCard .tile-grid-2 .hold-trigger:disabled { animation: none !important; }
   @keyframes holdBtnBreath {
     0%, 100% { transform: scale(1); }
-    46% { transform: scale(1.045); box-shadow: 0 5px 15px rgba(108, 88, 184, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.92); }
+    46% { transform: scale(1.045); box-shadow: 0 5px 14px rgba(108, 88, 184, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.92); }
   }
   .q-tile {
-    position: relative; height: 148px; border-radius: 20px; min-width: 0;
+    position: relative; height: 106px; border-radius: 18px; min-width: 0;
     transition: transform .18s ease, opacity .18s ease, box-shadow .18s ease;
   }
   .q-tile.quick-order-dragging { opacity: 0.36; transform: scale(0.96); }
   .q-tile.quick-order-before, .q-tile.quick-order-after { box-shadow: 0 0 0 2.5px var(--sage); }
-  .q-title-2l {
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
-    overflow: hidden; font-size: 14.5px; font-weight: 800; line-height: 1.32;
-    word-break: break-word; text-wrap: balance;
-  }
   .q-card-link {
     border: 0; background: transparent; padding: 0; text-align: left;
     color: inherit; font: inherit; cursor: pointer; width: 100%;
   }
+  .q-title-2l {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+    overflow: hidden; font-size: 13.5px; font-weight: 800; line-height: 1.26;
+    word-break: break-word; text-wrap: balance;
+  }
 
-  /* Tile 1: Water liquid (soft sky tint + clean wave & rising bubbles) */
+  /* Tile 1: Water liquid (A+C frosted glass tumbler + progress-responsive sky mist) */
   .water-tile {
-    width: 100%; height: 100%; overflow: hidden; border: 1px solid rgba(35,131,186,.22);
-    border-radius: 20px; padding: 11px 12px 9px; text-align: left; cursor: pointer;
-    background: linear-gradient(160deg, #EDF8FE 0%, #DFF1FC 100%); color: #124C6E;
-    display: grid; grid-template-rows: 24px 40px 1fr; row-gap: 5px; align-items: start;
-    position: relative; transition: transform .14s ease;
+    width: 100%; height: 100%; overflow: hidden; border: 1px solid rgba(27, 56, 44, 0.10);
+    border-radius: 18px; padding: 9px 11px 7px; text-align: left; cursor: pointer;
+    background:
+      radial-gradient(125% 78% at 50% 106%, rgba(56, 189, 248, calc(0.08 + var(--prog, 0) * 0.24)) 0%, transparent 72%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(247, 250, 248, 0.92) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 10px rgba(24, 52, 41, 0.05);
+    color: #15465F;
+    display: grid; grid-template-rows: 23px 1fr; row-gap: 4px; align-items: start;
+    position: relative; transition: transform .14s ease, border-color .35s ease;
+  }
+  .water-tile::before {
+    content: ""; position: absolute; inset: 1px auto 1px 1px; width: 18px; z-index: 2; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), transparent);
   }
   html[data-theme="night"] .water-tile {
-    background: linear-gradient(160deg, #193240 0%, #152A36 100%);
-    border-color: rgba(122, 203, 242, 0.24); color: #E2F6FF;
+    background:
+      radial-gradient(125% 84% at 50% 106%, rgba(56, 189, 248, calc(0.11 + var(--prog, 0) * 0.26)) 0%, transparent 74%),
+      linear-gradient(180deg, rgba(35, 53, 45, 0.96) 0%, rgba(28, 43, 36, 0.96) 100%);
+    border-color: rgba(214, 238, 224, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 4px 12px rgba(0, 0, 0, 0.18);
+    color: #E4F6FF;
+  }
+  html[data-theme="night"] .water-tile::before {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent);
   }
   .water-tile:active { transform: scale(0.97); }
   .wt-level { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; transition: height .55s cubic-bezier(.34,1.35,.64,1); pointer-events: none; }
-  .wt-wave { position: absolute; left: 0; top: -10px; width: 200%; height: 14px; }
+  .wt-wave { position: absolute; left: 0; top: -7px; width: 200%; height: 10px; }
   .wt-wave.a { animation: wSlide 2.7s linear infinite; }
-  .wt-wave.b { top: -12px; opacity: .5; animation: wSlideRev 4s linear infinite; }
+  .wt-wave.b { top: -9px; opacity: .5; animation: wSlideRev 4s linear infinite; }
   @keyframes wSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes wSlideRev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-  .wt-fill { position: absolute; inset: 4px 0 0 0; background: linear-gradient(180deg, rgba(56,189,248,.42), rgba(14,165,233,.66)); }
+  .wt-fill { position: absolute; inset: 3px 0 0 0; background: linear-gradient(180deg, rgba(56,189,248,.4), rgba(14,165,233,.64)); }
   .wt-bubble {
-    position: absolute; bottom: 4px; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.55); pointer-events: none;
-    animation: wtRise 3.2s ease-in infinite;
+    position: absolute; bottom: 3px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.58); pointer-events: none;
+    animation: wtRise 3.1s ease-in infinite;
   }
   @keyframes wtRise {
     0% { transform: translateY(0) scale(0.8); opacity: 0; }
-    25% { opacity: 0.7; }
-    100% { transform: translateY(-28px) scale(1.1); opacity: 0; }
+    25% { opacity: 0.72; }
+    100% { transform: translateY(-20px) scale(1.08); opacity: 0; }
   }
   .wt-c { position: relative; z-index: 3; }
 
-  /* Tile 2: Cat-paw trail (soft botanical sage tint + organic ambient motion) */
+  /* Tile 2: Cat-paw trail (A+C frosted glass + progress-responsive sage meadow mist) */
   .paw-tile {
-    width: 100%; height: 100%; border: 1px solid rgba(45, 138, 97, 0.18); border-radius: 20px;
-    padding: 11px 12px 7px; text-align: left; cursor: pointer;
-    background: linear-gradient(160deg, #F5FBF6 0%, #EAF6EE 100%); color: var(--ink);
-    display: grid; grid-template-rows: 24px 40px 1fr; row-gap: 5px; align-items: start;
-    transition: transform .14s ease;
+    width: 100%; height: 100%; border: 1px solid rgba(27, 56, 44, 0.10); border-radius: 18px;
+    padding: 8px 11px 4px; text-align: left; cursor: pointer;
+    background:
+      radial-gradient(130% 78% at 56% 108%, rgba(45, 138, 97, calc(0.07 + var(--prog, 0) * 0.22)) 0%, transparent 74%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 246, 0.92) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 10px rgba(24, 52, 41, 0.05);
+    color: var(--ink);
+    display: grid; grid-template-rows: 23px minmax(0, 1fr) 28px; row-gap: 2px; align-items: start;
+    transition: transform .14s ease, border-color .35s ease;
   }
+  .paw-tile-track { display: block; line-height: 0; align-self: end; }
   html[data-theme="night"] .paw-tile {
-    background: linear-gradient(160deg, rgba(45, 138, 97, 0.14) 0%, rgba(31, 58, 46, 0.42) 100%);
-    border-color: rgba(122, 216, 170, 0.22);
+    background:
+      radial-gradient(130% 84% at 56% 108%, rgba(122, 216, 170, calc(0.10 + var(--prog, 0) * 0.24)) 0%, transparent 74%),
+      linear-gradient(180deg, rgba(35, 53, 45, 0.96) 0%, rgba(28, 43, 36, 0.96) 100%);
+    border-color: rgba(214, 238, 224, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 4px 12px rgba(0, 0, 0, 0.18);
   }
   .paw-tile:active { transform: scale(0.97); }
   .paw-path { animation: pawMarch 2.8s linear infinite; }
@@ -3361,23 +3683,34 @@
     66% { transform: rotate(-3.5deg) scaleX(1.02); }
   }
 
-  /* Tile 3: Hold-to-charge habit (soft lavender tint + breathing halo & floating motes) */
+  /* Tile 3: Hold-to-charge habit (A+C frosted glass + focused lavender button halo) */
   .hold-tile {
     position: relative; overflow: hidden;
-    width: 100%; height: 100%; border: 1px solid rgba(108, 88, 184, 0.18); border-radius: 20px;
-    padding: 11px 12px 9px;
-    background: linear-gradient(160deg, #F8F6FE 0%, #EFEBFD 100%); color: var(--ink);
-    display: grid; grid-template-rows: 24px 40px 1fr; row-gap: 4px; align-items: start;
+    width: 100%; height: 100%; border: 1px solid rgba(27, 56, 44, 0.10); border-radius: 18px;
+    padding: 9px 9px 9px 11px;
+    background:
+      radial-gradient(circle at 80% 54%, rgba(124, 102, 206, 0.17) 0%, rgba(124, 102, 206, 0.04) 44%, transparent 72%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 246, 0.92) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 10px rgba(24, 52, 41, 0.05);
+    color: var(--ink);
+    display: grid; grid-template-columns: minmax(0, 1fr) 46px; column-gap: 6px; align-items: center;
     user-select: none; -webkit-user-select: none; touch-action: pan-y;
   }
   html[data-theme="night"] .hold-tile {
-    background: linear-gradient(160deg, rgba(108, 88, 184, 0.16) 0%, rgba(42, 37, 64, 0.5) 100%);
-    border-color: rgba(184, 168, 245, 0.22);
+    background:
+      radial-gradient(circle at 80% 54%, rgba(184, 168, 245, 0.22) 0%, rgba(184, 168, 245, 0.05) 46%, transparent 74%),
+      linear-gradient(180deg, rgba(35, 53, 45, 0.96) 0%, rgba(28, 43, 36, 0.96) 100%);
+    border-color: rgba(214, 238, 224, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 4px 12px rgba(0, 0, 0, 0.18);
+  }
+  .hold-copy {
+    position: relative; z-index: 2; min-width: 0; height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 5px;
   }
   .hold-aura { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 0; transition: height .06s linear; }
   .hold-stage {
-    position: relative; z-index: 2; align-self: end; justify-self: center;
-    width: 52px; height: 52px; display: grid; place-items: center;
+    position: relative; z-index: 2; align-self: center; justify-self: center;
+    width: 46px; height: 46px; display: grid; place-items: center;
   }
   .hold-ripple {
     position: absolute; inset: 1px; border-radius: 50%; pointer-events: none; z-index: 1;
@@ -3392,13 +3725,13 @@
   @keyframes holdRipple {
     0% { transform: scale(0.95); opacity: 0; }
     18% { opacity: 0.55; }
-    100% { transform: scale(1.42); opacity: 0; }
+    100% { transform: scale(1.36); opacity: 0; }
   }
   .hold-tile:has(.is-holding) .hold-ripple {
-    animation: none; transform: scale(1.16); opacity: 0.72; border-color: var(--plum);
+    animation: none; transform: scale(1.14); opacity: 0.72; border-color: var(--plum);
   }
   .hold-spark {
-    position: absolute; bottom: 10px; border-radius: 50%; pointer-events: none; z-index: 1;
+    position: absolute; bottom: 8px; border-radius: 50%; pointer-events: none; z-index: 1;
     background: rgba(124, 102, 206, 0.36);
     box-shadow: 0 0 6px rgba(124, 102, 206, 0.28);
     animation: holdSparkFloat 4.2s ease-in-out infinite;
@@ -3410,40 +3743,73 @@
   @keyframes holdSparkFloat {
     0% { transform: translate(0, 0) scale(0.75); opacity: 0; }
     24% { opacity: 0.75; }
-    72% { transform: translate(3px, -24px) scale(1.08); opacity: 0.48; }
-    100% { transform: translate(-2px, -36px) scale(0.8); opacity: 0; }
+    72% { transform: translate(3px, -18px) scale(1.08); opacity: 0.48; }
+    100% { transform: translate(-2px, -28px) scale(0.8); opacity: 0; }
   }
 
-  /* Tile 4: Opaque peel-off sticky note (clean borderless pocket until peeled!) */
+  /* Tile 4: 1+2 Fusion — Washi Tape Botanical Ticket + Mini Terracotta Wax Seal */
   .peel-slot {
-    width: 100%; height: 100%; border-radius: 20px;
+    width: 100%; height: 100%; border-radius: 18px;
     background: transparent; border: 1.5px dashed transparent; color: var(--accent);
-    display: flex; align-items: center; justify-content: center; padding: 10px 12px; position: relative;
+    display: flex; align-items: center; justify-content: center; padding: 8px 10px; position: relative;
     transition: background .22s ease, border-color .22s ease;
   }
   .peel-slot.is-peeled {
     background: var(--accent-soft); border-color: var(--accent);
   }
-  .peel-under { width: 100%; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .24s ease; }
+  .peel-under { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; pointer-events: none; transition: opacity .24s ease; }
   .peel-slot.is-peeled .peel-under { opacity: 1; pointer-events: auto; }
   .peel-cover {
-    position: absolute; inset: 0; border-radius: 20px 20px 5px 20px;
-    background: var(--sticky-bg); border: 1px solid var(--sticky-border); color: var(--sticky-ink);
-    box-shadow: 0 5px 14px rgba(80,60,24,.10); padding: 11px 12px 10px 16px;
-    display: grid; grid-template-rows: 24px 40px 1fr; row-gap: 5px; align-items: start;
-    transform-origin: 14% 86%; transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .3s ease;
+    position: absolute; inset: 0; border-radius: 16px; cursor: pointer;
+    background:
+      radial-gradient(90% 70% at 96% 96%, rgba(198, 107, 67, 0.11) 0%, transparent 70%),
+      linear-gradient(165deg, #FFFDF8 0%, #F7F1E4 100%);
+    border: 1px solid rgba(176, 134, 88, 0.24); color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 4px 12px rgba(72, 50, 28, 0.07); padding: 9px 11px 8px 15px;
+    display: grid; grid-template-rows: 23px 1fr; row-gap: 4px; align-items: start;
+    transform-origin: 12% 88%; transition: transform .38s cubic-bezier(.22, 1, .36, 1), opacity .32s ease;
   }
-  .peel-cover::before { content: ''; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 3px; background: radial-gradient(circle, currentColor 1.1px, transparent 1.3px) center / 3px 8px repeat-y; opacity: .24; }
-  .peel-slot.is-peeled .peel-cover { transform: translate(42%, -18px) rotate(12deg) scale(.92); opacity: 0; pointer-events: none; }
-  .dog-ear { position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; border: 0; padding: 0; cursor: pointer; background: var(--ear-bg); border-top-left-radius: 9px; box-shadow: -3px -3px 6px rgba(0,0,0,.16); transition: transform .2s ease, box-shadow .2s ease; }
+  html[data-theme="night"] .peel-cover {
+    background:
+      radial-gradient(90% 70% at 96% 96%, rgba(232, 150, 110, 0.15) 0%, transparent 70%),
+      linear-gradient(165deg, #32362E 0%, #292C25 100%);
+    border-color: rgba(232, 184, 140, 0.20); color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 4px 12px rgba(0, 0, 0, 0.24);
+  }
+  .peel-cover::before {
+    content: ''; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px;
+    background: radial-gradient(circle, rgba(160, 118, 74, 0.38) 1px, transparent 1.2px) center / 2px 6.5px repeat-y;
+  }
+  .ticket-notch {
+    position: absolute; left: -1px; top: 50%; width: 6px; height: 12px; margin-top: -6px;
+    border-radius: 0 12px 12px 0; background: var(--surface-2);
+    border: 1px solid rgba(176, 134, 88, 0.24); border-left: 0; pointer-events: none;
+  }
+  html[data-theme="night"] .ticket-notch { background: #22332B; border-color: rgba(232, 184, 140, 0.20); }
+  .washi-tape {
+    position: absolute; top: -4px; right: 12px; width: 42px; height: 13px;
+    transform: rotate(10deg); pointer-events: none; overflow: hidden;
+    background: linear-gradient(90deg, rgba(216, 123, 80, 0.42), rgba(226, 154, 108, 0.52), rgba(216, 123, 80, 0.38));
+    border-left: 1.5px dotted rgba(255, 255, 255, 0.62);
+    border-right: 1.5px dotted rgba(255, 255, 255, 0.62);
+    box-shadow: 0 1px 3px rgba(130, 72, 40, 0.10);
+  }
+  .peel-cover:has(.quick-order-grip) .washi-tape { right: 36px; }
+  .washi-tape::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+    animation: tapeSheen 4.4s ease-in-out infinite;
+  }
+  @keyframes tapeSheen { 0%, 55%, 100% { transform: translateX(-120%); } 82% { transform: translateX(130%); } }
+  .peel-slot.is-peeled .peel-cover { transform: translate(38%, -18px) rotate(11deg) scale(.92); opacity: 0; pointer-events: none; }
 
   .done-overlay {
-    position: absolute; inset: 0; z-index: 8; border-radius: 20px;
+    position: absolute; inset: 0; z-index: 8; border-radius: 18px;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 12px; backdrop-filter: blur(2px);
+    padding: 8px 11px; backdrop-filter: blur(2px);
   }
   .round-stamp {
-    width: 56px; height: 56px; border-radius: 50%; border: 2px solid currentColor;
+    width: 48px; height: 48px; border-radius: 50%; border: 2px solid currentColor;
     display: grid; place-items: center; position: relative; transform: rotate(-11deg);
   }
   .peel-slot.is-peeled .round-stamp,
@@ -3457,7 +3823,7 @@
   @media (prefers-reduced-motion: reduce) {
     .wt-wave, .wt-bubble, .paw-path, .paw-next-ring, .paw-next-print, .paw-flag-cloth,
     #planCard .tile-grid-2 .hold-trigger, .hold-ripple, .hold-spark,
-    #planCard .tile-grid-2 .dog-ear { animation: none !important; }
+    .washi-tape::after, #planCard .tile-grid-2 .wax-seal-btn { animation: none !important; }
   }
   .undo-circle {
     width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer;
@@ -3480,7 +3846,6 @@
     border-radius: 13px !important; border: 1px solid var(--border) !important;
     background: var(--surface) !important; color: var(--ink) !important;
   }
-  #todoScreen #resourceLibraryButton { color: var(--sky) !important; }
   #todoScreen #todoStatus:has(#todoStatusLabel:not(:empty)) {
     width: auto !important; padding: 0 10px !important;
     background: var(--sage) !important; color: #fff !important; border-color: var(--sage) !important;
@@ -3499,23 +3864,36 @@
     border-radius: 10px !important; background: var(--accent-soft) !important; color: var(--accent-ink) !important;
   }
   #todoScreen #todoFilters {
-    display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 4px !important;
+    display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 4px !important;
     padding: 4px !important; border-radius: 18px !important;
     background: var(--surface-2) !important; margin: 0 0 14px !important;
   }
   #todoScreen #todoFilters button {
-    min-height: 34px !important; border: 0 !important; border-radius: 14px !important;
+    min-height: 36px !important; border: 0 !important; border-radius: 14px !important;
     background: transparent !important; color: var(--ink-soft) !important;
-    font-size: 12px !important; font-weight: 700 !important;
+    font-size: 13px !important; font-weight: 700 !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 4px !important;
   }
+  #todoScreen #todoFilters .todo-tab-count {
+    font-size: 11.5px; font-weight: 700; opacity: .66; font-variant-numeric: tabular-nums;
+  }
+  #todoScreen #todoFilters button[aria-selected="true"] .todo-tab-count { color: var(--sage); opacity: .92; }
   #todoScreen #todoFilters button[aria-selected="true"] {
     background: var(--surface) !important; color: var(--ink) !important;
     box-shadow: 0 2px 6px rgba(0,0,0,.06) !important;
   }
   #todoScreen .todo-list { gap: 8px !important; }
+  .task-swipe-actions[hidden], .task-swipe-feedback[hidden] { display: none !important; }
+  .task-swipe-feedback { color: #fff !important; }
+  .task-swipe-feedback::before { box-shadow: 0 0 0 var(--task-actions-width) var(--sage) !important; }
+  .task-swipe-actions::before { box-shadow: 0 0 0 var(--task-actions-width) var(--rose-soft) !important; }
+  #todoScreen .task-swipe {
+    border-radius: 20px !important; background: var(--surface) !important;
+    box-shadow: var(--shadow) !important;
+  }
   #todoScreen .todo-row {
     background: var(--surface) !important; border: 1px solid var(--border) !important;
-    border-radius: 20px !important; box-shadow: var(--shadow) !important; color: var(--ink) !important;
+    border-radius: 20px !important; box-shadow: none !important; color: var(--ink) !important;
   }
   #todoScreen :is(.todo-title, .habit-card-title, .task-card-title, .anniversary-card-name, .list-detail) {
     color: var(--ink) !important; font-size: 15px !important; font-weight: 700 !important; line-height: 1.4 !important;
@@ -3550,7 +3928,7 @@
   }
   body:not(.onboarding) .settings-screen .set-panel {
     background: var(--surface) !important; border: 1px solid var(--border) !important;
-    border-radius: 24px !important; padding: 15px !important; box-shadow: var(--shadow) !important;
+    border-radius: 24px !important; padding: 16px 18px !important; box-shadow: var(--shadow) !important;
   }
   .field-toggle label, .settings-screen label, .settings-screen details summary { color: var(--ink) !important; }
   .routine-values .field label { color: var(--ink-soft) !important; }
@@ -3586,10 +3964,66 @@
     color: var(--ink) !important;
   }
   dialog.todo-dialog :is(input, textarea)::placeholder { color: var(--ink-faint) !important; }
+  #todoForm::before {
+    content: ""; display: block; width: 38px; height: 4px; border-radius: 999px;
+    background: color-mix(in srgb, var(--ink-faint) 42%, transparent);
+    margin: -6px auto 10px; flex: none;
+  }
+  #todoForm .sheet-note textarea {
+    background: transparent !important; border-color: transparent !important;
+    padding-left: 6px !important; transition: background .16s ease, border-color .16s ease, padding .16s ease, height .16s ease;
+  }
+  #todoForm .sheet-note textarea:is(:focus, :not(:placeholder-shown)) {
+    background: var(--surface-2) !important; border-color: var(--border) !important;
+    padding-left: 12px !important;
+  }
   dialog.todo-dialog select {
-    height: 42px !important; min-height: 42px !important; line-height: 1.2 !important;
-    padding: 0 28px 0 10px !important; background: var(--surface-2) !important;
+    -webkit-appearance: none !important; appearance: none !important;
+    height: 46px !important; min-height: 46px !important; line-height: 44px !important;
+    padding: 0 34px 0 12px !important; background-color: var(--surface-2) !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A6559' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important; background-position: right 12px center !important; background-size: 16px !important;
     color: var(--ink) !important; border: 1px solid var(--border) !important; border-radius: 12px !important;
+    width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important;
+    font-weight: 600 !important;
+  }
+  html[data-theme="night"] dialog.todo-dialog select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A8C4B6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") !important;
+  }
+  dialog.todo-dialog select::picker-icon { display: none !important; }
+  /* iOS Safari WebKit Date/Time Intrinsic Width & Multi-Column Overlap Prevention */
+  input[type="date"], input[type="time"] {
+    -webkit-appearance: none !important; appearance: none !important;
+    display: block; width: 100%; min-width: 0 !important; max-width: 100% !important;
+    box-sizing: border-box !important; overflow: hidden;
+  }
+  :is(.habit-time-fields, .task-mode-fields, .task-quick-schedule-times, .quick-deadline-fields, .task-time-inputs, .task-quantity-fields, .routine-values, .chart-dates-row, .habit-quantity-row) > * {
+    min-width: 0 !important; max-width: 100% !important;
+  }
+  .quick-deadline-fields input {
+    background: var(--surface-2) !important; border-color: var(--border) !important;
+    color: var(--ink) !important; padding-right: 36px !important;
+  }
+  .quick-deadline-fields label::after { background: var(--ink-soft) !important; }
+  .habit-quantity-row { grid-template-columns: auto minmax(0, 1fr) 104px !important; }
+  @media (max-width: 480px) {
+    .habit-time-fields,
+    .task-mode-fields,
+    .task-quick-schedule-times,
+    .quick-deadline-fields {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 10px !important;
+    }
+    .chart-dates-row {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 8px !important;
+    }
+    .chart-dates-sep { display: none !important; }
+    #chartDates label {
+      grid-template-columns: 60px minmax(0, 1fr) !important;
+      align-items: center !important;
+      gap: 8px !important;
+    }
   }
   dialog.todo-dialog :is(.todo-create-type-option, .habit-frequency-option, .habit-goal-option, .habit-record-option, .habit-timing-option, .habit-period-option, .anniversary-category-option, .todo-weekdays label, .weekday-presets button, .anniversary-repeat-option, .anniversary-picker-tabs .btn, .habit-daily-picker-row, .habit-materials-manage, .habit-daily-picker-add) {
     background: var(--surface-2) !important; color: var(--ink-soft) !important;
@@ -3609,13 +4043,24 @@
   dialog.todo-dialog .anniversary-repeat-menu { background: var(--sheet-bg) !important; border-color: var(--border) !important; }
   #todoForm summary span.has-value, #todoForm #anniversaryDateSummary, #anniversaryRepeatButton { color: var(--sage) !important; font-weight: 700 !important; }
   #todoFormSubmit { background: var(--sage) !important; color: #fff !important; }
-  html[data-theme="night"] #todoFormSubmit { color: #0F231A !important; }
-  #todoFormSubmit:disabled { background: var(--surface-2) !important; color: var(--ink-faint) !important; }
+  html[data-theme="night"] #todoFormSubmit:not(:disabled) { color: #0F231A !important; }
+  #todoFormSubmit:disabled,
+  html[data-theme="night"] #todoFormSubmit:disabled {
+    background: var(--surface-2) !important; color: var(--ink-faint) !important;
+  }
   #todoCancel { color: var(--ink-soft) !important; }
   .habit-resource-icon.text { background: var(--sky-soft) !important; color: var(--sky) !important; }
   .habit-resource-icon.link { background: var(--plum-soft) !important; color: var(--plum) !important; }
   .habit-material-mark.has-today { color: var(--sky) !important; }
+  .habit-material-mark.has-today svg { fill: none !important; }
+  .habit-material-mark.has-today .habit-material-page { fill: currentColor !important; stroke: currentColor !important; }
+  .habit-material-mark.has-today .habit-material-detail { fill: none !important; stroke: #FFFFFF !important; stroke-width: 2 !important; }
+  html[data-theme="night"] .habit-material-mark.has-today .habit-material-detail { stroke: #13261E !important; stroke-width: 2.15 !important; }
+  .hero-now-card .habit-material-mark.has-today { color: #B8F0D0 !important; }
+  .hero-now-card .habit-material-mark.has-today .habit-material-detail { stroke: #1B4A38 !important; }
+  .hero-now-card .habit-material-mark.has-library { color: rgba(232, 248, 238, 0.85) !important; }
   .habit-material-mark.has-library { color: var(--ink-soft) !important; }
+  [data-habit-materials]:is(:focus-visible, :active) .habit-material-mark { color: var(--sky) !important; }
   .resource-library-main.resource-timeline-main {
     display: flex !important; grid-template-columns: none !important;
     align-items: center !important; justify-content: space-between !important;
@@ -3680,6 +4125,56 @@
   .lib-tl-badge {
     display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px;
     background: var(--sage-soft); color: var(--sage); font-size: 11px; font-weight: 700;
+  }
+  .resource-reader-dialog.is-link-only {
+    min-height: auto !important;
+  }
+  .resource-reader-content[hidden] { display: none !important; }
+  .resource-reader-link-card {
+    margin-top: 14px; padding: 14px; border-radius: 18px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .resource-reader-link-card[hidden] { display: none !important; }
+  .resource-reader-link-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .resource-reader-link-badge {
+    width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px;
+    background: var(--sky-soft); color: var(--sky);
+    display: grid; place-items: center;
+  }
+  .resource-reader-link-badge svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .resource-reader-link-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .resource-reader-link-domain { font-size: 14.5px; font-weight: 800; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .resource-reader-link-kind { font-size: 12px; color: var(--ink-soft); }
+  .resource-reader-link-card .resource-reader-url {
+    margin: 0 !important; padding: 10px 12px !important; border-radius: 12px !important;
+    background: var(--surface) !important; color: var(--ink-soft) !important;
+    border: 1px solid var(--border) !important; font-size: 12.5px !important; line-height: 1.5 !important;
+    word-break: break-all;
+  }
+  .resource-reader-link-card .resource-reader-link-btn {
+    margin: 0 !important; width: 100%; min-height: 44px; border-radius: 14px; border: 0;
+    background: var(--sage) !important; color: #fff !important;
+    font-size: 14.5px !important; font-weight: 800 !important;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; transition: transform .12s ease, opacity .15s ease;
+  }
+  html[data-theme="night"] .resource-reader-link-card .resource-reader-link-btn { color: #0F231A !important; }
+  .resource-reader-link-card .resource-reader-link-btn:active { transform: scale(0.98); opacity: 0.9; }
+  .today-pin-badge {
+    display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
+    background: var(--sky-soft); color: var(--sky);
+    font-size: 11px; font-weight: 800; line-height: 1.4; flex-shrink: 0;
+  }
+  .habit-resource-quick-pin {
+    min-height: 30px; padding: 3px 9px; border-radius: 999px; flex: 0 0 auto;
+    border: 1px solid color-mix(in srgb, var(--sage) 30%, transparent);
+    background: var(--sage-soft); color: var(--sage);
+    font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .habit-resource-quick-pin:active { transform: scale(0.95); }
+  .habit-resource-meta {
+    display: flex !important; align-items: center !important; gap: 7px !important;
   }
   .resource-reader-meta {
     display: flex !important; align-items: center !important; gap: 7px !important;
@@ -3876,14 +4371,35 @@
   .tl-time.is-committed {
     color: var(--ink) !important; font-weight: 700 !important;
   }
+  .timeline .tl-item.is-past .tl-time,
+  .timeline .tl-item.is-past .tl-time.is-committed,
+  .timeline .tl-item.is-past .tl-time.schedule-link,
+  .plan-past .tl-item .tl-time,
+  .plan-past .tl-item .tl-time.is-committed {
+    color: var(--ink-faint) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+  }
+  .timeline .tl-item.is-past.work :is(.tl-name, .tl-title),
+  .timeline .tl-item.is-past.tl-anchor :is(.tl-name, .tl-title),
+  .plan-past .tl-item :is(.tl-name, .tl-title) {
+    color: var(--ink-soft) !important;
+    font-weight: 600 !important;
+  }
+  .timeline .tl-item.is-past.work,
+  .timeline .tl-item.is-past.tl-anchor {
+    opacity: 0.72;
+  }
   .appointment-time.soon {
     background: var(--accent-soft) !important; color: var(--accent-ink) !important;
     border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent) !important;
   }
   .tl-progress { color: var(--sage) !important; font-weight: 700 !important; }
-  .plan-past .tl-item :is(.tl-marker, .tl-name, .tl-time) {
+  .plan-past .tl-item .tl-marker {
     color: var(--ink-soft) !important; opacity: 0.82;
   }
+  .plan-past .timeline:not(:has(.tl-item))::before { display: none !important; }
   .tl-state[data-state="auto"] { background: var(--sky-soft) !important; color: var(--sky) !important; }
   .tl-state[data-state="manual"] { background: var(--accent-soft) !important; color: var(--accent-ink) !important; }
   .tl-state[data-state="fixed"] { background: var(--surface-2) !important; color: var(--ink-soft) !important; }
@@ -3916,6 +4432,72 @@
   .item-actions-list button {
     background: var(--surface-2) !important; color: var(--ink) !important;
     border: 1px solid var(--border) !important;
+  }
+  #itemActionArrange svg, #itemActionTime svg, #itemActionDefer svg { color: var(--sage) !important; }
+  .btn.bare-action.accent-action, .btn.bare-action:hover { color: var(--sage) !important; }
+  .task-inline-progress, .task-pool-progress, button.record-progress, .task-pool-meta .record-progress { color: var(--sage) !important; }
+  .task-pool-count, .task-card-count { background: var(--accent-soft) !important; color: var(--accent-ink) !important; }
+  .appointment-time:not(.soon):not(.is-past) { background: var(--sky-soft) !important; color: var(--sky) !important; }
+  .timeline .tl-item.is-past .appointment-time,
+  .plan-past .appointment-time,
+  .appointment-time.is-past {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 2px !important;
+    color: var(--ink-faint) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    opacity: 1 !important;
+  }
+  .timeline .tl-item.is-past .appointment-time svg,
+  .plan-past .appointment-time svg,
+  .appointment-time.is-past svg {
+    display: none !important;
+  }
+  .todo-type-suggestion, .quick-capture-chip, .resource-library-source, .pending-tag.kind {
+    background: var(--sky-soft) !important; color: var(--sky) !important;
+    border-color: color-mix(in srgb, var(--sky) 24%, transparent) !important;
+  }
+  .quick-capture-chip.warning {
+    background: var(--rose-soft) !important; color: var(--rose) !important;
+    border-color: color-mix(in srgb, var(--rose) 28%, transparent) !important;
+  }
+  .plan-habit-match-state { color: var(--sage) !important; font-weight: 700 !important; }
+  .quick-capture button, .onboarding-capture-submit { color: var(--sage) !important; }
+  .habit-daily-picker-create {
+    background: var(--sage-soft) !important; color: var(--sage) !important;
+    border-color: color-mix(in srgb, var(--sage) 32%, transparent) !important; font-weight: 700 !important;
+  }
+  .habit-materials-manage { color: var(--sage) !important; border-top-color: var(--border) !important; }
+  .completed-kind-icon, .task-mode-icon, .item-kind-icon {
+    background: var(--sky-soft) !important; color: var(--sky) !important;
+    border-color: color-mix(in srgb, var(--sky) 24%, transparent) !important;
+  }
+  .task-swipe[data-schedule-kind="quick"] .task-mode-icon, .task-mode-icon.quick-mode-icon {
+    background: var(--accent-soft) !important; color: var(--accent-ink) !important;
+    border-color: color-mix(in srgb, var(--accent) 26%, transparent) !important;
+  }
+  .task-mode-icon.habit-mode-icon, .item-kind-icon.habit-kind-icon {
+    background: var(--sage-soft) !important; color: var(--sage) !important;
+    border-color: color-mix(in srgb, var(--sage) 24%, transparent) !important;
+  }
+  #draftSymbolDialog button[aria-pressed="true"] {
+    background: var(--sage-soft) !important; border-color: var(--sage) !important;
+  }
+  .schedule-option:hover { color: var(--sage) !important; }
+  .checkin-undo button, #checkinMessage:not(:empty) + button, .schedule-undo .schedule-link {
+    color: #B8F0D0 !important; font-weight: 700 !important;
+  }
+  .checkin-undo svg { stroke: #B8F0D0 !important; }
+  .gesture-hint {
+    background: #1B382C !important; color: #F4F8F2 !important;
+    border: 1px solid rgba(180, 235, 208, 0.24) !important;
+  }
+  .gesture-hint button {
+    background: rgba(184, 240, 208, 0.16) !important; color: #B8F0D0 !important;
+  }
+  #todoScreen #todoStatus[aria-expanded="true"]:not(:has(#todoStatusLabel:not(:empty))) {
+    color: var(--sage) !important; border-color: var(--sage) !important;
   }
   .item-actions-list button.danger-action { color: var(--rose) !important; background: var(--rose-soft) !important; }
   .item-defer-days button {
@@ -3974,14 +4556,31 @@
 </style>
 </head>
 <body>
-<svg class="botanical-etching" id="botanicalEtching" viewBox="0 0 180 180" fill="none" stroke="var(--etch-color)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M172 6 C144 26, 118 58, 96 108"/>
-  <path d="M144 26 C122 22, 102 29, 92 42 C110 44, 129 38, 144 26 Z"/>
-  <path d="M155 18 C162 34, 159 53, 146 66 C139 51, 142 33, 155 18 Z"/>
-  <path d="M128 48 C135 68, 128 86, 114 96 C109 80, 114 62, 128 48 Z"/>
-  <path d="M114 70 C89 67, 71 76, 64 90 C82 90, 100 81, 114 70 Z"/>
-  <path d="M102 92 C107 108, 100 124, 88 131 C85 117, 90 103, 102 92 Z"/>
-  <path d="M144 26 L106 37 M114 70 L78 83" stroke-width="0.6" opacity="0.65"/>
+<svg class="botanical-etching" id="botanicalEtching" viewBox="0 0 180 180" fill="none" stroke="var(--etch-color)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <g class="etch-gust">
+    <g class="etch-sway">
+      <path d="M174 8 C144 30, 118 64, 96 116"/>
+      <g class="etch-leaf-1">
+        <path class="etch-fill" d="M144 30 C120 25, 99 33, 88 48 C108 50, 128 43, 144 30 Z" fill="var(--etch-color)" fill-opacity="0.12"/>
+        <path d="M144 30 L104 42" stroke-width="0.85" opacity="0.72"/>
+      </g>
+      <g class="etch-leaf-2">
+        <path class="etch-fill d2" d="M156 22 C164 40, 160 60, 146 74 C138 57, 142 38, 156 22 Z" fill="var(--etch-color)" fill-opacity="0.12"/>
+      </g>
+      <g class="etch-leaf-3">
+        <path class="etch-fill d3" d="M128 54 C136 76, 128 95, 113 106 C107 88, 113 69, 128 54 Z" fill="var(--etch-color)" fill-opacity="0.12"/>
+        <circle class="etch-dew" cx="114" cy="104" r="2.5" fill="#D4F9E6" stroke="none"/>
+      </g>
+      <g class="etch-leaf-4">
+        <path class="etch-fill d2" d="M114 78 C87 74, 68 84, 60 99 C80 99, 99 90, 114 78 Z" fill="var(--etch-color)" fill-opacity="0.12"/>
+        <path d="M114 78 L76 92" stroke-width="0.85" opacity="0.72"/>
+        <circle class="etch-dew g2" cx="62" cy="98" r="2.2" fill="#D4F9E6" stroke="none"/>
+      </g>
+      <g class="etch-leaf-5">
+        <path class="etch-fill d3" d="M102 100 C108 117, 100 134, 87 142 C83 127, 89 112, 102 100 Z" fill="var(--etch-color)" fill-opacity="0.12"/>
+      </g>
+    </g>
+  </g>
 </svg>
 <details id="onboardingRestore" hidden>
   <summary>恢复已有数据</summary>
@@ -4137,7 +4736,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         </button>
         <button type="button" class="todo-tool" id="resourceLibraryButton" title="资料库" aria-label="资料库">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 7h8M8 11h8"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h4l2 2.2h6A2.5 2.5 0 0 1 20.5 9.7v7.8A2.5 2.5 0 0 1 18 20H6a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8.5 13h7M8.5 16h4.5"/></svg>
         </button>
         <div class="todo-status-wrap">
           <button type="button" class="todo-tool" id="todoStatus" value="active" title="筛选状态" aria-label="筛选状态：进行中" aria-haspopup="menu" aria-controls="todoStatusMenu" aria-expanded="false">
@@ -4164,10 +4763,9 @@
       </div>
       <div class="quick-capture-preview" id="quickCapturePreview" aria-live="polite"></div>
       <div class="todo-filters" id="todoFilters" role="tablist" aria-label="清单分类">
-        <button type="button" role="tab" data-todo-filter="all" aria-selected="true">全部</button>
-        <button type="button" role="tab" data-todo-filter="habit" aria-selected="false">习惯</button>
-        <button type="button" role="tab" data-todo-filter="task" aria-selected="false">小事</button>
-        <button type="button" role="tab" data-todo-filter="anniversary" aria-selected="false">纪念日</button>
+        <button type="button" role="tab" data-todo-filter="habit" aria-selected="true">习惯<span class="todo-tab-count" data-tab-count="habit"></span></button>
+        <button type="button" role="tab" data-todo-filter="task" aria-selected="false">小事<span class="todo-tab-count" data-tab-count="task"></span></button>
+        <button type="button" role="tab" data-todo-filter="anniversary" aria-selected="false">纪念日<span class="todo-tab-count" data-tab-count="anniversary"></span></button>
       </div>
       <div class="todo-list-status" id="todoListStatus" role="status" aria-live="polite" hidden></div>
       <div class="todo-list" id="todoList"></div>
@@ -4493,34 +5091,34 @@
           <div class="habit-detail-section-title"><strong id="habitDetailWeekLabel"></strong><span id="habitDetailWeekSummary"></span></div>
           <div class="habit-week-strip" id="habitDetailWeek"></div>
         </section>
-      <section class="habit-resources-section habit-daily-resources-section" aria-labelledby="habitDailyResourcesTitle">
+      <section class="habit-resources-section habit-daily-resources-section" id="habitUnifiedResourcesSection" aria-labelledby="habitDailyResourcesTitle">
         <div class="habit-resource-section-head">
           <div class="habit-resource-section-copy">
             <div class="habit-resource-section-title">
-              <strong id="habitDailyResourcesTitle">今日使用</strong>
+              <strong id="habitDailyResourcesTitle">习惯资料</strong>
               <span id="habitDailyResourcesDate"></span>
               <span id="habitDailyResourcesCount"></span>
             </div>
-            <span class="habit-resource-section-note">只关联到这一天，不会修改习惯资料</span>
           </div>
-          <button class="btn ghost icon-action bare-action accent-action" id="habitDailyResourceAdd" type="button" aria-label="添加今日资料" title="添加今日资料">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          </button>
+          <div style="display:inline-flex;align-items:center;gap:4px;">
+            <button class="btn ghost icon-action bare-action accent-action" id="habitDailyResourceAdd" type="button" aria-label="选择今日资料" title="选择今日资料" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </button>
+            <button class="btn ghost icon-action bare-action accent-action" id="habitResourceAdd" type="button" aria-label="添加资料" title="添加资料">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
         </div>
         <div class="habit-resources-list" id="habitDailyResourcesList"></div>
       </section>
-      <section class="habit-resources-section" aria-labelledby="habitResourcesTitle">
+      <section class="habit-resources-section" id="habitLegacyResourcesSection" aria-labelledby="habitResourcesTitle" hidden>
         <div class="habit-resource-section-head">
           <div class="habit-resource-section-copy">
             <div class="habit-resource-section-title">
               <strong id="habitResourcesTitle">习惯资料</strong>
               <span id="habitResourcesCount"></span>
             </div>
-            <span class="habit-resource-section-note">长期保存，可添加到之后的任意一天</span>
           </div>
-          <button class="btn ghost icon-action bare-action accent-action" id="habitResourceAdd" type="button" aria-label="添加资料" title="添加资料">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          </button>
         </div>
         <div class="habit-resources-list" id="habitResourcesList"></div>
       </section>
@@ -4596,8 +5194,19 @@
       </div>
       <p class="resource-reader-meta" id="resourceReaderMeta"></p>
       <div class="resource-reader-content" id="resourceReaderContent"></div>
-      <div class="resource-reader-url" id="resourceReaderUrl" hidden></div>
-      <button class="resource-reader-link-btn" id="resourceReaderOpenLink" type="button" hidden>打开外部链接 ↗</button>
+      <div class="resource-reader-link-card" id="resourceReaderLinkCard" hidden>
+        <div class="resource-reader-link-head">
+          <span class="resource-reader-link-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </span>
+          <div class="resource-reader-link-meta">
+            <span class="resource-reader-link-domain" id="resourceReaderDomain"></span>
+            <span class="resource-reader-link-kind">网页链接</span>
+          </div>
+        </div>
+        <div class="resource-reader-url" id="resourceReaderUrl"></div>
+        <button class="resource-reader-link-btn" id="resourceReaderOpenLink" type="button">打开链接 ↗</button>
+      </div>
       <div class="reader-used-dates" id="resourceReaderDates" hidden></div>
       <div class="resource-reader-actions" id="resourceReaderActions">
         <button class="btn ghost" id="resourceReaderPrev" type="button" hidden>‹ 上一条</button>
@@ -4755,18 +5364,43 @@
       .recap-cell.full i { display: grid; place-items: center; background: var(--tone); color: #162f3c; border-radius: 7px; box-shadow: none; font: bold 13px/1 var(--sans); }
       .recap-months { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
       .recap-month { padding: 10px 9px 12px; text-align: left; color: inherit; font: inherit; display: flex; flex-direction: column; }
-      .recap-grid { display: grid; width: 100%; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 3px 2px; font-size: 11.5px; text-align: center; margin-top: 8px; }
-      .recap-grid > * { display: grid; place-items: center; min-height: 21px; border-radius: 5px; }
-      .recap-grid > span:nth-child(-n+7) { color: var(--ink-soft); font-size: 11px; }
-      .recap-grid .due { background: var(--surface-2); color: var(--ink-soft); }
-      .recap-grid .full { background: var(--tone); color: #16313d; font-weight: 700; }
-      .recap-grid .partial {
-        --fill: color-mix(in srgb, var(--tone) 55%, transparent);
-        background: linear-gradient(to top, var(--fill) var(--amount), var(--surface-2) var(--amount));
-        color: var(--ink);
+      .recap-grid { display: grid; width: 100%; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 6px 2px; justify-items: center; align-items: center; font-size: 11.5px; text-align: center; margin-top: 8px; }
+      .recap-grid > * { position: relative; overflow: hidden; display: grid; place-items: center; width: 28px; height: 28px; min-height: 28px; border-radius: 50%; padding: 0; transition: transform .14s ease; }
+      .recap-grid > button:active:not(:disabled) { transform: scale(0.90); }
+      .recap-grid > span:nth-child(-n+7) { width: auto; height: auto; min-height: 20px; border-radius: 0; overflow: visible; color: var(--ink-soft); font-size: 11px; }
+      .recap-grid .due { background: var(--surface-2); border: 1.4px solid color-mix(in srgb, var(--ink-faint) 34%, transparent); color: var(--ink-soft); }
+      .recap-grid .full {
+        background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--tone) 74%, #fff), var(--tone) 68%);
+        color: #fff; font-weight: 700; border: 0;
+        box-shadow: 0 2px 6px color-mix(in srgb, var(--tone) 28%, transparent), inset 0 1px 1.5px rgba(255, 255, 255, 0.38);
       }
-      .recap-grid .none, .recap-grid .is-future { color: var(--ink-faint); }
-      .recap-grid .is-today { outline: 1.5px solid var(--sage); outline-offset: -1px; }
+      html[data-theme="night"] .recap-grid .full {
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--tone) 34%, transparent), inset 0 1px 1.5px rgba(255, 255, 255, 0.24);
+      }
+      .recap-grid .partial {
+        --fill: color-mix(in srgb, var(--tone) 42%, transparent);
+        background: linear-gradient(to top, var(--fill) 0%, var(--fill) max(0%, calc(var(--amount) - 1.5px)), color-mix(in srgb, var(--tone) 84%, #fff) max(0%, calc(var(--amount) - 1.5px)), color-mix(in srgb, var(--tone) 84%, #fff) var(--amount), color-mix(in srgb, var(--tone) 8%, var(--surface)) var(--amount));
+        border: 1.4px solid color-mix(in srgb, var(--tone) 46%, var(--border));
+        box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.36);
+        color: var(--ink); font-weight: 700;
+      }
+      html[data-theme="night"] .recap-grid .partial {
+        box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.14);
+      }
+      .recap-grid .full::before,
+      .recap-grid .partial::before {
+        content: ""; position: absolute; left: 5px; top: 4px; width: 5px; height: 3px;
+        border-radius: 50%; background: rgba(255, 255, 255, 0.48);
+        transform: rotate(-28deg); pointer-events: none;
+      }
+      html[data-theme="night"] .recap-grid .full::before,
+      html[data-theme="night"] .recap-grid .partial::before {
+        background: rgba(255, 255, 255, 0.30);
+      }
+      .recap-grid .none { background: transparent; border: 0; color: var(--ink-faint); opacity: .45; }
+      .recap-grid .is-future { background: transparent; border: 1.3px dashed color-mix(in srgb, var(--ink-faint) 30%, transparent); color: var(--ink-faint); opacity: .65; }
+      .recap-grid .is-today:not(.full) { border: 1.8px solid var(--sage); }
+      .recap-grid .full.is-today { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.6px var(--sage), inset 0 1px 1.5px rgba(255, 255, 255, 0.38); }
       .recap-foot-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 6px 14px 10px; box-shadow: var(--shadow); }
       .recap-foot h4 { margin: 10px 0 2px; font-size: 12.5px; color: var(--ink-soft); font-weight: 700; }
       .recap-foot button { min-height: 44px; display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; font-size: 14.5px; overflow-wrap: anywhere; color: var(--ink); }
@@ -4828,8 +5462,8 @@
       .chart-log { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; }
       #recapDialog { padding: 18px; }
       #recapDialog h3 { margin: 0; font: 700 17px var(--sans); letter-spacing: 0; overflow-wrap: anywhere; color: var(--ink); }
-      #recapDialog .recap-grid > * { min-height: 39px; font-size: 15px; }
-      #recapDialog .recap-grid > span { min-height: 22px; font-size: 13px; }
+      #recapDialog .recap-grid > * { width: 38px; height: 38px; min-height: 38px; font-size: 14.5px; border-radius: 50%; }
+      #recapDialog .recap-grid > span:nth-child(-n+7) { width: auto; height: auto; min-height: 22px; font-size: 13px; border-radius: 0; }
       .recap-actions { margin-top: 16px; justify-content: flex-end; }
       .recap-actions .btn { min-height: 44px; }
       #recapDay { padding: 14px 0; }
@@ -4849,21 +5483,93 @@
       .recap-week-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
       .recap-day-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
       .recap-day-box {
-        width: 100%; height: 30px; border-radius: 11px; border: 1.5px solid transparent;
-        display: grid; place-items: center; font-size: 12px; font-weight: 800; cursor: pointer;
-        background: var(--surface-2); color: var(--ink-faint);
+        position: relative; overflow: hidden;
+        width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid transparent;
+        display: grid; place-items: center; font-size: 12.5px; font-weight: 800; cursor: pointer;
+        background: var(--surface-2); color: var(--ink-faint); padding: 0;
+        transition: transform .14s ease, background .2s ease;
       }
-      .recap-day-box.full { background: var(--tone, var(--sage)); color: #fff; }
-      .recap-day-box.partial { background: color-mix(in srgb, var(--tone, var(--sage)) 18%, var(--surface)); color: var(--ink); border-style: dashed; border-color: var(--tone, var(--sage)); }
-      .recap-day-box.is-today:not(.full) { border-color: var(--sage); }
-      .recap-day-box.is-future, .recap-day-box.none { opacity: .45; }
+      .recap-day-box:active:not(:disabled) { transform: scale(0.90); }
+      .recap-day-box.due {
+        background: var(--surface-2);
+        border-color: color-mix(in srgb, var(--ink-faint) 34%, transparent);
+      }
+      .recap-day-box.full {
+        background: radial-gradient(circle at 32% 28%, color-mix(in srgb, var(--tone, var(--sage)) 74%, #fff), var(--tone, var(--sage)) 68%);
+        color: #fff; border-color: transparent;
+        box-shadow: 0 3px 8px color-mix(in srgb, var(--tone, var(--sage)) 30%, transparent), inset 0 1.5px 2px rgba(255, 255, 255, 0.42);
+      }
+      html[data-theme="night"] .recap-day-box.full {
+        box-shadow: 0 3px 10px color-mix(in srgb, var(--tone, var(--sage)) 36%, transparent), inset 0 1.5px 2px rgba(255, 255, 255, 0.26);
+      }
+      .recap-day-box.full::before,
+      .recap-day-box.partial::before {
+        content: ""; position: absolute; left: 6px; top: 5px; width: 6px; height: 3.5px;
+        border-radius: 50%; background: rgba(255, 255, 255, 0.56);
+        transform: rotate(-28deg); pointer-events: none; z-index: 3;
+      }
+      html[data-theme="night"] .recap-day-box.full::before,
+      html[data-theme="night"] .recap-day-box.partial::before {
+        background: rgba(255, 255, 255, 0.36);
+      }
+      .recap-day-box.partial {
+        background: color-mix(in srgb, var(--tone, var(--sage)) 8%, var(--surface));
+        border-color: color-mix(in srgb, var(--tone, var(--sage)) 44%, var(--border));
+        box-shadow: inset 0 1.5px 2.5px rgba(255, 255, 255, 0.42);
+        color: var(--ink);
+      }
+      html[data-theme="night"] .recap-day-box.partial {
+        box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.14);
+      }
+      .recap-day-box .recap-water {
+        position: absolute; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(180deg,
+          color-mix(in srgb, var(--tone, var(--sage)) 54%, transparent) 0%,
+          color-mix(in srgb, var(--tone, var(--sage)) 82%, transparent) 100%);
+        border-top: 1.5px solid color-mix(in srgb, var(--tone, var(--sage)) 84%, #fff);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        pointer-events: none;
+      }
+      html[data-theme="night"] .recap-day-box .recap-water {
+        border-top-color: color-mix(in srgb, var(--tone, var(--sage)) 82%, #fff);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      }
+      .recap-day-box.is-today:not(.full) { border-color: var(--sage); border-width: 1.8px; }
+      .recap-day-box.full.is-today { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.6px var(--sage), inset 0 1.5px 2px rgba(255, 255, 255, 0.42); }
+      .recap-day-box.none {
+        background: transparent; border-color: transparent; opacity: 1; cursor: default;
+      }
+      .recap-day-box.none::after {
+        content: ""; width: 8px; height: 2px; border-radius: 2px;
+        background: var(--ink-faint); opacity: .42;
+      }
+      .recap-day-box.is-future {
+        background: transparent;
+        border: 1.4px dashed color-mix(in srgb, var(--ink-faint) 34%, transparent);
+        opacity: .72; cursor: default;
+      }
       .recap-day-lbl { font-size: 12px; color: var(--ink-soft); }
-      .recap-mini-heat { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; }
-      .recap-mini-cell { height: 14px; border-radius: 5px; background: rgba(27, 56, 44, 0.12); }
-      html[data-theme="night"] .recap-mini-cell { background: rgba(255, 255, 255, 0.13); }
-      .recap-mini-cell.full { background: var(--tone, var(--sage)); }
-      .recap-mini-cell.partial { background: color-mix(in srgb, var(--tone, var(--sage)) 55%, var(--surface)); }
-      .recap-mini-cell.is-future, .recap-mini-cell.none { opacity: .45; }
+      .recap-mini-heat { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 5px 4px; justify-items: center; align-items: center; }
+      .recap-mini-cell { position: relative; width: 14px; height: 14px; border-radius: 50%; overflow: hidden; }
+      .recap-mini-cell.due { background: rgba(27, 56, 44, 0.13); }
+      html[data-theme="night"] .recap-mini-cell.due { background: rgba(255, 255, 255, 0.14); }
+      .recap-mini-cell.full {
+        background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--tone, var(--sage)) 72%, #fff), var(--tone, var(--sage)) 72%);
+        box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.36);
+      }
+      .recap-mini-cell.partial {
+        background: linear-gradient(to top,
+          color-mix(in srgb, var(--tone, var(--sage)) 55%, transparent) 0%,
+          color-mix(in srgb, var(--tone, var(--sage)) 55%, transparent) max(0%, calc(var(--pct, 45%) - 1.5px)),
+          var(--tone, var(--sage)) max(0%, calc(var(--pct, 45%) - 1.5px)),
+          var(--tone, var(--sage)) var(--pct, 45%),
+          var(--surface-2) var(--pct, 45%));
+        border: 1px solid color-mix(in srgb, var(--tone, var(--sage)) 42%, var(--border));
+      }
+      .recap-mini-cell.none { background: transparent; display: grid; place-items: center; }
+      .recap-mini-cell.none::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-faint); opacity: .38; }
+      .recap-mini-cell.is-future { background: transparent; border: 1px dashed color-mix(in srgb, var(--ink-faint) 34%, transparent); opacity: .62; }
+      .recap-legend { margin: 10px 4px 2px; text-align: center; font-size: 11.5px; color: var(--ink-faint); letter-spacing: 0.01em; }
       @media(max-width:359px) { .recap-months { grid-template-columns: 1fr; } .recap-row { padding: 0 3px; } }
     </style>
     <div class="recap-top-head">
@@ -4930,6 +5636,31 @@
   <h3 id="scheduleOptionsTitle" tabindex="-1" autofocus></h3>
   <div id="scheduleSuggestions"></div>
   <button type="button" class="schedule-link schedule-option" id="scheduleOtherTime">其他时间…</button>
+</dialog>
+<dialog class="modal todo-dialog hero-reschedule-sheet" id="heroRescheduleDialog" aria-labelledby="heroRescheduleTitle">
+  <div class="hero-rs-head">
+    <div class="hero-rs-meta">
+      <span id="heroRescheduleIcon" aria-hidden="true"></span>
+      <div class="hero-rs-titles">
+        <strong id="heroRescheduleTitle"></strong>
+        <span id="heroRescheduleSub"></span>
+      </div>
+    </div>
+    <button type="button" class="hero-rs-close" id="heroRescheduleClose" aria-label="关闭">×</button>
+  </div>
+  <div id="heroRescheduleQuickWrap">
+    <div class="hero-rs-label">顺延时间</div>
+    <div class="hero-rs-chips" id="heroRescheduleChips"></div>
+  </div>
+  <div class="hero-rs-secondary" id="heroRescheduleSecondary"></div>
+  <form class="hero-rs-exact" id="heroRescheduleForm" novalidate>
+    <div class="hero-rs-label">自选时间</div>
+    <div class="hero-rs-exact-row">
+      <input id="heroExactTime" type="time" aria-label="选择新的开始时间">
+      <button type="submit" class="hero-rs-apply">改为此时</button>
+    </div>
+    <p class="hero-rs-error" id="heroRescheduleError" role="alert" hidden></p>
+  </form>
 </dialog>
 <div class="schedule-undo" id="scheduleUndo" hidden>
   <span id="scheduleUndoMessage" role="status"></span>
@@ -5058,7 +5789,7 @@
       <button class="btn primary" id="settingsSave" type="button">保存</button>
     </div>
     <div id="routineFeedback" role="status"></div>
-        <div class="settings-version"><span id="appVersion">v308</span><button type="button" id="checkUpdate">检查更新</button></div>
+        <div class="settings-version"><span id="appVersion">v333</span><button type="button" id="checkUpdate">检查更新</button></div>
     <div id="updateResult" role="status"></div>
   </div>
 </section>
@@ -5763,7 +6494,13 @@
     screen: data.onboardingComplete ? 'calendarScreen' : 'selectScreen',
     editingTodoId: null,
     todoFormType: null,
-    todoFilter: 'all',
+    todoFilter: (function () {
+      try {
+        var saved = localStorage.getItem('todo_last_filter');
+        if (saved === 'habit' || saved === 'task' || saved === 'anniversary') return saved;
+      } catch (e) {}
+      return 'habit';
+    })(),
     reviewMode: false,
     reviewUnfinishedIds: []
   };
@@ -7917,7 +8654,12 @@
 
   function resetTodoView(filter) {
     state.reviewMode = false;
-    state.todoFilter = filter;
+    if (filter === 'habit' || filter === 'task' || filter === 'anniversary') {
+      state.todoFilter = filter;
+      try { localStorage.setItem('todo_last_filter', filter); } catch (e) {}
+    } else if (!['habit', 'task', 'anniversary'].includes(state.todoFilter)) {
+      state.todoFilter = 'habit';
+    }
     state.showOlderCompletions = false;
     todoStatus.value = 'active';
     setTodoSearch(false);
@@ -7926,7 +8668,7 @@
 
   function revealTodoCreation(kind) {
     if (state.screen !== 'todoScreen') return;
-    resetTodoView(state.todoFilter === 'all' ? 'all' : kind);
+    resetTodoView(kind);
   }
 
   function renderTodos() {
@@ -7939,12 +8681,14 @@
       listStatus.hidden = true;
       listStatus.textContent = '';
     }
-    var filter = state.todoFilter;
+    var rawFilter = ['habit', 'task', 'anniversary'].includes(state.todoFilter) ? state.todoFilter : 'habit';
+    state.todoFilter = rawFilter;
     var status = todoStatus.value;
     var completed = status === 'completed';
     var ended = status === 'ended';
     var query = todoSearch.value.trim().toLowerCase();
     var reviewIds = state.reviewMode ? new Set(state.reviewUnfinishedIds || []) : null;
+    var filter = (query || reviewIds) ? 'all' : rawFilter;
     todoStatusItems.forEach(function (item) {
       item.setAttribute('aria-checked', String(item.value === status));
       if (item.value !== status) return;
@@ -7957,7 +8701,7 @@
       });
     }
     document.querySelectorAll('#todoFilters [data-todo-filter]').forEach(function (button) {
-      button.setAttribute('aria-selected', String(button.dataset.todoFilter === filter));
+      button.setAttribute('aria-selected', String(!query && !reviewIds && button.dataset.todoFilter === rawFilter));
     });
     var recentStart = new Date(date);
     recentStart.setDate(date.getDate() - 6);
@@ -7996,6 +8740,26 @@
     });
     (data.taskInbox || []).forEach(function (todo) {
       taskEntries.push({ day: '', todo: todo, inbox: true });
+    });
+    var taskCount = taskEntries.filter(function (entry) {
+      var task = entry.todo;
+      if (ended || !matches(task)) return false;
+      if (completed) return !!task.done && taskCompletedRecently(entry);
+      return !task.done && (!reviewIds || reviewIds.has(task.id));
+    }).length;
+    var habitCount = data.activities.filter(function (a) {
+      if (completed || !matches(a)) return false;
+      if (!HABIT_TYPES[a.habitType] && (a.autoSchedule || a.habitType)) return false;
+      if (reviewIds) return !habitIsComplete(a, key) && reviewIds.has(a.id);
+      return ended === !!(a.endDate && a.endDate < key);
+    }).length;
+    var anniversaryCount = completed || reviewIds ? 0 : data.anniversaries.filter(function (entry) {
+      return matches(entry) && ended === (entry.repeat === 'none' && entry.date < key);
+    }).length;
+    var tabCounts = { habit: habitCount, task: taskCount, anniversary: anniversaryCount };
+    document.querySelectorAll('#todoFilters [data-tab-count]').forEach(function (el) {
+      var n = tabCounts[el.dataset.tabCount] || 0;
+      el.textContent = n ? String(n) : '';
     });
     var allTasks = taskEntries.filter(function (entry) {
       var task = entry.todo;
@@ -8223,8 +8987,14 @@
 
   function renderCompletedTasks(date) {
     var key = todayStr(date);
+    var todayKey = todayStr(new Date());
+    var isPastDay = key < todayKey;
     var scheduledStarts = [];
-    var check = '<span class="completed-check" aria-hidden="true">✓</span>';
+    function completedBadge(item, progress, target) {
+      return '<span class="completed-symbol-wrap" aria-hidden="true">' +
+        habitSymbol(item, progress, target) +
+        '<span class="completed-symbol-check">✓</span></span>';
+    }
     var finished = completedForDay(key);
     var rows = finished.tasks.map(function (entry) {
       var task = entry.task;
@@ -8239,29 +9009,30 @@
       }
       if (Number.isFinite(meta?.scheduledStart)) scheduledStarts.push(meta.scheduledStart);
       else if (task.time) scheduledStarts.push(toMin(task.time));
-      var context = scheduleViewMode === 'list' ? '' : key === todayStr(new Date()) && !todayView.planning ? task.time : completionContext(meta);
+      var context = (scheduleViewMode === 'list' || isPastDay) ? '' : key === todayKey && !todayView.planning ? task.time : completionContext(meta);
       return '<div class="completed-task-row"><button class="completed-task" type="button" data-task-action="detail" data-task-id="' + id +
-        '" aria-haspopup="dialog">' + check + '<span class="completed-task-title">' + escapeText(task.title) + '</span>' +
+        '" aria-haspopup="dialog">' + completedBadge(task, task.progress, task.targetValue) + '<span class="completed-task-title">' + escapeText(task.title) + '</span>' +
         (context ? '<span class="completed-context">' + escapeText(context) + '</span>' : '') + metric + '</button>' +
-        '<span class="completed-kind-icon" data-kind="task" role="img" aria-label="任务" title="任务">' + completedKindIcon('task') + '</span>' +
         taskActionButton('undo', id, '撤销打卡') + '</div>';
     });
     finished.habits.forEach(function (habit) {
       var meta = completionMetaFor(habit.id, key);
       if (Number.isFinite(meta?.scheduledStart)) scheduledStarts.push(meta.scheduledStart);
       var occurrence = getDayPlan(date).activityTimes?.[habit.id] || habit;
-      var context = scheduleViewMode === 'list' ? '' : key === todayStr(new Date()) && !todayView.planning ? occurrence.time : completionContext(meta);
+      var context = (scheduleViewMode === 'list' || isPastDay) ? '' : key === todayKey && !todayView.planning ? occurrence.time : completionContext(meta);
+      var goal = habitGoalInfo(habit);
       var materials = habitMaterialEntry(habit, key);
-      rows.push('<div class="completed-task-row"><button type="button" class="completed-task completed-habit" data-timeline-detail-kind="habit" data-timeline-detail-id="' + escapeText(habit.id) + '" aria-haspopup="dialog"' + materials.attrs + '>' + check + '<span class="completed-task-title">' + materials.name +
+      rows.push('<div class="completed-task-row"><button type="button" class="completed-task completed-habit" data-timeline-detail-kind="habit" data-timeline-detail-id="' + escapeText(habit.id) + '" aria-haspopup="dialog"' + materials.attrs + '>' + completedBadge(habit, goal.value, goal.value) + '<span class="completed-task-title">' + materials.name +
         '</span>' + (context ? '<span class="completed-context">' + escapeText(context) + '</span>' : '') +
-        '</button><span class="completed-kind-icon" data-kind="habit" role="img" aria-label="习惯" title="习惯">' + completedKindIcon('habit') + '</span>' +
+        '</button>' +
         taskActionButton('undo-habit', escapeText(habit.id), '撤销打卡：' + escapeText(habit.name)) + '</div>');
     });
     document.getElementById('completedTaskList').innerHTML = rows.join('');
     var completed = document.getElementById('completedTasks');
     document.getElementById('completedTasksTitle').textContent = '已完成 ' + rows.length + ' 项';
     completed.hidden = !rows.length;
-    if (!rows.length || todayView.date !== key) completed.open = false;
+    if (!rows.length) completed.open = false;
+    else if (todayView.date !== key) completed.open = isPastDay;
     return scheduledStarts;
   }
 
@@ -8304,6 +9075,7 @@
     }
     save();
     render();
+    triggerCheckinDelight();
     showCheckinUndo(function () {
       undoQuickProgress(id, log.id);
     }, '撤销打卡：' + task.title, '已记录 ' + log.amount + ' ' + (log.unit || '次'));
@@ -8548,9 +9320,11 @@
       escapeText(item.name || item.title) + '" title="编辑"><span class="edit-marker-icon">' + pencilIcon + '</span></button>';
   }
 
-  function appointmentTime(start, minute) {
-    var soon = start >= minute && start <= minute + 30;
-    return '<span class="appointment-time' + (soon ? ' soon' : '') + '" data-appointment="' + start + '">' +
+  function appointmentTime(start, minute, end) {
+    var hasNow = typeof minute === 'number' && minute >= 0;
+    var isPastTime = hasNow && (typeof end === 'number' ? end <= minute : start < minute);
+    var soon = !isPastTime && hasNow && start >= minute && start <= minute + 30;
+    return '<span class="appointment-time' + (isPastTime ? ' is-past' : soon ? ' soon' : '') + '" data-appointment="' + start + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>' +
       toHM(start) + '</span>';
   }
@@ -8562,9 +9336,10 @@
   function renderTaskPools() {
     var pool = document.getElementById('taskPools');
     if (!pool) return;
-    var list = scheduleViewMode === 'list';
+    var isPastDay = isPast(state.selected);
+    var list = !isPastDay && scheduleViewMode === 'list';
     pool.classList.toggle('day-list', list);
-    pool.setAttribute('aria-label', list ? '待完成' : '随时可做');
+    pool.setAttribute('aria-label', list ? '待完成' : isPastDay ? '未达标' : '随时可做');
     var today = todayStr(new Date());
     var selectedKey = todayStr(state.selected);
     var now = new Date();
@@ -8612,8 +9387,11 @@
     }
 
     function listTime(item) {
-      if (!list || !item.time || item.schedulePending) return '';
-      return appointmentTime(toMin(item.time), selectedKey === today ? now.getHours() * 60 + now.getMinutes() : -60);
+      if (!list || !item.time || item.schedulePending || selectedKey < today) return '';
+      var start = toMin(item.time);
+      var dur = Number(item.dur || item.duration || 0);
+      var refMinute = selectedKey === today ? now.getHours() * 60 + now.getMinutes() : -60;
+      return appointmentTime(start, refMinute, dur > 0 ? start + dur : start);
     }
     function taskRow(task, overdue, dated, orderKey) {
       var id = escapeText(task.id);
@@ -8621,7 +9399,7 @@
       return '<div class="task-swipe task-pool-swipe" data-card-kind="task" data-todo-id="' + id +
         (orderKey ? '" data-quick-order-key="' + escapeText(orderKey) : '') +
         '" data-task-date="' + selectedKey + '">' +
-        '<div class="task-swipe-actions" hidden">' + taskActionButton('delete', id, '删除') + '</div>' +
+        '<div class="task-swipe-actions" hidden>' + taskActionButton('delete', id, '删除') + '</div>' +
         '<span class="task-swipe-feedback" aria-hidden="true" hidden>✓</span>' +
         '<div class="task-pool-row' + (overdue ? ' is-overdue' : '') + '">' +
         '<span class="task-pool-leading">' + (orderKey ? scheduleGrip : '') + (todayView.planning ? editMarker(task) :
@@ -8649,7 +9427,7 @@
       var time = listTime(Object.assign({}, activity, plan.activityTimes?.[activity.id]));
       return '<div class="task-swipe task-pool-swipe" data-card-kind="habit" data-habit-id="' + id +
         (orderKey ? '" data-quick-order-key="' + escapeText(orderKey) : '') + '" data-pool-date="' + selectedKey + '">' +
-        '<div class="task-swipe-actions" hidden">' +
+        '<div class="task-swipe-actions" hidden>' +
           '<button class="btn ghost icon-action bare-action danger-action" type="button" data-habit-action="delete" data-habit-id="' + id +
             '" aria-label="删除习惯：' + escapeText(activity.name) + '" title="删除习惯">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg></button>' +
@@ -8680,7 +9458,7 @@
     var dayQuick = quick.filter(function (item) { return includeOnce(item.task); });
     var dayHabits = checkinHabits.filter(includeOnce);
     document.getElementById('scheduleTitle').textContent = todayView.planning ? '规划' + scheduleDateLabel(selectedKey) :
-      selectedKey === today ? (list ? '今日任务' : '今日日程') : shortDate(state.selected);
+      selectedKey === today ? (list ? '今日任务' : '今日日程') : isPastDay ? '当日记录' : shortDate(state.selected);
     var finished = completedForDay(selectedKey);
     var done = finished.tasks.length + finished.habits.length;
     var total = done + seen.size;
@@ -8698,7 +9476,7 @@
     })).concat(checkinHabits.map(function (activity) {
       return { kind: 'habit', item: activity, key: 'habit:' + activity.id };
     }));
-    if (canReorderQuick && Array.isArray(data.quickOrder)) {
+    if (!list && Array.isArray(data.quickOrder) && data.quickOrder.length) {
       var quickOrderRank = new Map(data.quickOrder.map(function (key, index) { return [key, index]; }));
       poolEntries.sort(function (a, b) {
         return (quickOrderRank.get(a.key) ?? quickOrderRank.size) - (quickOrderRank.get(b.key) ?? quickOrderRank.size);
@@ -8710,30 +9488,30 @@
     if (!list && count <= previewLimit) todayView.more = false;
     var toggle = limited ? '<button type="button" class="pool-toggle" aria-expanded="' + todayView.more + '">' +
       (todayView.more ? '收起' : '全部 <span aria-hidden="true">›</span>') + '</button>' : '';
-    var heading = list ? '' : '<h3>随时可做 <span>' + count + ' 项</span>' + toggle + '</h3>';
+    var heading = list ? '' : '<h3>' + (isPastDay ? '未达标' : '随时可做') + ' <span>' + count + ' 项</span>' + toggle + '</h3>';
     var allDoneToday = !todayView.planning && selectedKey === today && total > 0 && done === total && count === 0;
     pool.hidden = !list && count === 0 && !allDoneToday;
     function pawTrailSvgHtml(val, max) {
       var pts = [
-        { x: 16, y: 26, rot: 70 }, { x: 40, y: 15, rot: 98 }, { x: 64, y: 27, rot: 74 },
-        { x: 88, y: 15, rot: 96 }, { x: 112, y: 26, rot: 74 }
+        { x: 16, y: 21, rot: 72 }, { x: 40, y: 12, rot: 96 }, { x: 64, y: 21, rot: 76 },
+        { x: 88, y: 12, rot: 94 }, { x: 112, y: 20, rot: 76 }
       ];
       var lit = max > 0 ? Math.min(5, Math.round((val / max) * 5)) : 0;
       var arrived = max > 0 && val >= max;
-      return '<svg viewBox="0 0 146 38" width="100%" height="36" fill="none" aria-hidden="true">' +
-        '<path class="paw-path" d="M 8 23 Q 38 10 66 23 T 118 22" stroke="var(--sage)" stroke-width="1.6" stroke-dasharray="3 3.5" opacity=".44" stroke-linecap="round"/>' +
+      return '<svg viewBox="0 0 146 32" width="100%" height="28" style="display:block;" fill="none" aria-hidden="true">' +
+        '<path class="paw-path" d="M 8 17 Q 38 7 66 17 T 118 16" stroke="var(--sage)" stroke-width="1.6" stroke-dasharray="3.2 3.5" opacity=".46" stroke-linecap="round"/>' +
         pts.map(function (p, idx) {
           var isLit = idx < lit;
           var isNext = !arrived && idx === lit;
-          return '<g transform="translate(' + p.x + ' ' + p.y + ') rotate(' + p.rot + ') scale(1.24)">' +
-            (isNext ? '<circle class="paw-next-ring" cx="0" cy="0.3" r="6.4" stroke="var(--paw-on)" stroke-width="1.1" stroke-dasharray="2 2" opacity=".5"/>' : '') +
+          return '<g transform="translate(' + p.x + ' ' + p.y + ') rotate(' + p.rot + ') scale(1.42)">' +
+            (isNext ? '<circle class="paw-next-ring" cx="0" cy="0.3" r="6.1" stroke="var(--paw-on)" stroke-width="1.05" stroke-dasharray="2 2" opacity=".52"/>' : '') +
             '<g class="' + (isNext ? 'paw-next-print' : '') + '" fill="' + (isLit ? 'var(--paw-on)' : 'var(--paw-off)') + '">' +
               '<path d="M-3.1 1.9 C-3.3 -.2 -1.5 -1 0 -.8 C1.5 -1 3.3 -.2 3.1 1.9 C2.8 3.3 1.4 3.6 0 3.4 C-1.4 3.6 -2.8 3.3 -3.1 1.9 Z"/>' +
               '<circle cx="-3.3" cy="-1.6" r="1.35"/><circle cx="0" cy="-2.9" r="1.5"/><circle cx="3.3" cy="-1.6" r="1.35"/>' +
             '</g></g>';
         }).join('') +
-        '<g transform="translate(129 24) scale(1.15)"><path d="M -3 8 V -7" stroke="' + (arrived ? 'var(--flag-on)' : 'var(--flag-off)') + '" stroke-width="2" stroke-linecap="round"/>' +
-        '<path class="paw-flag-cloth" d="M -3 -7 L 9 -3 L -3 1 Z" fill="' + (arrived ? 'var(--flag-on)' : 'var(--flag-off)') + '"/></g></svg>';
+        '<g transform="translate(130 19) scale(1.24)"><path d="M -3 7.5 V -7.5" stroke="' + (arrived ? 'var(--flag-on)' : 'var(--flag-off)') + '" stroke-width="2" stroke-linecap="round"/>' +
+        '<path class="paw-flag-cloth" d="M -3 -7.5 L 9.5 -3 L -3 1.5 Z" fill="' + (arrived ? 'var(--flag-on)' : 'var(--flag-off)') + '"/></g></svg>';
     }
     function quickTileCard(entry, orderKey) {
       var grip = orderKey ? quickOrderGrip(orderKey, entry.kind === 'habit' ? entry.item.name : entry.item.title) : '';
@@ -8745,12 +9523,13 @@
         var val = Math.min(goal.value, habitProgressValue(activity, selectedKey));
         var unit = goal.quantity ? goal.unit : '次';
         var materials = habitMaterialEntry(activity, selectedKey);
+        var progRatio = Math.max(0, Math.min(1, val / Math.max(1, goal.value))).toFixed(2);
         var isWater = goal.quantity && goal.value > 1 && (/水|茶|奶|咖啡|drink|water/i.test(activity.name) || /杯|ml|毫升|L|升/i.test(unit));
         if (isWater) {
           var pct = Math.max(22, Math.round((val / Math.max(1, goal.value)) * 84));
           return '<div class="task-swipe task-pool-swipe q-tile" data-card-kind="habit" data-habit-id="' + id +
             (orderKey ? '" data-quick-order-key="' + escapeText(orderKey) : '') + '" data-pool-date="' + selectedKey + '">' +
-            '<div class="water-tile" data-tile-tap="water"' + (isFutureDay ? '' : ' data-habit-complete-date="' + selectedKey + '" data-habit-id="' + id + '"') + '>' +
+            '<div class="water-tile" style="--prog:' + progRatio + ';" data-tile-tap="water"' + (isFutureDay ? '' : ' data-habit-complete-date="' + selectedKey + '" data-habit-id="' + id + '"') + '>' +
               '<div class="wt-level" style="height:' + pct + '%;">' +
                 '<svg class="wt-wave b" viewBox="0 0 120 14" preserveAspectRatio="none"><path d="M0 7 Q15 2 30 7 T60 7 T90 7 T120 7 V14 H0 Z" fill="#7DD3FC"/></svg>' +
                 '<svg class="wt-wave a" viewBox="0 0 120 14" preserveAspectRatio="none"><path d="M0 7 Q15 12 30 7 T60 7 T90 7 T120 7 V14 H0 Z" fill="#38BDF8"/></svg>' +
@@ -8768,13 +9547,12 @@
                 grip +
               '</div>' +
               '<button type="button" class="wt-c q-card-link q-title-2l" data-habit-action="detail" data-habit-id="' + id + '"' + materials.attrs + '>' + escapeText(activity.name) + '</button>' +
-              '<div></div>' +
             '</div></div>';
         }
         if (goal.quantity && goal.value > 1) {
           return '<div class="task-swipe task-pool-swipe q-tile" data-card-kind="habit" data-habit-id="' + id +
             (orderKey ? '" data-quick-order-key="' + escapeText(orderKey) : '') + '" data-pool-date="' + selectedKey + '">' +
-            '<div class="paw-tile" data-tile-tap="paw"' + (isFutureDay ? '' : ' data-habit-complete-date="' + selectedKey + '" data-habit-id="' + id + '"') + '>' +
+            '<div class="paw-tile" style="--prog:' + progRatio + ';" data-tile-tap="paw"' + (isFutureDay ? '' : ' data-habit-complete-date="' + selectedKey + '" data-habit-id="' + id + '"') + '>' +
               '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;">' +
                 '<span style="display:inline-flex;align-items:center;gap:5px;">' +
                   '<button type="button" class="task-pool-check" data-habit-complete-date="' + selectedKey + '" data-habit-id="' + id + '"' + (isFutureDay ? ' disabled' : habitCheckAttrs(activity, '记录：' + activity.name)) + ' style="border:0;background:transparent;padding:0;display:inline-flex;align-items:center;cursor:pointer;">' + habitSymbol(activity, val, goal.value) + '</button>' +
@@ -8784,28 +9562,30 @@
                 grip +
               '</div>' +
               '<button type="button" class="q-card-link q-title-2l" data-habit-action="detail" data-habit-id="' + id + '"' + materials.attrs + '>' + escapeText(activity.name) + '</button>' +
-              '<button type="button" class="q-card-link" data-habit-complete-date="' + selectedKey + '" data-habit-id="' + id + '"' + (isFutureDay ? ' disabled' : '') + ' style="align-self:end;">' + pawTrailSvgHtml(val, goal.value) + '</button>' +
+              '<button type="button" class="q-card-link paw-tile-track" data-habit-complete-date="' + selectedKey + '" data-habit-id="' + id + '"' + (isFutureDay ? ' disabled' : '') + '>' + pawTrailSvgHtml(val, goal.value) + '</button>' +
             '</div></div>';
         }
         return '<div class="task-swipe task-pool-swipe q-tile" data-card-kind="habit" data-habit-id="' + id +
           (orderKey ? '" data-quick-order-key="' + escapeText(orderKey) : '') + '" data-pool-date="' + selectedKey + '">' +
           '<div class="hold-tile">' +
             '<div class="hold-aura" style="height:0%;background:var(--plum-soft);"></div>' +
-            '<span class="hold-spark" style="left:18%;width:4px;height:4px;animation-delay:0.4s;"></span>' +
-            '<span class="hold-spark" style="right:18%;width:5px;height:5px;animation-delay:2.2s;"></span>' +
-            '<div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;width:100%;">' +
-              '<button type="button" data-habit-action="detail" data-habit-id="' + id + '"' + materials.attrs + ' style="border:0;background:transparent;padding:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">' + habitSymbol(activity, val, goal.value) + materials.mark + '</button>' +
-              grip +
+            '<span class="hold-spark" style="left:16%;width:4px;height:4px;animation-delay:0.4s;"></span>' +
+            '<span class="hold-spark" style="left:50%;width:4.5px;height:4.5px;animation-delay:2.2s;"></span>' +
+            '<div class="hold-copy">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;min-height:23px;">' +
+                '<button type="button" data-habit-action="detail" data-habit-id="' + id + '"' + materials.attrs + ' style="border:0;background:transparent;padding:0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">' + habitSymbol(activity, val, goal.value) + materials.mark + '</button>' +
+                grip +
+              '</div>' +
+              '<button type="button" class="q-card-link q-title-2l" data-habit-action="detail" data-habit-id="' + id + '"' + materials.attrs + '>' + escapeText(activity.name) + '</button>' +
             '</div>' +
-            '<button type="button" class="q-card-link q-title-2l" style="position:relative;z-index:2;" data-habit-action="detail" data-habit-id="' + id + '"' + materials.attrs + '>' + escapeText(activity.name) + '</button>' +
             '<div class="hold-stage">' +
               '<span class="hold-ripple" aria-hidden="true"></span>' +
-              '<button type="button" class="task-pool-check hold-trigger" data-habit-complete-date="' + selectedKey + '" data-habit-id="' + id + '"' + (isFutureDay ? ' disabled' : habitCheckAttrs(activity, '长按打卡：' + activity.name)) + ' style="border:0;padding:0;width:50px;height:50px;position:relative;display:grid;place-items:center;cursor:pointer;">' +
-                '<svg width="50" height="50" viewBox="0 0 54 54" style="transform:rotate(-90deg);pointer-events:none;">' +
-                  '<circle cx="27" cy="27" r="21" fill="none" stroke="rgba(108,88,184,.22)" stroke-width="3.5"/>' +
-                  '<circle class="hold-arc" cx="27" cy="27" r="21" fill="none" stroke="var(--plum)" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="131.95" stroke-dashoffset="131.95"/>' +
+              '<button type="button" class="task-pool-check hold-trigger" data-habit-complete-date="' + selectedKey + '" data-habit-id="' + id + '"' + (isFutureDay ? ' disabled' : habitCheckAttrs(activity, '长按打卡：' + activity.name)) + ' style="border:0;padding:0;width:44px;height:44px;position:relative;display:grid;place-items:center;cursor:pointer;">' +
+                '<svg width="44" height="44" viewBox="0 0 54 54" style="transform:rotate(-90deg);pointer-events:none;">' +
+                  '<circle cx="27" cy="27" r="21" fill="none" stroke="rgba(108,88,184,.22)" stroke-width="3.6"/>' +
+                  '<circle class="hold-arc" cx="27" cy="27" r="21" fill="none" stroke="var(--plum)" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="131.95" stroke-dashoffset="131.95"/>' +
                 '</svg>' +
-                '<span style="position:absolute;font-size:12px;font-weight:900;color:var(--plum);pointer-events:none;letter-spacing:.02em;">按住</span>' +
+                '<span style="position:absolute;font-size:11px;font-weight:900;color:var(--plum);pointer-events:none;letter-spacing:.02em;">按住</span>' +
               '</button>' +
             '</div>' +
           '</div></div>';
@@ -8818,9 +9598,10 @@
         : '';
       if (task.targetValue > 1) {
         var tval = +task.progress || 0;
+        var tprog = Math.max(0, Math.min(1, tval / Math.max(1, task.targetValue))).toFixed(2);
         return '<div class="task-swipe task-pool-swipe q-tile" data-card-kind="task" data-todo-id="' + tid +
           (orderKey ? '" data-quick-order-key="' + escapeText(orderKey) : '') + '" data-task-date="' + selectedKey + '"' + pendingAttrs + '>' +
-          '<div class="paw-tile" data-tile-tap="paw"' + (isFutureDay ? '' : ' data-task-action="complete" data-task-id="' + tid + '" data-task-date="' + selectedKey + '"') + '>' +
+          '<div class="paw-tile" style="--prog:' + tprog + ';" data-tile-tap="paw"' + (isFutureDay ? '' : ' data-task-action="complete" data-task-id="' + tid + '" data-task-date="' + selectedKey + '"') + '>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;">' +
               '<span style="display:inline-flex;align-items:center;gap:5px;">' +
                 '<button type="button" class="task-pool-check" data-task-action="complete" data-task-id="' + tid + '" data-task-date="' + selectedKey + '"' + (isFutureDay ? ' disabled' : '') + ' style="border:0;background:transparent;padding:0;display:inline-flex;align-items:center;cursor:pointer;">' + habitSymbol(task, tval, task.targetValue) + '</button>' +
@@ -8829,21 +9610,24 @@
               grip +
             '</div>' +
             '<button type="button" class="q-card-link q-title-2l" data-task-action="detail" data-task-id="' + tid + '">' + escapeText(task.title) + '</button>' +
-            '<button type="button" class="q-card-link" data-task-action="complete" data-task-id="' + tid + '" data-task-date="' + selectedKey + '"' + (isFutureDay ? ' disabled' : '') + ' style="align-self:end;">' + pawTrailSvgHtml(tval, task.targetValue) + '</button>' +
+            '<button type="button" class="q-card-link paw-tile-track" data-task-action="complete" data-task-id="' + tid + '" data-task-date="' + selectedKey + '"' + (isFutureDay ? ' disabled' : '') + '>' + pawTrailSvgHtml(tval, task.targetValue) + '</button>' +
           '</div></div>';
       }
       return '<div class="task-swipe task-pool-swipe q-tile" data-card-kind="task" data-todo-id="' + tid +
         (orderKey ? '" data-quick-order-key="' + escapeText(orderKey) : '') + '" data-task-date="' + selectedKey + '"' + pendingAttrs + '>' +
         '<div class="peel-slot">' +
           '<div class="peel-under"><div class="round-stamp"><div style="text-align:center;line-height:1.1;"><div style="font-size:11px;font-weight:900;">✓</div><div style="font-size:10.5px;font-weight:900;">已完成</div></div></div></div>' +
-          '<div class="peel-cover">' +
+          '<div class="peel-cover" data-peel-open-detail="' + tid + '">' +
+            '<span class="ticket-notch" aria-hidden="true"></span>' +
+            '<span class="washi-tape" aria-hidden="true"></span>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;">' +
               '<span style="display:inline-flex;align-items:center;gap:5px;">' + habitSymbol(task, task.progress, task.targetValue) + (dueText ? '<span style="font-size:12px;font-weight:700;opacity:.75;">' + escapeText(dueText) + '</span>' : '') + '</span>' +
               grip +
             '</div>' +
-            '<button type="button" class="q-card-link q-title-2l" style="padding-right:6px;" data-task-action="detail" data-task-id="' + tid + '">' + escapeText(task.title) + '</button>' +
-            '<div></div>' +
-            '<button type="button" class="dog-ear task-pool-check" data-task-action="complete" data-task-id="' + tid + '" data-task-date="' + selectedKey + '" aria-label="' + escapeText(taskCheckLabel(task)) + '"' + (isFutureDay ? ' disabled' : '') + '></button>' +
+            '<button type="button" class="q-card-link q-title-2l" style="padding-right:28px;" data-task-action="detail" data-task-id="' + tid + '">' + escapeText(task.title) + '</button>' +
+            '<button type="button" class="wax-seal-btn task-pool-check" data-task-action="complete" data-task-id="' + tid + '" data-task-date="' + selectedKey + '" aria-label="' + escapeText(taskCheckLabel(task)) + '"' + (isFutureDay ? ' disabled' : '') + '>' +
+              '<svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>' +
+            '</button>' +
           '</div>' +
         '</div></div>';
     }
@@ -8870,6 +9654,30 @@
     // Keep every pending grip available to the gap picker, even when the list is folded.
     if (limited && !todayView.more) {
       pool.querySelectorAll('.task-pool-swipe').forEach(function (row, index) { row.hidden = index >= previewLimit; });
+    }
+    var planCardEl = document.getElementById('planCard');
+    var tlEl = document.getElementById('timeline');
+    if (tlEl) {
+      var oldEmpty = tlEl.querySelector('.past-empty-note');
+      if (oldEmpty) oldEmpty.remove();
+    }
+    if (isPastDay) {
+      var hasPastUnchecked = !!(tlEl && tlEl.querySelector('.tl-item:not([hidden])')) || count > 0;
+      if (!hasPastUnchecked && done > 0) {
+        planCardEl.hidden = true;
+        document.getElementById('completedTasksTitle').textContent = '已完成 ' + done + ' 项 · 全部达标';
+      } else {
+        planCardEl.hidden = false;
+        if (done > 0) document.getElementById('completedTasksTitle').textContent = '已完成 ' + done + ' 项';
+        if (!hasPastUnchecked && total === 0 && tlEl) {
+          var emptyNote = document.createElement('p');
+          emptyNote.className = 'past-empty-note';
+          emptyNote.textContent = '这一天没有安排事项';
+          tlEl.appendChild(emptyNote);
+        }
+      }
+    } else {
+      planCardEl.hidden = false;
     }
   }
 
@@ -9429,7 +10237,7 @@
       if (active) document.getElementById('schedulePanel').setAttribute('aria-labelledby', tab.id);
     });
     if (todayView.date !== dayKey) {
-      document.getElementById('completedTasks').open = false;
+      document.getElementById('completedTasks').open = past;
       todayView.planning = false;
       todayView.date = dayKey;
       todayView.zones.clear();
@@ -9440,7 +10248,7 @@
     document.getElementById('planCard').classList.toggle('planning', planning);
     document.getElementById('planTools').hidden = !planning;
     document.getElementById('scheduleCount').hidden = planning;
-    document.querySelector('.schedule-view-tabs').hidden = planning;
+    document.querySelector('.schedule-view-tabs').hidden = planning || past;
     planStart.hidden = planning || past;
     planStart.title = '规划' + scheduleDateLabel(dayKey);
     planStart.setAttribute('aria-label', planStart.title);
@@ -9450,7 +10258,7 @@
     pendingArea.innerHTML = '';
     setTimelineStatus('');
     var completedStarts = renderCompletedTasks(state.selected);
-    tl.hidden = scheduleViewMode === 'list';
+    tl.hidden = !past && scheduleViewMode === 'list';
     if (tl.hidden) {
       pendingArea.after(pool);
       tl.replaceChildren();
@@ -9521,6 +10329,7 @@
       occupiedThrough = Math.max(occupiedThrough, item.end);
     });
     function visibleRoutine(item) {
+      if (past) return !item.work;
       return !item.work || (item.boundary && !compact);
     }
     function renderRow(item, groupHeading, hidden) {
@@ -9549,12 +10358,12 @@
       var timeLabel = escapeText(item.time);
       var committedTime = item.exact || item.hardTime || item.pointOnly;
       var timeClass = 'tl-time' + (committedTime ? ' is-committed' : '');
-      var time = canEditTime ?
+      var time = past ? '' : canEditTime ?
         '<button type="button" class="' + timeClass + ' schedule-link" data-edit-slot="' + escapeText(item.id) + '" aria-label="调整' + escapeText(item.name) + '的时间 ' + timeLabel + '" aria-haspopup="dialog">' + timeLabel + '</button>' :
         '<span class="' + timeClass + '">' + timeLabel + '</span>';
       if (compact) {
         time = item.exact ? '<button type="button" class="tl-time schedule-link" data-edit-slot="' + escapeText(item.id) +
-          '" aria-label="调整' + escapeText(item.name) + '的时间 ' + timeLabel + '" aria-haspopup="dialog">' + appointmentTime(item.start, minute) + '</button>' : '';
+          '" aria-label="调整' + escapeText(item.name) + '的时间 ' + timeLabel + '" aria-haspopup="dialog">' + appointmentTime(item.start, minute, item.end) + '</button>' : '';
       }
       var timing = ' data-start-minute="' + item.start + '" data-end-minute="' + item.end + '"';
       // Keep automatic slots for dragging, but dim untimed items only when their period ends.
@@ -9580,8 +10389,8 @@
         '<button type="button" class="tl-name detail-link" data-timeline-detail-kind="' + detailKind + '" data-timeline-detail-id="' + escapeText(item.id) + '" aria-haspopup="dialog"' + (materials ? materials.attrs : '') + '><span class="tl-title">' + (materials ? materials.name : escapeText(item.name)) + '</span></button>' :
         '<div class="tl-name"><span class="tl-title">' + escapeText(item.name) + '</span></div>';
       return '<' + tag + (hidden ? ' hidden' : '') + ' class="tl-item' + (item.work ? ' work' : '') + (draggable ? ' drag' : '') + (groupHeading ? ' tl-work-summary' : '') + (item.anchorOnly ? ' tl-anchor' : '') + (item.pointOnly ? ' tl-point' : '') +
-        (compact ? ' day-row' : '') + '" data-order-id="' + escapeText(item.sortId) + '"' + timing + anchorAttr + dragAttrs + '>' +
-        marker + (compact ? '' : time) +
+        (compact || past ? ' day-row' : '') + '" data-order-id="' + escapeText(item.sortId) + '"' + timing + anchorAttr + dragAttrs + '>' +
+        marker + (compact || past ? '' : time) +
         (progress ? '<div class="tl-copy">' + nameControl + progress + '</div>' : nameControl) +
         '<span class="tl-row-controls">' + (compact ? time : '') + moreControl + endControl + '</span></' + tag + '>';
     }
@@ -9633,9 +10442,10 @@
     function renderZoneHeading(zone) {
       var period = zone.key;
       var count = timeline.filter(function (item) { return !item.work && zoneAt(item.start) === zone; }).length;
-      if (compact && !zone.isCurrent && !count && !timeline.some(function (item) {
+      var hasWork = timeline.some(function (item) {
         return item.work && visibleRoutine(item) && zoneAt(item.start) === zone;
-      })) return '';
+      });
+      if ((past || (compact && !planning)) && !count && !hasWork) return '';
       var title = '<span class="tl-zone-title" data-period="' + period + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true">' + zoneIcons[period] + '</svg>' + zone.label +
         (count ? ' · ' + count : '') + '</span>';
@@ -9661,10 +10471,10 @@
           title + status +
           '</button>' + add + '</div>';
       }
-      return '<div class="' + classes + '" role="group" aria-label="' + zone.label + '，' + zone.status + '">' +
+      return '<div class="' + classes + '" role="group" aria-label="' + zone.label + (past ? '' : '，' + zone.status) + '">' +
         '<div class="tl-zone-head-main">' +
           title +
-          '<span class="tl-zone-status">' + escapeText(zone.status) + '</span>' +
+          (past ? '' : '<span class="tl-zone-status">' + escapeText(zone.status) + '</span>') +
         '</div>' +
       '</div>';
     }
@@ -9691,7 +10501,7 @@
       var gap = gapInfoBefore[item.sortId];
       var out = '';
       // A single free interval can span several independently collapsible periods.
-      if (gap) {
+      if (gap && !past) {
         for (var cursor = gap.start; cursor < gap.end; cursor = stop) {
           out += headingsThrough(cursor);
           var gapZone = zoneAt(cursor);
@@ -10110,10 +10920,10 @@
   }
 
   function recapCell(a, key, today) {
-    if (key > today) return 'is-future';
-    if (habitIsComplete(a, key)) return 'full';
-    if (habitProgressValue(a, key)) return 'partial';
+    if (key <= today && habitIsComplete(a, key)) return 'full';
+    if (key <= today && habitProgressValue(a, key)) return 'partial';
     if (!habitIsAvailableOn(a, key)) return 'none';
+    if (key > today) return 'is-future';
     if (a.habitFrequency === 'weekly') {
       var progress = habitWeekProgress(a, parseDay(key));
       if (progress.done >= progress.target && !habitIsExtraOn(a, key)) return 'none';
@@ -10160,7 +10970,13 @@
       var isExpanded = recapExpandedMonthId === a.id;
       var miniCells = recapDays.map(function (key) {
         var st = recapCell(a, key, today);
-        return '<span class="recap-mini-cell ' + st + '"></span>';
+        var style = '';
+        if (st === 'partial') {
+          var mv = habitProgressValue(a, key);
+          var mpct = Math.max(22, Math.min(84, Math.round((mv / Math.max(0.001, goal.value)) * 100)));
+          style = ' style="--pct:' + mpct + '%"';
+        }
+        return '<span class="recap-mini-cell ' + st + '"' + style + '></span>';
       }).join('');
       return '<div class="recap-habit-card"' + attrs + (isExpanded ? ' style="--tone:' + tone + ';border-color:' + tone + ';"' : '') + '>' +
         '<div class="recap-card-head">' +
@@ -10174,15 +10990,29 @@
     }
     var boxes = recapDays.map(function (key, i) {
       var day = parseDay(key), st = recapCell(a, key, today);
-      var txt = '';
-      if (st === 'full') txt = '✓';
-      else if (st === 'partial') {
+      var inner = '';
+      var dayLabel = a.name + ' ' + shortDate(day);
+      var titleAttr = '';
+      if (st === 'full') {
+        inner = '✓';
+        dayLabel += '，已完成';
+      } else if (st === 'partial') {
         var v = habitProgressValue(a, key);
-        txt = v + (goal.quantity ? goal.unit : '');
+        var pct = Math.max(16, Math.min(82, Math.round((v / Math.max(0.001, goal.value)) * 100)));
+        var progText = v + '/' + goal.value + (goal.quantity ? goal.unit : '次');
+        dayLabel += '，已完成 ' + progText;
+        titleAttr = ' title="' + escapeText(progText) + '"';
+        inner = '<span class="recap-water" style="height:' + pct + '%;" aria-hidden="true"></span>';
+      } else if (st === 'due') {
+        dayLabel += '，未打卡';
+      } else if (st === 'none') {
+        dayLabel += '，未安排';
+      } else if (st === 'is-future') {
+        dayLabel += '，未到日期';
       }
       var disabled = st === 'none' || st === 'is-future';
       return '<div class="recap-day-col">' +
-        '<button type="button" class="recap-day-box ' + st + (key === today ? ' is-today' : '') + '" data-recap-day="' + key + '"' + (disabled ? ' disabled' : '') + ' aria-label="' + escapeText(a.name + ' ' + shortDate(day)) + '">' + escapeText(txt) + '</button>' +
+        '<button type="button" class="recap-day-box ' + st + (key === today ? ' is-today' : '') + '" data-recap-day="' + key + '"' + (disabled ? ' disabled' : '') + titleAttr + ' aria-label="' + escapeText(dayLabel) + '">' + inner + '</button>' +
         '<span class="recap-day-lbl">' + recapWeekdays[i] + '</span>' +
       '</div>';
     }).join('');
@@ -10317,8 +11147,11 @@
     var tasks = renderFootprints(first, last > today ? today : last, recapDays);
     metrics.innerHTML = metric('完成小事', tasks, '件') + metric('习惯达标', done, '次') + metric('打卡天数', recorded.size, '天');
     var title = '<div class="recap-heading">习惯打卡<small>' + habits.length + ' 个习惯</small></div>';
+    var legend = habits.length
+      ? '<p class="recap-legend">' + (month ? '点击任意习惯展开月历，点露珠可补记' : '✓ 达标 · 半珠 部分完成 · — 未安排 · 点露珠可补记') + '</p>'
+      : '';
     list.innerHTML = title + (habits.length ? '<div class="recap-cards">' +
-      habits.map(function (a) { return recapHabit(a, month); }).join('') + '</div>' : '<p class="recap-muted">这段时间暂无习惯</p>');
+      habits.map(function (a) { return recapHabit(a, month); }).join('') + '</div>' + legend : '<p class="recap-muted">这段时间暂无习惯</p>');
   }
 
   function changeRecapPeriod() {
@@ -10532,11 +11365,68 @@
     button.dataset.hasUnfinished = unresolved.length ? 'true' : 'false';
   }
 
-  var heroNowState = { itemKey: '', secs: 0, baseSecs: 0, timerOn: false, timerId: 0, matOpen: false, matFull: false, doneFlash: false, collapsedKey: '', collapsedName: '', collapsedKind: '', collapsedId: '', collapsedDate: '' };
+  var heroNowState = { itemKey: '', matOpen: false, matFull: false, deferOpen: false, doneFlash: false, collapsedKey: '', collapsedName: '', collapsedKind: '', collapsedId: '', collapsedDate: '', activeMeta: null };
 
-  function stopHeroTimer() {
-    if (heroNowState.timerId) { clearInterval(heroNowState.timerId); heroNowState.timerId = 0; }
-    heroNowState.timerOn = false;
+  function heroTimeStatus(active, dayKey, now) {
+    var todayKey = todayStr(now);
+    var dur = Math.max(5, (active.end - active.start) || 15);
+    if (dayKey !== todayKey) {
+      return { text: dur + ' 分钟', pct: 0, overdue: false };
+    }
+    var minute = now.getHours() * 60 + now.getMinutes();
+    if (minute < active.start) {
+      var diff = active.start - minute;
+      var txt = diff >= 60 ? (Math.floor(diff / 60) + '小时' + (diff % 60 ? (diff % 60) + '分后' : '后')) : (diff + ' 分钟后');
+      return { text: txt, pct: 4, overdue: false };
+    }
+    if (minute < active.end) {
+      var left = Math.max(1, active.end - minute);
+      var pct = Math.min(100, Math.max(8, Math.round(((minute - active.start) / Math.max(1, active.end - active.start)) * 100)));
+      return { text: '还剩 ' + left + ' 分钟', pct: pct, overdue: false };
+    }
+    return { text: '已过点', pct: 100, overdue: true };
+  }
+
+  function heroBuildDeferOptions(meta) {
+    var now = new Date();
+    var minute = now.getHours() * 60 + now.getMinutes();
+    var isToday = meta.dayKey === todayStr(now);
+    var chips = [];
+    var seenTimes = new Set();
+    if (meta.pointOnly) {
+      var isOverdue = isToday && minute > meta.start;
+      var basePoint = isOverdue ? Math.ceil(minute / 5) * 5 : meta.start;
+      [
+        { label: '+15分钟', t: basePoint + 15 },
+        { label: '+30分钟', t: basePoint + 30 },
+        { label: '+1小时', t: basePoint + 60 }
+      ].forEach(function (opt) {
+        if (opt.t >= 1435) return;
+        var hm = toHM(opt.t);
+        if (hm === toHM(meta.start) || seenTimes.has(hm)) return;
+        seenTimes.add(hm);
+        chips.push({ label: opt.label, time: hm });
+      });
+      return chips;
+    }
+    var dur = Math.max(5, meta.dur || 15);
+    var subject = { id: meta.id, name: meta.name, date: meta.dayKey, duration: dur, time: toHM(meta.start), sameDay: true };
+    function probe(label, targetMin, exactFirst) {
+      if (targetMin >= 1415) return;
+      var res = exactFirst ? tryScheduleMove(subject, { date: meta.dayKey, time: toHM(targetMin), dur: dur }, targetMin, false) : null;
+      if (!res) res = tryScheduleMove(subject, { date: meta.dayKey, time: '', dur: dur }, targetMin, false);
+      if (!res || !res.row) return;
+      var hm = toHM(res.row.start);
+      if (hm === toHM(meta.start) || seenTimes.has(hm)) return;
+      seenTimes.add(hm);
+      chips.push({ label: label || '下一空档', time: hm });
+    }
+    var baseNow = isToday ? Math.max(minute, meta.start) : meta.start;
+    probe('+15分钟', Math.ceil((baseNow + 15) / 5) * 5, true);
+    probe('+30分钟', Math.ceil((baseNow + 30) / 5) * 5, true);
+    var nextFloor = Math.ceil((Math.max(isToday ? minute : 0, meta.end) + 5) / 5) * 5;
+    probe('下一空档', nextFloor, false);
+    return chips;
   }
 
   function renderHeroNowCard() {
@@ -10545,6 +11435,7 @@
     if (state.screen !== 'calendarScreen' || todayView.planning || isPast(state.selected)) {
       box.hidden = true;
       box.innerHTML = '';
+      heroNowState.activeMeta = null;
       return;
     }
     var dayKey = todayStr(state.selected);
@@ -10574,6 +11465,7 @@
 
     if (heroNowState.collapsedKey && heroNowState.collapsedDate === dayKey && (!active || (heroNowState.collapsedId !== active.id))) {
       box.hidden = false;
+      heroNowState.activeMeta = null;
       box.innerHTML = '<div class="hero-collapsed">' +
         '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' +
           '<span style="width:20px;height:20px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:900;flex-shrink:0;">✓</span>' +
@@ -10586,71 +11478,100 @@
     }
 
     if (!active) {
-      stopHeroTimer();
       box.hidden = true;
       box.innerHTML = '';
+      heroNowState.activeMeta = null;
       return;
     }
 
     var key = dayKey + ':' + active.id;
     var act = getAct(active.id);
     var task = act ? null : getTask(active.id);
-    var durMins = Math.max(5, (active.end - active.start) || (act && act.dur) || 25);
+    var durMins = Math.max(5, (active.end - active.start) || (act && act.dur) || 15);
     if (heroNowState.itemKey !== key) {
-      stopHeroTimer();
       heroNowState.itemKey = key;
-      heroNowState.baseSecs = durMins * 60;
-      heroNowState.secs = heroNowState.baseSecs;
       heroNowState.matOpen = false;
       heroNowState.matFull = false;
+      heroNowState.deferOpen = false;
       heroNowState.doneFlash = false;
     }
+    heroNowState.activeMeta = {
+      id: active.id, kind: act ? 'habit' : 'task', name: active.name,
+      dayKey: dayKey, start: active.start, end: active.end, dur: durMins, pointOnly: !!active.pointOnly
+    };
 
-    var mm = String(Math.floor(heroNowState.secs / 60)).padStart(2, '0');
-    var ss = String(heroNowState.secs % 60).padStart(2, '0');
+    var status = heroTimeStatus(active, dayKey, now);
     var mats = act ? effectiveDailyResources(act, dayKey).concat(
       normalizeHabitResources(act.resources).filter(function (r) { return !r.pinDaily; })
     ) : [];
     var firstMat = mats[0] || null;
-    var matBody = firstMat ? (firstMat.type === 'link' ? firstMat.url : firstMat.body) : '';
+    var firstLinkMat = mats.find(function (m) { return m.type === 'link' && /^https?:\/\//i.test(m.url || ''); }) || null;
+    var hasTextMat = mats.some(function (m) { return m.type !== 'link'; });
     var hasMat = mats.length > 0;
-    var pct = Math.min(100, Math.max(8, Math.round((1 - heroNowState.secs / Math.max(1, heroNowState.baseSecs)) * 100)));
+    var isPureLink = !!(firstLinkMat && !hasTextMat);
+    var goal = act ? habitGoalInfo(act) : null;
+    var isQty = (goal && goal.quantity && goal.value > 1) || (task && task.targetValue > 1);
+    var matBody = firstMat ? (firstMat.type === 'link' ? firstMat.url : firstMat.body) : '';
     var sym = habitSymbol(act || task);
+
+    var extraBtnHtml = '';
+    if (isPureLink) {
+      extraBtnHtml = '<button type="button" class="h-icon-btn" data-hero-act="openLink" data-url="' + escapeText(firstLinkMat.url) + '" aria-label="打开链接：' + escapeText(firstLinkMat.title) + '" title="打开链接"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg></button>';
+    } else if (hasMat) {
+      extraBtnHtml = '<button type="button" class="h-icon-btn' + (heroNowState.matOpen ? ' on' : '') + '" data-hero-act="mat" aria-label="资料" title="资料"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8Z"/><path d="M14 2.5V8h5.5M8.5 12.5h7M8.5 16.5h4.5"/></svg></button>';
+    } else if (isQty) {
+      extraBtnHtml = '<button type="button" class="h-icon-btn" data-hero-act="stepProgress" aria-label="记录进度" title="记录进度"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>';
+    }
 
     box.hidden = false;
     box.innerHTML = '<div class="hero-now-card">' +
       '<div class="hero-top">' +
-        '<span>● ' + escapeText(active.time || toHM(active.start)) + '</span>' +
-        '<div style="display:inline-flex;align-items:center;gap:6px;">' +
-          '<span id="heroTimerClock" style="font-variant-numeric:tabular-nums;">' + mm + ':' + ss + '</span>' +
-          (!heroNowState.timerOn && heroNowState.secs < heroNowState.baseSecs ? '<button type="button" data-hero-act="resetTimer" aria-label="重置计时" style="border:0;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>' : '') +
-        '</div>' +
+        '<button type="button" class="hero-time-trigger" data-hero-act="defer" aria-label="调整时间：' + escapeText(active.time || toHM(active.start)) + '" aria-haspopup="dialog">● ' + escapeText(active.time || toHM(active.start)) + '</button>' +
+        '<span id="heroTimeBadge"' + (status.overdue ? ' class="is-overdue"' : '') + '>' + escapeText(status.text) + '</span>' +
       '</div>' +
       '<div class="hero-title-row' + (heroNowState.doneFlash ? ' done' : '') + '">' +
         sym + '<button type="button" class="hero-title-btn" data-hero-act="openDetail">' + escapeText(active.name) + '</button>' +
-        (hasMat ? habitMaterialMark(habitMaterialStatus(act, dayKey)) : '') +
       '</div>' +
-      '<div class="hero-bar"><div class="hero-bar-fill" style="width:' + (heroNowState.doneFlash ? 100 : pct) + '%;"></div></div>' +
-      (hasMat ? '<div class="hero-acc' + (heroNowState.matOpen ? ' open' : '') + '"><div><div class="hero-mat">' +
+      '<div class="hero-bar"><div class="hero-bar-fill' + (status.overdue && !heroNowState.doneFlash ? ' is-overdue' : '') + '" style="width:' + (heroNowState.doneFlash ? 100 : status.pct) + '%;"></div></div>' +
+      (hasMat && !isPureLink ? '<div class="hero-acc' + (heroNowState.matOpen ? ' open' : '') + '"><div><div class="hero-mat">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--hero-accent);margin-bottom:4px;">' +
           '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeText(firstMat.title) + '</span>' +
           (matBody ? '<button type="button" data-hero-act="matFull" aria-label="' + (heroNowState.matFull ? '收起全文' : '展开全文') + '" style="border:0;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.14);color:#E8F8EE;display:grid;place-items:center;cursor:pointer;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="transition:transform .2s ease;transform:rotate(' + (heroNowState.matFull ? 180 : 0) + 'deg);"><path d="m6 9 6 6 6-6"/></svg></button>' : '') +
         '</div>' +
         (matBody ? '<div class="hero-mat-body' + (heroNowState.matFull ? '' : ' clamped') + '">' + escapeText(matBody) + (heroNowState.matFull ? '' : '<div class="hero-mat-fade"></div>') + '</div>' : '') +
+        (firstLinkMat ? '<button type="button" class="hero-mat-link" data-hero-act="openLink" data-url="' + escapeText(firstLinkMat.url) + '">↗ <span>' + escapeText(firstLinkMat.title || '打开链接') + '</span></button>' : '') +
       '</div></div></div>' : '') +
       '<div class="hero-actions">' +
-        (hasMat ? '<button type="button" class="h-icon-btn' + (heroNowState.matOpen ? ' on' : '') + '" data-hero-act="mat" aria-label="资料" title="资料"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M8 8h8"/></svg></button>' : '') +
-        '<button type="button" class="h-icon-btn' + (heroNowState.timerOn ? ' on' : '') + '" data-hero-act="timer" aria-label="' + (heroNowState.timerOn ? '暂停计时' : '开始计时') + '" title="计时">' +
-          (heroNowState.timerOn ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 7 5.5Z"/></svg>') +
+        extraBtnHtml +
+        '<button type="button" class="h-icon-btn" data-hero-act="defer" aria-label="调整时间" title="调整时间" aria-haspopup="dialog">' +
+          '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l2.8 1.8"/><path d="M19.5 4.5v3.2h-3.2"/></svg>' +
         '</button>' +
         '<button type="button" class="h-icon-btn ' + (heroNowState.doneFlash ? 'ok' : 'pri') + '" data-hero-act="done" aria-label="完成" title="完成"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></button>' +
       '</div></div>';
   }
 
+  function refreshHeroPassiveClock() {
+    var meta = heroNowState.activeMeta;
+    if (!meta || state.screen !== 'calendarScreen' || todayView.planning) return;
+    var badge = document.getElementById('heroTimeBadge');
+    var fill = document.querySelector('#heroNowCard .hero-bar-fill');
+    if (!badge || !fill || heroNowState.doneFlash) return;
+    var st = heroTimeStatus(meta, meta.dayKey, new Date());
+    badge.textContent = st.text;
+    badge.classList.toggle('is-overdue', st.overdue);
+    fill.style.width = st.pct + '%';
+    fill.classList.toggle('is-overdue', st.overdue);
+  }
+  setInterval(refreshHeroPassiveClock, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && state.screen === 'calendarScreen' && !todayView.planning) renderHeroNowCard();
+  });
+
   document.getElementById('heroNowCard').addEventListener('click', function (e) {
     var btn = e.target.closest('[data-hero-act]');
     if (!btn) return;
     var actType = btn.dataset.heroAct;
+    var meta = heroNowState.activeMeta;
     if (actType === 'openDetail') {
       var dParts = heroNowState.itemKey.split(':');
       var detailDate = dParts[0], detailId = dParts.slice(1).join(':');
@@ -10661,40 +11582,41 @@
       }
       return;
     }
+    if (actType === 'openLink') {
+      var url = btn.dataset.url;
+      if (url && /^https?:\/\//i.test(url)) {
+        var opened = window.open(url, '_blank', 'noopener,noreferrer');
+        if (opened) opened.opener = null;
+      }
+      return;
+    }
     if (actType === 'mat') {
       heroNowState.matOpen = !heroNowState.matOpen;
+      if (heroNowState.matOpen) heroNowState.deferOpen = false;
       renderHeroNowCard();
     } else if (actType === 'matFull') {
       heroNowState.matFull = !heroNowState.matFull;
       renderHeroNowCard();
-    } else if (actType === 'timer') {
-      if (heroNowState.timerOn) {
-        stopHeroTimer();
+    } else if (actType === 'stepProgress') {
+      if (!meta) return;
+      if (meta.dayKey > todayStr(new Date())) { setTimelineStatus('未来事项不能提前完成。', 3500); return; }
+      if (meta.kind === 'habit') {
+        var hAct = getAct(meta.id);
+        var hGoal = habitGoalInfo(hAct);
+        if (hGoal.recordMode === 'manual') openHabitProgressEditor(meta.id, meta.dayKey);
+        else toggleCheckin(meta.id, meta.dayKey);
       } else {
-        heroNowState.timerOn = true;
-        heroNowState.timerId = setInterval(function () {
-          if (heroNowState.secs > 0) heroNowState.secs--;
-          var el = document.getElementById('heroTimerClock');
-          if (el) el.textContent = String(Math.floor(heroNowState.secs / 60)).padStart(2, '0') + ':' + String(heroNowState.secs % 60).padStart(2, '0');
-          if (heroNowState.secs <= 0) {
-            stopHeroTimer();
-            var cardEl = document.querySelector('#heroNowCard .hero-now-card');
-            if (cardEl) { cardEl.classList.remove('hero-finished'); void cardEl.offsetWidth; cardEl.classList.add('hero-finished'); }
-            setTimelineStatus('计时结束，可以打卡啦 🌿', 4200);
-            renderHeroNowCard();
-          }
-        }, 1000);
+        var sTask = getTask(meta.id);
+        if (sTask && sTask.targetValue > 1) incrementQuickTask(meta.id, meta.dayKey);
+        else if (sTask) updateTaskCompletion(sTask, true, meta.dayKey);
       }
-      renderHeroNowCard();
-    } else if (actType === 'resetTimer') {
-      stopHeroTimer();
-      heroNowState.secs = heroNowState.baseSecs;
-      renderHeroNowCard();
+    } else if (actType === 'defer') {
+      if (meta) openHeroRescheduleDialog(meta);
     } else if (actType === 'done') {
       var parts = heroNowState.itemKey.split(':');
       var dKey = parts[0], id = parts.slice(1).join(':');
       if (dKey > todayStr(new Date())) { setTimelineStatus('未来事项不能提前完成。', 3500); return; }
-      stopHeroTimer();
+      heroNowState.deferOpen = false;
       heroNowState.doneFlash = true;
       renderHeroNowCard();
       setTimeout(function () {
@@ -10707,21 +11629,174 @@
         heroNowState.collapsedKind = habit ? 'habit' : 'task';
         heroNowState.doneFlash = false;
         if (habit) toggleCheckin(id, dKey);
-        else if (task) {
-          var rowBtn = document.querySelector('[data-timeline-check="' + CSS.escape(id) + '"]');
-          if (rowBtn) rowBtn.click();
-        }
+        else if (task) updateTaskCompletion(task, true, dKey);
+        renderHeroNowCard();
       }, 650);
     } else if (actType === 'undo') {
       var uKind = heroNowState.collapsedKind, uId = heroNowState.collapsedId, uDate = heroNowState.collapsedDate;
       heroNowState.collapsedKey = '';
-      if (uKind === 'habit') toggleCheckin(uId, uDate);
-      else if (uKind === 'task') {
+      if (uKind === 'habit') {
+        var uHabit = getAct(uId);
+        if (uHabit && habitIsComplete(uHabit, uDate)) toggleCheckin(uId, uDate);
+      } else if (uKind === 'task') {
         var undoBtn = document.getElementById('checkinUndoButton');
+        var uTask = getTask(uId);
         if (undoBtn && !document.getElementById('checkinUndo').hidden) undoBtn.click();
+        else if (uTask && uTask.done) updateTaskCompletion(uTask, false, uDate);
       }
+      clearCheckinUndo();
+      renderHeroNowCard();
     }
   });
+
+  var heroRescheduleDialog = document.getElementById('heroRescheduleDialog');
+  var heroRescheduleMeta = null;
+  if (heroRescheduleDialog) {
+    dismissOnBackdrop(heroRescheduleDialog);
+    document.getElementById('heroRescheduleClose').addEventListener('click', function () {
+      heroRescheduleDialog.close();
+    });
+    function showHeroRescheduleError(msg) {
+      var err = document.getElementById('heroRescheduleError');
+      if (!err) return;
+      err.textContent = msg || '';
+      err.hidden = !msg;
+    }
+    function applyHeroTimeChange(meta, targetTime) {
+      if (!meta) return;
+      if (!targetTime || !/^\d{2}:\d{2}$/.test(targetTime)) {
+        showHeroRescheduleError('请选择一个有效时间');
+        return;
+      }
+      if (isPastScheduleTime(parseDay(meta.dayKey), targetTime)) {
+        showHeroRescheduleError('所选时间已过去，请选稍后的时间');
+        return;
+      }
+      if (meta.pointOnly) {
+        var snapshot = JSON.stringify(data);
+        if (!commitTaskPoint({ id: meta.id, date: meta.dayKey }, { date: meta.dayKey, time: targetTime })) {
+          showHeroRescheduleError('无法更改到该时间，请重试');
+          return;
+        }
+        heroRescheduleDialog.close();
+        showCheckinUndo(function () {
+          data = JSON.parse(snapshot);
+          save();
+          render();
+        }, '撤销改时：' + meta.name, '已改到 ' + targetTime);
+        return;
+      }
+      var subject = { id: meta.id, name: meta.name, date: meta.dayKey, duration: meta.dur, time: toHM(meta.start), sameDay: true };
+      if (!commitScheduleMove(subject, { date: meta.dayKey, time: targetTime, dur: meta.dur })) {
+        showHeroRescheduleError('该时段已有其他安排，换个时间试试');
+        return;
+      }
+      heroRescheduleDialog.close();
+    }
+    document.getElementById('heroRescheduleChips').addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-rs-time]');
+      if (!chip || !heroRescheduleMeta) return;
+      applyHeroTimeChange(heroRescheduleMeta, chip.dataset.rsTime);
+    });
+    document.getElementById('heroRescheduleSecondary').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-rs-action]');
+      if (!btn || !heroRescheduleMeta) return;
+      var meta = heroRescheduleMeta;
+      var action = btn.dataset.rsAction;
+      var snapshot = JSON.stringify(data);
+      if (action === 'nextDay') {
+        var targetKey = btn.dataset.nextKey;
+        if (!targetKey) return;
+        if (meta.kind === 'task') {
+          var tEntry = findTaskEntry(meta.id);
+          if (tEntry) moveTaskEntry(tEntry, targetKey);
+        } else {
+          var hObj = getAct(meta.id);
+          if (hObj) {
+            if (!Array.isArray(hObj.manualDates)) hObj.manualDates = [];
+            if (!Array.isArray(hObj.skipDates)) hObj.skipDates = [];
+            if (hObj.skipDates.indexOf(meta.dayKey) < 0) hObj.skipDates.push(meta.dayKey);
+            hObj.skipDates = hObj.skipDates.filter(function (k) { return k !== targetKey; });
+            if (hObj.manualDates.indexOf(targetKey) < 0) hObj.manualDates.push(targetKey);
+            var nextPlan = getDayPlan(parseDay(targetKey));
+            nextPlan.manualIds = Array.from(new Set((nextPlan.manualIds || []).concat(hObj.id)));
+            nextPlan.picked = Array.from(new Set((nextPlan.picked || []).concat(hObj.id)));
+            nextPlan.order = Array.from(new Set((nextPlan.order || []).concat(hObj.id)));
+            nextPlan.skippedIds = (nextPlan.skippedIds || []).filter(function (id) { return id !== hObj.id; });
+          }
+        }
+        heroRescheduleDialog.close();
+        save();
+        render();
+        showCheckinUndo(function () {
+          data = JSON.parse(snapshot);
+          save();
+          render();
+        }, '撤销改天：' + meta.name, '已改到' + scheduleDateLabel(targetKey));
+      } else if (action === 'skip') {
+        if (meta.kind === 'habit') {
+          var skipHabit = getAct(meta.id);
+          if (skipHabit) addHabitSkip(skipHabit, meta.dayKey);
+        } else {
+          var skipTask = getTask(meta.id);
+          var skipEntry = findTaskEntry(meta.id);
+          if (skipTask) {
+            markTaskSkipped(skipTask, meta.dayKey);
+            if (skipEntry && !skipEntry.inbox) moveTaskEntry(skipEntry, null);
+          }
+        }
+        heroRescheduleDialog.close();
+        save();
+        render();
+        showCheckinUndo(function () {
+          data = JSON.parse(snapshot);
+          save();
+          render();
+        }, '撤销跳过：' + meta.name, '已跳过' + scheduleDateLabel(meta.dayKey));
+      }
+    });
+    document.getElementById('heroRescheduleForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!heroRescheduleMeta) return;
+      applyHeroTimeChange(heroRescheduleMeta, document.getElementById('heroExactTime').value);
+    });
+    document.getElementById('heroExactTime').addEventListener('input', function () {
+      showHeroRescheduleError('');
+    });
+  }
+  function openHeroRescheduleDialog(meta) {
+    if (!heroRescheduleDialog || !meta) return;
+    heroRescheduleMeta = meta;
+    var itemObj = meta.kind === 'habit' ? getAct(meta.id) : getTask(meta.id);
+    document.getElementById('heroRescheduleIcon').innerHTML = itemObj ? habitSymbol(itemObj) : '';
+    document.getElementById('heroRescheduleTitle').textContent = meta.name || '';
+    var now = new Date();
+    var minute = now.getHours() * 60 + now.getMinutes();
+    var isToday = meta.dayKey === todayStr(now);
+    var isOverdue = isToday && minute >= meta.end;
+    var timeRange = meta.pointOnly ? toHM(meta.start) : (toHM(meta.start) + '–' + toHM(meta.end));
+    document.getElementById('heroRescheduleSub').textContent = '原定 ' + timeRange + (isOverdue ? ' · 已过点' : '');
+    var opts = heroBuildDeferOptions(meta);
+    var quickWrap = document.getElementById('heroRescheduleQuickWrap');
+    quickWrap.hidden = !opts.length;
+    document.getElementById('heroRescheduleChips').innerHTML = opts.map(function (c) {
+      return '<button type="button" class="hero-rs-chip" data-rs-time="' + escapeText(c.time) + '"><strong>' + escapeText(c.label) + '</strong><span>' + escapeText(c.time) + '</span></button>';
+    }).join('');
+    var nextDayDate = parseDay(meta.dayKey);
+    nextDayDate.setDate(nextDayDate.getDate() + 1);
+    var nextDayKey = todayStr(nextDayDate);
+    var deferTarget = { kind: meta.kind, id: meta.id, dateKey: meta.dayKey, name: meta.name };
+    var canNextDay = getItemDeferTargetState(deferTarget, nextDayKey).status !== 'blocked';
+    var secEl = document.getElementById('heroRescheduleSecondary');
+    secEl.classList.toggle('single', !canNextDay);
+    secEl.innerHTML =
+      (canNextDay ? '<button type="button" class="hero-rs-sec-btn" data-rs-action="nextDay" data-next-key="' + escapeText(nextDayKey) + '">改到' + escapeText(scheduleDateLabel(nextDayKey)) + '</button>' : '') +
+      '<button type="button" class="hero-rs-sec-btn skip" data-rs-action="skip">' + escapeText(scheduleDateLabel(meta.dayKey)) + '跳过</button>';
+    document.getElementById('heroExactTime').value = opts.length ? opts[0].time : toHM(meta.start);
+    var err = document.getElementById('heroRescheduleError');
+    if (err) { err.textContent = ''; err.hidden = true; }
+    heroRescheduleDialog.showModal();
+  }
 
   // Hold-to-charge gesture for single check-in habit tiles in 2-col Quick Pool
   (function initQuickHoldGesture() {
@@ -10930,8 +12005,11 @@
   function alignTodoStatus(changedStatus) {
     var incompatible = (todoStatus.value === 'completed' && (state.todoFilter === 'habit' || state.todoFilter === 'anniversary')) ||
       (todoStatus.value === 'ended' && state.todoFilter === 'task');
-    if (incompatible && changedStatus) state.todoFilter = 'all';
-    else if (incompatible) todoStatus.value = 'active';
+    if (incompatible && changedStatus) {
+      state.todoFilter = todoStatus.value === 'completed' ? 'task' : 'habit';
+    } else if (incompatible) {
+      todoStatus.value = 'active';
+    }
     if (todoStatus.value !== 'completed') state.showOlderCompletions = false;
     refreshTodoSelection();
   }
@@ -10972,6 +12050,8 @@
     var button = e.target.closest('[data-todo-filter]');
     if (!button) return;
     state.todoFilter = button.dataset.todoFilter;
+    try { localStorage.setItem('todo_last_filter', state.todoFilter); } catch (err) {}
+    if (!todoSearch.hidden && todoSearch.value) setTodoSearch(false);
     alignTodoStatus(false);
     button.focus({ preventScroll: true });
   });
@@ -12147,6 +13227,20 @@
       openHabitDailyResourcePicker(habitDetailDialog.dataset.habitId, habitDetailDialog.dataset.poolDate || todayStr(new Date()));
       return;
     }
+    var quickPinBtn = e.target.closest('[data-resource-pin-today]');
+    if (quickPinBtn) {
+      var pinAct = getAct(habitDetailDialog.dataset.habitId);
+      var pinDate = habitDetailDialog.dataset.poolDate || todayStr(new Date());
+      var pinRes = pinAct && normalizeHabitResources(pinAct.resources).find(function (r) { return r.id === quickPinBtn.dataset.resourcePinToday; });
+      if (pinAct && pinRes && addDailyResourceSnapshot(pinAct.id, pinDate, pinRes)) {
+        if (!save()) return;
+        renderHabitDetail(pinAct);
+        refreshHabitMaterialMarks(pinAct);
+        renderHeroNowCard();
+        if (state.screen === 'todoScreen') renderTodos();
+      }
+      return;
+    }
     var dailyRemove = e.target.closest('[data-daily-resource-remove]');
     if (dailyRemove) {
       removeDailyResource(habitDetailDialog.dataset.poolDate || todayStr(new Date()), dailyRemove.dataset.dailyResourceRemove);
@@ -12154,6 +13248,8 @@
       var activity = getAct(habitDetailDialog.dataset.habitId);
       renderHabitDetail(activity);
       refreshHabitMaterialMarks(activity);
+      renderHeroNowCard();
+      if (state.screen === 'todoScreen') renderTodos();
       return;
     }
     var dailyOpen = e.target.closest('[data-daily-resource-open]');
@@ -12400,9 +13496,10 @@
   });
   document.getElementById('resourceReaderCopy').addEventListener('click', function () {
     if (!resourceReaderItem) return;
-    var text = (resourceReaderItem.title || '') + '\n\n' + (resourceReaderItem.type === 'link' ? resourceReaderItem.url : resourceReaderItem.body || '');
+    var isLink = resourceReaderItem.type === 'link';
+    var text = isLink ? (resourceReaderItem.url || '') : ((resourceReaderItem.title || '') + '\n\n' + (resourceReaderItem.body || ''));
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { setTimelineStatus('已复制全文', 2000); }).catch(function () {});
+      navigator.clipboard.writeText(text).then(function () { setTimelineStatus(isLink ? '已复制链接' : '已复制全文', 2000); }).catch(function () {});
     }
   });
   document.getElementById('resourceReaderBack').addEventListener('click', closeResourceReader);
@@ -12770,9 +13867,11 @@
   });
   document.getElementById('checkinUndoButton').addEventListener('click', function () {
     if (!checkinUndoAction) return;
+    heroNowState.collapsedKey = '';
     var action = checkinUndoAction;
     clearCheckinUndo();
     action();
+    renderHeroNowCard();
   });
 
   function openScheduleOptions(id, editSlot, dateKey) {
@@ -14877,11 +15976,19 @@
         datesEl.innerHTML = '';
       }
     }
-    document.getElementById('resourceReaderContent').textContent = item.type === 'text' ? (item.body || '') : '';
+    var isLink = item.type === 'link';
+    resourceReaderDialog.classList.toggle('is-link-only', isLink);
+    var contentEl = document.getElementById('resourceReaderContent');
+    contentEl.hidden = isLink;
+    contentEl.textContent = isLink ? '' : (item.body || '');
+    var linkCard = document.getElementById('resourceReaderLinkCard');
+    if (linkCard) linkCard.hidden = !isLink;
+    var domainEl = document.getElementById('resourceReaderDomain');
+    if (domainEl) domainEl.textContent = isLink ? (habitResourceDomain(item.url || '') || '外部网页') : '';
     var url = document.getElementById('resourceReaderUrl');
-    url.hidden = item.type !== 'link';
-    url.textContent = item.type === 'link' ? item.url || '' : '';
-    document.getElementById('resourceReaderOpenLink').hidden = item.type !== 'link';
+    url.textContent = isLink ? item.url || '' : '';
+    document.getElementById('resourceReaderCopy').setAttribute('aria-label', isLink ? '复制链接' : '复制全文');
+    document.getElementById('resourceReaderCopy').setAttribute('title', isLink ? '复制链接' : '复制全文');
     document.getElementById('resourceReaderEdit').hidden = item.source !== 'long';
     var siblings = (returnTo && Array.isArray(returnTo.siblings) && returnTo.siblings.length)
       ? returnTo.siblings
@@ -14960,8 +16067,8 @@
   function habitMaterialMark(status) {
     if (!status.style) return '';
     return '<span class="habit-material-mark ' + status.style + '" aria-hidden="true" title="' + status.label + '">' +
-      '<svg viewBox="0 0 24 24"><path d="M12 7Q8 3.8 2 5v14q6-1.2 10 2 4-3.2 10-2V5Q16 3.8 12 7Z"/>' +
-      '<path class="habit-material-spine" d="M12 7v14"/></svg></span>';
+      '<svg viewBox="0 0 24 24"><path class="habit-material-page" d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8Z"/>' +
+      '<path class="habit-material-detail" d="M14 2.5V8h5.5M8.5 12.5h7M8.5 16.5h4.5"/></svg></span>';
   }
 
   function habitMaterialEntry(activity, dateKey) {
@@ -15004,6 +16111,8 @@
     var library = normalizeHabitResources(activity.resources);
     var isToday = dateKey === todayStr(new Date());
     var dateLabel = shortDate(parseDay(dateKey));
+    var activeLongIds = new Set(daily.map(function (r) { return r.isPinnedDaily ? r.id : (r.resourceId || ''); }).filter(Boolean));
+    var restLibrary = library.filter(function (r) { return !activeLongIds.has(r.id); });
     document.getElementById('habitMaterialsTitle').textContent = activity.name + '的资料';
     document.getElementById('habitMaterialsSymbol').innerHTML = habitSymbol(activity, habitProgressValue(activity, dateKey), habitGoalInfo(activity).value);
     var dailySection = daily.length ? '<section class="habit-materials-section">' +
@@ -15019,17 +16128,18 @@
           (resource.type === 'text' && resource.body ? '<span class="habit-materials-preview">' + escapeText(resource.body) + '</span>' : '') +
           '</span><svg class="habit-materials-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>';
       }).join('') + '</section>' : '';
-    var librarySection = '<section class="habit-materials-section">' +
-      '<h3>习惯资料<span class="habit-materials-date">' + (library.length ? library.length + ' 条' : '') + '</span></h3>' +
-      (library.length ? library.map(function (resource) {
+    var showLibrarySection = restLibrary.length > 0 || !daily.length;
+    var librarySection = showLibrarySection ? '<section class="habit-materials-section">' +
+      '<h3>' + (daily.length ? '其他资料' : '习惯资料') + '<span class="habit-materials-date">' + (restLibrary.length ? restLibrary.length + ' 条' : '') + '</span></h3>' +
+      (restLibrary.length ? restLibrary.map(function (resource) {
         var meta = resource.type === 'link' ? habitResourceDomain(resource.url) : '';
         return '<button class="habit-materials-row" type="button" data-material-source="long" data-material-id="' + escapeText(resource.id) +
           '" aria-label="阅读习惯资料：' + escapeText(resource.title) + '">' +
           '<span class="habit-resource-icon ' + escapeText(resource.type) + '">' + habitResourceIcon(resource.type) + '</span>' +
-          '<span class="habit-materials-copy"><strong>' + escapeText(resource.title) + (resource.pinDaily ? ' <span class="pin-daily-badge">每日</span>' : '') + '</strong>' +
+          '<span class="habit-materials-copy"><strong>' + escapeText(resource.title) + '</strong>' +
           (meta ? '<small>' + escapeText(meta) + '</small>' : '') + '</span>' +
           '<svg class="habit-materials-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>';
-      }).join('') : '<p class="habit-materials-empty">暂无资料</p>') + '</section>';
+      }).join('') : '<p class="habit-materials-empty">暂无资料</p>') + '</section>' : '';
     document.getElementById('habitMaterialsBody').innerHTML = dailySection + librarySection;
   }
 
@@ -15070,29 +16180,52 @@
     var count = document.getElementById('habitDailyResourcesCount');
     var dateLabel = document.getElementById('habitDailyResourcesDate');
     if (!list || !count || !dateLabel) return;
-    var resources = effectiveDailyResources(activity, dateKey);
-    dateLabel.textContent = dateKey === todayStr(new Date()) ? '今天' : shortDate(parseDay(dateKey));
-    count.textContent = resources.length ? resources.length + ' 条' : '';
-    if (!resources.length) {
-      list.innerHTML = '<div class="habit-resources-empty">还没有关联到这一天的资料</div>';
+    var activeDaily = effectiveDailyResources(activity, dateKey);
+    var library = normalizeHabitResources(activity && activity.resources);
+    var activeLongIds = new Set(activeDaily.map(function (r) { return r.isPinnedDaily ? r.id : (r.resourceId || ''); }).filter(Boolean));
+    var restLibrary = library.filter(function (r) { return !activeLongIds.has(r.id); });
+    var totalCount = activeDaily.length + restLibrary.length;
+    var isToday = dateKey === todayStr(new Date());
+    dateLabel.textContent = isToday ? '' : shortDate(parseDay(dateKey));
+    count.textContent = totalCount ? totalCount + ' 条' : '';
+    if (!totalCount) {
+      list.innerHTML = '<div class="habit-resources-empty">暂无资料，点右上角 + 添加</div>';
       return;
     }
-    list.innerHTML = resources.map(function (resource) {
+    var activeHtml = activeDaily.map(function (resource) {
       var isPinned = resource.isPinnedDaily === true;
+      var linkedLongId = isPinned ? resource.id : (resource.resourceId && library.some(function (r) { return r.id === resource.resourceId; }) ? resource.resourceId : '');
       var meta = resource.type === 'link' ? habitResourceDomain(resource.url) : '';
+      var badge = isPinned
+        ? ' <span class="pin-daily-badge">每日</span>'
+        : ' <span class="today-pin-badge">' + (isToday ? '今日' : '当天') + '</span>';
       return '<div class="habit-daily-resource-row">' +
         '<button class="habit-daily-resource-main" type="button" data-daily-resource-open="' + escapeText(resource.id) + '" data-daily-resource-source="' + (isPinned ? 'long' : 'daily') + '" aria-label="阅读资料：' + escapeText(resource.title) + '">' +
         '<span class="habit-resource-icon ' + resource.type + '">' + habitResourceIcon(resource.type) + '</span>' +
-        '<span class="habit-daily-resource-copy"><strong>' + escapeText(resource.title) + (isPinned ? ' <span class="pin-daily-badge">每日</span>' : '') + '</strong>' +
+        '<span class="habit-daily-resource-copy"><strong>' + escapeText(resource.title) + badge + '</strong>' +
         (meta ? '<small>' + escapeText(meta) + '</small>' : '') +
         (resource.type === 'text' && resource.body ? '<p>' + escapeText(resource.body) + '</p>' : '') + '</span>' +
         '<span class="resource-open-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></button>' +
         (isPinned
           ? '<button class="habit-resource-action" type="button" data-resource-edit="' + escapeText(resource.id) + '" aria-label="编辑每日资料：' + escapeText(resource.title) + '" title="编辑">' + pencilIcon + '</button>'
-          : '<button class="habit-daily-resource-remove" type="button" data-daily-resource-remove="' + escapeText(resource.id) + '" aria-label="移除今日资料：' + escapeText(resource.title) + '" title="移除">' +
-              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>') +
+          : '<button class="habit-daily-resource-remove" type="button" data-daily-resource-remove="' + escapeText(resource.id) + '" aria-label="移出' + (isToday ? '今日' : '当天') + '：' + escapeText(resource.title) + '" title="移出' + (isToday ? '今日' : '当天') + '">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>' +
+            (linkedLongId ? '<button class="habit-resource-action" type="button" data-resource-edit="' + escapeText(linkedLongId) + '" aria-label="编辑资料：' + escapeText(resource.title) + '" title="编辑">' + pencilIcon + '</button>' : '')) +
         '</div>';
     }).join('');
+    var restHtml = restLibrary.map(function (resource) {
+      var meta = resource.type === 'link' ? habitResourceDomain(resource.url) : '';
+      return '<div class="habit-resource-row" data-resource-id="' + escapeText(resource.id) + '">' +
+        '<button class="habit-resource-main" type="button" data-resource-open="' + escapeText(resource.id) + '" aria-label="阅读资料：' + escapeText(resource.title) + '">' +
+        '<span class="habit-resource-icon ' + resource.type + '">' + habitResourceIcon(resource.type) + '</span>' +
+        '<span class="habit-resource-copy"><strong>' + escapeText(resource.title) + '</strong>' +
+        (meta ? '<small>' + escapeText(meta) + '</small>' : '') + '</span>' +
+        '</button>' +
+        '<button class="habit-resource-quick-pin" type="button" data-resource-pin-today="' + escapeText(resource.id) + '">+ ' + (isToday ? '今日' : '当天') + '</button>' +
+        '<button class="habit-resource-action" type="button" data-resource-edit="' + escapeText(resource.id) + '" aria-label="编辑资料：' + escapeText(resource.title) + '" title="编辑">' + pencilIcon + '</button>' +
+        '</div>';
+    }).join('');
+    list.innerHTML = activeHtml + restHtml;
   }
 
   function renderHabitDailyResourcePicker() {
@@ -15614,6 +16747,7 @@
     save();
     render();
     if (done) {
+      triggerCheckinDelight();
       showCheckinUndo(function () {
         updateTaskCompletion(task, false);
       }, '撤销完成：' + task.title, '已完成');
@@ -15828,7 +16962,19 @@
   });
   document.getElementById('completedTaskList').addEventListener('click', function (e) {
     var button = e.target.closest('[data-task-action]');
-    if (!button) return;
+    if (!button) {
+      var peelCover = e.target.closest('[data-peel-open-detail]');
+      if (peelCover) {
+        if (suppressTaskClick && peelCover.closest('.task-swipe') === suppressTaskClick && e.detail) {
+          suppressTaskClick = null;
+          return;
+        }
+        suppressTaskClick = null;
+        var peelEntry = findTaskEntry(peelCover.dataset.peelOpenDetail);
+        if (peelEntry) showTaskDetail(peelEntry, todayView.date);
+      }
+      return;
+    }
     if (button.dataset.taskAction === 'undo-habit') {
       toggleCheckin(button.dataset.taskId, state.selected);
       var selectedDay = document.querySelector('#weekNav [aria-pressed="true"]');
@@ -16059,7 +17205,19 @@
       return;
     }
     var button = e.target.closest('[data-task-action]');
-    if (!button) return;
+    if (!button) {
+      var peelCover = e.target.closest('[data-peel-open-detail]');
+      if (peelCover) {
+        if (suppressTaskClick && peelCover.closest('.task-swipe') === suppressTaskClick && e.detail) {
+          suppressTaskClick = null;
+          return;
+        }
+        suppressTaskClick = null;
+        var peelEntry = findTaskEntry(peelCover.dataset.peelOpenDetail);
+        if (peelEntry) showTaskDetail(peelEntry, todayView.date);
+      }
+      return;
+    }
     if (suppressTaskClick && button.closest('.task-swipe') === suppressTaskClick && e.detail) {
       suppressTaskClick = null;
       return;
@@ -16598,6 +17756,72 @@
     render();
   });
 
+  var lastCheckTap = null;
+  document.addEventListener('pointerdown', function (e) {
+    var target = e.target.closest('.tl-marker, .todo-toggle, .task-card-check, .task-inline-progress, .task-pool-check');
+    if (!target || target.closest('.q-tile') || target.disabled) return;
+    var r = target.getBoundingClientRect();
+    if (!r.width && !r.height) return;
+    lastCheckTap = { x: r.left + r.width / 2, y: r.top + r.height / 2, at: Date.now() };
+  }, true);
+
+  function spawnCheckRipple(x, y) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'check-ripple-burst';
+    wrap.style.left = x + 'px';
+    wrap.style.top = y + 'px';
+    var ring = document.createElement('span');
+    ring.className = 'check-ripple-ring';
+    wrap.appendChild(ring);
+    [[-18, -14], [19, -12], [-15, 16], [17, 15]].forEach(function (vec, idx) {
+      var sp = document.createElement('span');
+      sp.className = 'check-ripple-spark';
+      sp.style.setProperty('--sx', vec[0] + 'px');
+      sp.style.setProperty('--sy', vec[1] + 'px');
+      sp.style.animationDelay = (idx * 25) + 'ms';
+      wrap.appendChild(sp);
+    });
+    document.body.appendChild(wrap);
+    setTimeout(function () { wrap.remove(); }, 560);
+  }
+
+  function triggerBotanicalGust() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var svg = document.getElementById('botanicalEtching');
+    if (!svg) return;
+    svg.classList.remove('is-gusting');
+    void svg.offsetWidth;
+    svg.classList.add('is-gusting');
+    var rect = svg.getBoundingClientRect();
+    var spots = [
+      { rx: 0.80, ry: 0.34, size: 4.2, cls: 'curve-a', delay: 0 },
+      { rx: 0.36, ry: 0.54, size: 5.0, cls: 'curve-b', delay: 150 },
+      { rx: 0.62, ry: 0.58, size: 3.8, cls: 'curve-c', delay: 290 }
+    ];
+    spots.forEach(function (s) {
+      var jx = (Math.random() - 0.5) * 12;
+      var jy = (Math.random() - 0.5) * 10;
+      var el = document.createElement('span');
+      el.className = 'botanical-dew-mote ' + s.cls;
+      el.style.left = (rect.left + rect.width * s.rx + jx) + 'px';
+      el.style.top = (rect.top + rect.height * s.ry + jy) + 'px';
+      el.style.width = s.size + 'px';
+      el.style.height = s.size + 'px';
+      el.style.animationDelay = s.delay + 'ms';
+      document.body.appendChild(el);
+      setTimeout(function () { el.remove(); }, 2250);
+    });
+  }
+
+  function triggerCheckinDelight() {
+    triggerBotanicalGust();
+    if (lastCheckTap && Date.now() - lastCheckTap.at < 950) {
+      spawnCheckRipple(lastCheckTap.x, lastCheckTap.y);
+      lastCheckTap = null;
+    }
+  }
+
   function toggleCheckin(id, selectedDate) {
     selectedDate = selectedDate || state.selected;
     if (typeof selectedDate === 'string') selectedDate = parseDay(selectedDate);
@@ -16614,6 +17838,7 @@
         data.logs[id][goalKey] = 0;
         save();
         renderTimeline();
+        renderHeroNowCard();
         renderTodos();
         renderStreak();
         renderWeekNav();
@@ -16625,6 +17850,7 @@
           else data.logs[id][goalKey] = previous;
           save();
           renderTimeline();
+          renderHeroNowCard();
           renderTodos();
           renderStreak();
           renderWeekNav();
@@ -16656,18 +17882,21 @@
     // 轻震动反馈（支持则触发）
     if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
     renderTimeline();
+    renderHeroNowCard();
     renderTodos();
     renderStreak();
     renderWeekNav();
     renderTaskPools();
     refreshHabitDetailIfOpen(id);
     if (checked) {
+      triggerCheckinDelight();
       showCheckinUndo(function () {
         if (!data.logs[id]) return;
         clearCompletionMeta(id, key);
         data.logs[id][key] = false;
         save();
         renderTimeline();
+        renderHeroNowCard();
         renderTodos();
         renderStreak();
         renderWeekNav();
@@ -16713,11 +17942,13 @@
     save();
     if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
     renderTimeline();
+    renderHeroNowCard();
     renderTodos();
     renderStreak();
     renderWeekNav();
     renderTaskPools();
     refreshHabitDetailIfOpen(id);
+    if (next > current && !editTotal) triggerCheckinDelight();
     showCheckinUndo(function () {
       if (!data.logs[id]) data.logs[id] = {};
       if (previousEvents) activity.reviewEvents[key] = previousEvents;
@@ -16730,6 +17961,7 @@
       else data.logs[id][key] = previous;
       save();
       renderTimeline();
+      renderHeroNowCard();
       renderTodos();
       renderStreak();
       renderWeekNav();
