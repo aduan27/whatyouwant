@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>今天做什么</title>
 <meta name="description" content="个人日程规划与习惯打卡">
-<meta name="theme-color" content="#EEF4EC">
+<meta name="theme-color" content="#E8F0E6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -2623,7 +2623,7 @@
     --dock-bg: rgba(255, 255, 255, 0.86);
     --sheet-bg: #FAFBF8;
     --etch-color: #1E6B4A;
-    --etch-opacity: 0.32;
+    --etch-opacity: 0.30;
     --paw-off: rgba(45, 138, 97, 0.26);
     --paw-on: #2D8A61;
     --flag-on: #D9822B;
@@ -2697,8 +2697,17 @@
   }
   .bg-layer, .bg-shade { display: none !important; }
 
+  .ios-safe-top-shield {
+    position: fixed; top: 0; left: 0; right: 0; width: 100%;
+    height: var(--safe-top);
+    background-color: #E8F0E6;
+    pointer-events: none; z-index: 40;
+  }
+  html[data-theme="night"] .ios-safe-top-shield {
+    background-color: #13221C;
+  }
   .botanical-etching {
-    position: fixed; top: calc(var(--safe-top) - 6px); right: -4px; width: 196px; height: 196px;
+    position: fixed; top: calc(var(--safe-top) - 6px); right: -4px; width: 192px; height: 192px;
     pointer-events: none; z-index: 3; opacity: var(--etch-opacity);
     mix-blend-mode: multiply; overflow: visible;
   }
@@ -2819,7 +2828,7 @@
     .etch-fill, .etch-dew, .botanical-etching.is-gusting .etch-gust,
     .botanical-dew-mote, .check-ripple-ring, .check-ripple-spark { animation: none !important; }
   }
-  main, header, .settings-screen { position: relative; z-index: 2; }
+  main, header, .settings-screen { position: relative; }
   main { max-width: 560px; padding-top: 8px; }
   .settings-screen { max-width: 560px; padding-top: 8px; }
 
@@ -3003,6 +3012,7 @@
 
   /* ======================== Today Screen: 1:1 Mockup Fidelity ======================== */
   .today-head-bar {
+    position: relative; z-index: 4;
     display: flex; align-items: center; justify-content: space-between; gap: 4px;
     margin-bottom: 10px;
   }
@@ -3090,7 +3100,7 @@
   #weekNav .day-anniversary-marks:empty { display: none !important; min-height: 0 !important; }
 
   /* Hero Now Card */
-  #heroNowCard { margin-bottom: 14px; }
+  #heroNowCard { position: relative; z-index: 4; margin-bottom: 14px; }
   .hero-now-card {
     border-radius: 28px; padding: 14px 15px;
     background: var(--hero-bg); color: var(--hero-ink);
@@ -4556,6 +4566,7 @@
 </style>
 </head>
 <body>
+<div class="ios-safe-top-shield" aria-hidden="true"></div>
 <svg class="botanical-etching" id="botanicalEtching" viewBox="0 0 180 180" fill="none" stroke="var(--etch-color)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <g class="etch-gust">
     <g class="etch-sway">
@@ -5789,7 +5800,7 @@
       <button class="btn primary" id="settingsSave" type="button">保存</button>
     </div>
     <div id="routineFeedback" role="status"></div>
-        <div class="settings-version"><span id="appVersion">v333</span><button type="button" id="checkUpdate">检查更新</button></div>
+        <div class="settings-version"><span id="appVersion">v335</span><button type="button" id="checkUpdate">检查更新</button></div>
     <div id="updateResult" role="status"></div>
   </div>
 </section>
@@ -6510,7 +6521,7 @@
   function applyBg() {
     document.documentElement.dataset.theme = themeMode;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = themeMode === 'night' ? '#13221C' : '#EEF4EC';
+    if (meta) meta.content = themeMode === 'night' ? '#13221C' : '#E8F0E6';
   }
 
   // ===== 天气（Open-Meteo，免费无需 key） =====
@@ -10262,6 +10273,7 @@
     if (tl.hidden) {
       pendingArea.after(pool);
       tl.replaceChildren();
+      renderHeroNowCard();
       return;
     }
     var scheduledIds = getScheduledIds(plan.order, state.selected);
@@ -10588,6 +10600,7 @@
     if (resetPool) renderTaskPools();
     connectTimelineGaps();
     refreshTimelineClock(now);
+    renderHeroNowCard();
   }
 
   function validateImportPayload(payload) {
